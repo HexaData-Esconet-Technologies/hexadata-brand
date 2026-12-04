@@ -52,7 +52,7 @@ jobs:
         run: node scripts/sign-channel.mjs --dir site-out
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with: { path: site-out }
+        with: { path: site-out, include-hidden-files: true } # /.well-known/security.txt and .nojekyll
 
   deploy:
     needs: sign
