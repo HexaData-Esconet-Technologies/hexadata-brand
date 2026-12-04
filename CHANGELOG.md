@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Android library: built with Android Gradle plugin 8.13, Kotlin 2.4 and Gradle 8.14 (`compilerOptions` replaces the removed `kotlinOptions`).
+
 Dependabot no longer proposes major upgrades of the Android build dependencies; they are upgraded by hand together with Gradle.
 
 Chore: CI and build-tooling dependency updates. No change to any brand value, colour, shape or component style.
