@@ -34,3 +34,7 @@ updates:
     cooldown: { default-days: 7 }
     groups:
       android: { patterns: ['*'] }
+    ignore:
+      # A major Android Gradle plugin or Kotlin release needs a newer Gradle (pinned in platforms.yml): upgrade them by hand.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']

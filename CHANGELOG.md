@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Dependabot no longer proposes major upgrades of the Android build dependencies; they are upgraded by hand together with Gradle.
+
 Chore: CI and build-tooling dependency updates. No change to any brand value, colour, shape or component style.
 
 - GitHub Actions: `actions/setup-java` 6.3.0, `gradle/actions/setup-gradle` (pinned SHA), `actions/dependency-review-action` 5.0.1, `ossf/scorecard-action` 2.6.0.
