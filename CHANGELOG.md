@@ -6,6 +6,11 @@ Chore: CI and build-tooling dependency updates. No change to any brand value, co
 
 - GitHub Actions: `actions/setup-java` 6.3.0, `gradle/actions/setup-gradle` (pinned SHA), `actions/dependency-review-action` 5.0.1, `ossf/scorecard-action` 2.6.0.
 - Dev tooling: `eslint` 10.15, `typescript-eslint` 8.73, `@capsizecss/metrics` 4.5.
+- Release: the npm tarball no longer includes `dist/platforms`; the release workflow is split into build (read-only), sign and publish jobs, attests every asset and publishes the exact tarball it built.
+- Hosted channel: signed in a job that installs nothing (`scripts/sign-channel.mjs`), re-signed monthly, and released `/<version>/` folders are restored from their release archives.
+- Hardening: `data-hd-live="off"` works with module scripts; the website sends a Content-Security-Policy; `manifest sign` refuses a manifest without `expiresAt`; the agent guard handles Windows path spellings.
+- Automation: grouped Dependabot updates with a cooldown plus pip and Gradle, weekly CI, CodeQL for Python, job timeouts, `actions/checkout` 7, `github/codeql-action` 4.39.5, `gradle/actions/setup-gradle` 6.4.1 with the basic cache, pinned Flutter and Gradle, `cross-spawn` 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh).
+- Docs: corrected stale statements; `test/docs.test.ts` keeps versions, links and coverage honest.
 - Security: `glob` pinned to 14 for the build-time token tooling, so `minimatch` resolves to a patched 11.x (fixes Dependabot alert #3, GHSA-g3hv-75wg-m249, which affects `minimatch` 7.0.0 up to 11.0.1).
 
 ## 2.1.1 (2026-11-16)

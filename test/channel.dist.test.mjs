@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -47,4 +47,59 @@ test('channel build: v2 + immutable copy, hashed assets, unsigned preview withou
   const pair = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
   const jwk = JSON.stringify(await crypto.subtle.exportKey('jwk', pair.privateKey));
   assert.throws(() => run([], { HEXA_SIGNING_JWK: jwk }), /not listed in brand\/keys\.json/);
+});
+
+test('sign-channel: signs only a manifest that matches the committed brand and expires soon enough', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'hexa-sign-'));
+  const pair = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
+  const jwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
+  const keys = join(mkdtempSync(join(tmpdir(), 'hexa-keys-')), 'keys.json'); // build-channel empties its out dir
+  writeFileSync(keys, JSON.stringify({ keys: [{ kid: 'test', publicKey: jwk.x }] }));
+  const node = (argv, env = {}) =>
+    execFileSync(process.execPath, argv, {
+      cwd: root,
+      encoding: 'utf8',
+      env: { ...process.env, HEXA_SIGNING_JWK: '', ...env },
+      stdio: 'pipe',
+    });
+  node(['scripts/build-channel.mjs', '--out', out]);
+  const file = join(out, 'v2/manifest.unsigned.json');
+  const good = readFileSync(file, 'utf8');
+  const sign = () =>
+    node(['scripts/sign-channel.mjs', '--dir', out, '--keys', keys, '--require-signed'], { HEXA_SIGNING_JWK: JSON.stringify(jwk) });
+
+  for (const change of [
+    (m) => (m.tokens.palette.cyan = '#123456'),
+    (m) => (m.expiresAt = '2099-01-01T00:00:00Z'),
+    (m) => delete m.expiresAt,
+  ]) {
+    const bad = JSON.parse(good);
+    change(bad);
+    writeFileSync(file, JSON.stringify(bad));
+    assert.throws(sign, /REFUSING TO SIGN/);
+  }
+  writeFileSync(file, good);
+  assert.throws(() => node(['scripts/sign-channel.mjs', '--dir', out, '--require-signed']), /no signing key/);
+  assert.match(sign(), /signed/);
+  assert.ok(!existsSync(file));
+  assert.equal(JSON.parse(readFileSync(join(out, 'v2/version.json'), 'utf8')).signed, true);
+  assert.match(node(['scripts/manifest-tool.mjs', 'verify', join(out, 'v2/manifest.json'), 'test', jwk.x]), /"revision"/);
+});
+
+test('the npm tarball never contains the staged platform packages', () => {
+  execFileSync(process.execPath, ['scripts/build-platforms.mjs'], { cwd: root, stdio: 'pipe' });
+  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+  const [{ files, size }] = JSON.parse(
+    execFileSync(npm, ['pack', '--dry-run', '--json', '--ignore-scripts'], {
+      cwd: root,
+      encoding: 'utf8',
+      shell: process.platform === 'win32',
+      stdio: 'pipe',
+    }),
+  );
+  assert.deepEqual(
+    files.filter((f) => f.path.startsWith('dist/platforms/')),
+    [],
+  );
+  assert.ok(size < 5_000_000, `tarball is ${size} bytes`);
 });

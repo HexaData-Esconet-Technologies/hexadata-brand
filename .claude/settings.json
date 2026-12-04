@@ -2,10 +2,16 @@
   "permissions": {
     "deny": [
       "Read(**/*.jwk)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
       "Read(**/.hexadata-brand-secrets/**)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(git push --tags*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * --tags*)",
+      "Bash(git push * +*)",
       "Bash(npm publish*)"
     ]
   },

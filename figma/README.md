@@ -11,7 +11,7 @@ File: <https://www.figma.com/design/qt2L3DrkULnU1kCINsFYIu> (lives in the owner'
 | `Logo`       | The eight official PNG logos, each on the surface it was designed for, with the trademark notice                                           |
 | `Components` | `Button` (primary, secondary, ghost, danger) and `Badge` (5 tones) component sets bound to the Semantic Light variables                    |
 
-Variables: `Primitives` (10 colours), `Semantic Light` and `Semantic Dark` (15 roles each, aliases to Primitives), `Spacing`, `Radius`, `Font size`.
+Variables: `Primitives` (10 colours), `Semantic Light` and `Semantic Dark` (17 roles each, aliases to Primitives), `Spacing`, `Radius`, `Font size`.
 Text styles: Heading H1-H5, Body, Label, Mono. Effect styles: Shadow 1-3. Every variable has scopes and a WEB code syntax (`var(--hd-...)`).
 
 ## Limits of the current Figma plan (Starter)

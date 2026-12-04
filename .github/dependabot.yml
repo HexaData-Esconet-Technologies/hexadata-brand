@@ -3,6 +3,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
     open-pull-requests-limit: 5
     groups:
       dev-tooling: { dependency-type: development }
@@ -16,3 +17,20 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      # init, analyze and upload-sarif must always run the same version.
+      codeql: { patterns: ['github/codeql-action*'] }
+      actions: { patterns: ['*'], exclude-patterns: ['github/codeql-action*'] }
+  - package-ecosystem: pip
+    directory: /platforms/python
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups:
+      python-tooling: { patterns: ['*'] }
+  - package-ecosystem: gradle
+    directory: /platforms/android
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups:
+      android: { patterns: ['*'] }

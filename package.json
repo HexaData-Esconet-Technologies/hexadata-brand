@@ -16,6 +16,7 @@
   },
   "files": [
     "dist",
+    "!dist/platforms",
     "react",
     "native",
     "elements",
@@ -123,15 +124,15 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.0",
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@capsizecss/metrics": "^4.5.0",
     "@capsizecss/unpack": "^4.0.1",
     "@eslint/js": "^10.0.1",
     "@fontsource-variable/inter-tight": "^5.0.0",
     "@fontsource-variable/jetbrains-mono": "^5.0.0",
     "@fontsource-variable/space-grotesk": "^5.0.0",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.0.0",
     "esbuild": "^0.28.0",
     "eslint": "^10.15.0",
@@ -148,7 +149,7 @@
     "tailwindcss": "^4.3.0",
     "tsx": "^4.19.0",
     "typescript": "^6.0.0",
-    "typescript-eslint": "^8.73.0"
+    "typescript-eslint": "^8.74.0"
   },
   "scripts": {
     "generate": "tsx scripts/generate.ts",
