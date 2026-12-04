@@ -1,26 +1,28 @@
 name: Release
-# Tag vX.Y.Z (must equal package.json version) -> verify everything, build release archives, create a GitHub release.
+# Tag vX.Y.Z (must equal package.json version, on main) -> verify and build (read-only) -> sign -> publish a GitHub release.
+# Only "publish" can write or request an OIDC token, and it runs none of the build toolchain.
 # Publishing to npm / PyPI is OFF until you set the repository VARIABLES PUBLISH_NPM=true / PUBLISH_PYPI=true, after configuring
 # TRUSTED PUBLISHING on npmjs.com (package @hexadata/brand -> this repo + workflow release.yml + environment release) and on PyPI
 # (project hexadata-brand). No long-lived tokens are used anywhere. Actions are pinned to full commit SHAs.
 on:
   push: { tags: ['v*'] }
 permissions: { contents: read }
+concurrency: { group: 'release-${{ github.ref }}', cancel-in-progress: false }
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: release # require manual approval on this environment
-    permissions: { contents: write, id-token: write, attestations: write }
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: { fetch-depth: 0 }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: { node-version: 22, cache: npm, registry-url: 'https://registry.npmjs.org' }
-      - run: npm install -g npm@12.2.3 # trusted publishing needs a recent npm; pinned for reproducible releases
+        with: { node-version: 22 }
       - run: npm ci --ignore-scripts
-      - name: Tag must match package.json version
-        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - name: Tag must match package.json version and be on main
+        run: |
+          test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD origin/main
       - run: npx playwright install --with-deps chromium
       - run: npm run generate:check
       - run: npm run typecheck && npm run lint && npm run format:check && npm test
@@ -28,9 +30,8 @@ jobs:
       - run: npm run test:dist && npm run test:e2e && npm run test:site
       - run: npm run verify:release && npm run pdf:check && npm run version:check && npm run figma:check
       - run: npm audit --omit=dev --audit-level=high
-      - name: Hosted channel (must be signed for a release)
-        env: { HEXA_SIGNING_JWK: '${{ secrets.HEXA_SIGNING_JWK }}' }
-        run: npm run build:channel -- --require-signed
+      - name: Hosted channel (unsigned here)
+        run: npm run build:channel
       - name: Platform packages
         run: |
           npm run build:platforms
@@ -38,27 +39,69 @@ jobs:
           for p in flutter swift android office email print; do (cd dist/platforms/$p && zip -qr "../../../release/hexadata-brand-$p-${GITHUB_REF_NAME}.zip" .); done
           python -m pip install --quiet --require-hashes -r platforms/python/requirements-build.txt
           (cd dist/platforms/python && python -m build --no-isolation --outdir ../../../release/python)
-          (cd channel-out/v2 && zip -qr "../../release/hexadata-brand-channel-${GITHUB_REF_NAME}.zip" .)
           KIT=$(node -p "require('./package.json').version.split('.').slice(0, 2).join('.')")
           cp "brand/kit/HexaData-Brand-Kit-v${KIT}.pdf" release/
       - name: SBOM (CycloneDX)
         run: npm sbom --sbom-format cyclonedx --omit dev > release/sbom.cdx.json
-      - name: npm package tarball
-        run: npm pack --ignore-scripts --pack-destination release
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
-        with: { subject-path: 'release/*.tgz' }
+      - name: npm package tarball (the exact file that is attested, released and published)
+        run: |
+          npm pack --ignore-scripts --pack-destination release
+          test "$(stat -c %s release/*.tgz)" -le 5000000
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: release, path: release }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: channel-unsigned, path: channel-out, retention-days: 1 }
+
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: signing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: channel-unsigned, path: channel-out }
+      - name: Sign the hosted channel (a release must be signed; no npm install in this job)
+        env: { HEXA_SIGNING_JWK: '${{ secrets.HEXA_SIGNING_JWK }}' }
+        run: |
+          node scripts/sign-channel.mjs --dir channel-out --require-signed
+          mkdir -p signed
+          (cd channel-out/v2 && zip -qr "../../signed/hexadata-brand-channel-${GITHUB_REF_NAME}.zip" .)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: channel-signed, path: signed }
+
+  publish:
+    needs: sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release # require manual approval on this environment
+    permissions: { contents: write, id-token: write, attestations: write }
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: release, path: release }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: channel-signed, path: release }
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with: { subject-path: 'release/**' }
       - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
-        with: { files: 'release/**', generate_release_notes: true }
+        with: { files: 'release/**', generate_release_notes: true, repository: '${{ github.repository }}' }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: vars.PUBLISH_NPM == 'true'
+        with: { node-version: 22, registry-url: 'https://registry.npmjs.org' }
       - name: Publish to npm (OIDC trusted publishing, with provenance)
         if: vars.PUBLISH_NPM == 'true'
-        run: npm publish --provenance --access public
+        run: |
+          npm install -g npm@12.2.3 # trusted publishing needs a recent npm; pinned for reproducible releases
+          npm publish ./release/hexadata-brand-*.tgz --provenance --access public --ignore-scripts
 
   pypi:
-    needs: build
+    needs: publish
     if: vars.PUBLISH_PYPI == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment: pypi
     permissions: { id-token: write }
     steps:

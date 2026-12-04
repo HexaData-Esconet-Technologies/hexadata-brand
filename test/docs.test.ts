@@ -1,0 +1,74 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/** Keeps the documentation honest: current version, working links, and nothing shipped without a mention. */
+const root = fileURLToPath(new URL('..', import.meta.url));
+const read = (f: string): string => readFileSync(join(root, f), 'utf8').replace(/\r\n/g, '\n');
+const pkg = JSON.parse(read('package.json')) as { version: string; scripts: Record<string, string> };
+const markdown = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '*.md'], {
+  cwd: root,
+  encoding: 'utf8',
+})
+  .split('\n')
+  .filter(Boolean);
+const prose = (text: string): string => text.replace(/^```[\s\S]*?^```/gm, '');
+
+test('the README names the current release everywhere it names one', () => {
+  const readme = read('README.md');
+  const kit = pkg.version.split('.').slice(0, 2).join('.');
+  const found = [
+    ...readme.matchAll(/\*\*Status:\*\* v(\d+\.\d+\.\d+)/g),
+    ...readme.matchAll(/releases\/(?:tag|download)\/v(\d+\.\d+\.\d+)/g),
+    ...readme.matchAll(/hexadata-brand-(\d+\.\d+\.\d+)\.tgz/g),
+    ...readme.matchAll(/(?:hexadata-brand)?\/(\d+\.\d+\.\d+)\/(?:js\/|integrity\.json|\))/g),
+  ].map((m) => m[1]);
+  assert.ok(found.length >= 4, 'expected the status line, install URL and pinned example');
+  for (const v of found) assert.equal(v, pkg.version);
+  for (const m of readme.matchAll(/HexaData-Brand-Kit-v(\d+\.\d+)\.pdf, rendered/g)) assert.equal(m[1], kit);
+});
+
+test('relative links and anchors in every Markdown file resolve', () => {
+  const slugs = (file: string): Set<string> =>
+    new Set(
+      [...prose(read(file)).matchAll(/^#{1,6}\s+(.+)$/gm)].map((m) =>
+        (m[1] ?? '')
+          .trim()
+          .toLowerCase()
+          .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+          .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+          .replace(/\s/g, '-'),
+      ),
+    );
+  const broken: string[] = [];
+  for (const file of markdown) {
+    for (const m of prose(read(file)).matchAll(/\]\(([^)\s]+)\)/g)) {
+      const href = m[1] ?? '';
+      if (/^[a-z][a-z0-9+.-]*:/i.test(href)) continue;
+      const [path = '', anchor] = href.split('#');
+      const target = path ? resolve(root, dirname(file), path) : join(root, file);
+      if (!existsSync(target)) broken.push(`${file}: ${href}`);
+      else if (anchor && target.endsWith('.md') && !slugs(target.slice(resolve(root).length + 1)).has(anchor))
+        broken.push(`${file}: ${href}`);
+    }
+  }
+  assert.deepEqual(broken, []);
+});
+
+test('every npm script, workflow and platform folder is documented', () => {
+  const docs = markdown
+    .filter((f) => f !== 'CHANGELOG.md')
+    .map(read)
+    .join('\n');
+  const scripts = Object.keys(pkg.scripts).filter((s) => !new RegExp(`(\`|npm run )${s}(\`| |$)`, 'm').test(docs));
+  assert.deepEqual(scripts, [], 'undocumented npm scripts');
+  const workflows = readdirSync(join(root, '.github/workflows')).filter((w) => !read('README.md').includes(w));
+  assert.deepEqual(workflows, [], 'workflows missing from the README table');
+  const platforms = readdirSync(join(root, 'platforms')).filter(
+    (p) => statSync(join(root, 'platforms', p)).isDirectory() && !existsSync(join(root, 'platforms', p, 'README.md')),
+  );
+  assert.deepEqual(platforms, [], 'platform folders without a README');
+});

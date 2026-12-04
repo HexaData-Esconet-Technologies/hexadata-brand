@@ -1,6 +1,6 @@
 /**
  * Framework-agnostic custom elements (light DOM, so the .hd-* styles apply). Work in plain HTML, Vue, Svelte, Angular, etc.
- * No storage, no network, no innerHTML: text is always set through textContent.
+ * No storage and no innerHTML: text is always set through textContent. The only request is the signed live update.
  *
  *   <script type="module" src="@hexadata/brand/elements/auto"></script>   (or import { defineHexaElements })
  *   <hexa-tagline variant="secondary"></hexa-tagline>

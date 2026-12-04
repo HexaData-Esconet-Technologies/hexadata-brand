@@ -12,7 +12,7 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | `brand/tokens/*.tokens.json`                                 | W3C DTCG 2025.10 tokens: colour, semantic roles, typography, space, radius, shadow, motion, breakpoint, z | **Yes (the source)**                   |
 | `brand/contrast.json`, `content.json`                        | Allowed/forbidden colour pairs; names, taglines, origin, revision                                         | **Yes (the source)**                   |
-| `brand/logo/`, `brand/fonts/`, `kit/`                        | Official masters (PNG logos, static TTFs, Brand Kit PDFs) + `logo.json` / `fonts.json` fingerprints       | Replace files only with owner approval |
+| `brand/logo/`, `brand/fonts/`, `brand/kit/`                  | Official masters (PNG logos, static TTFs, Brand Kit PDFs) + `logo.json` / `fonts.json` fingerprints       | Replace files only with owner approval |
 | `brand/keys.json`                                            | PUBLIC Ed25519 keys for the signed live manifest                                                          | Owner only                             |
 | `scripts/generate/` + `generate.ts`                          | Model loader, validator and one emitter per output                                                        | Yes                                    |
 | `src/core`, `react`, `native`, `elements`, `css`, `tailwind` | Package source. Files headed `GENERATED FILE` are outputs                                                 | Only the non-generated ones            |
@@ -57,7 +57,9 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 
 ## Commands (Node 22+; on the maintainer's Windows machine activate with `fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression; fnm use default`)
 
-`npm run generate` · `generate:check` · `typecheck` · `lint` · `format:check` · `test` · `build` · `build:fonts` · `build:logos` · `build:channel` · `build:platforms` · `build:site -- --base /` · `build:pdf` · `test:dist` · `test:e2e` · `test:site` · `verify:release` · `pdf:check` · `version:check` · `figma:check` · `preview`
+`npm run generate` · `generate:check` · `typecheck` · `lint` · `format:check` · `test` · `build` · `build:fonts` · `build:logos` · `build:channel` · `build:platforms` · `build:site -- --base /` · `build:pdf` · `test:dist` · `test:e2e` · `test:site` · `verify:release` · `pdf:check` · `version:check` · `figma:check` · `claude-ds:check` · `logo:check` · `font:check` · `preview`
+
+Tools used by the recipes: `build:claude-ds` · `claude-ds:record` · `figma:record` · `logo:measure` · `font:measure` · `manifest` · `format` · `verify` · `check-types` · `prepublishOnly`. `test/docs.test.ts` fails when a script, workflow or platform folder is undocumented, or the README names an old version.
 
 Run the full set before saying "done". `npm test` needs no build; the dist/e2e/site tests need `build`, `build:fonts`, `build:logos` first.
 

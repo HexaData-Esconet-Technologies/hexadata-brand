@@ -40,6 +40,10 @@ if (cmd === 'keygen') {
     check.warnings.forEach((w) => console.error(`  ${w.path}: ${w.message}`));
     process.exit(1);
   }
+  if (!manifest.expiresAt) {
+    console.error('REFUSING TO SIGN: expiresAt is missing: a signed manifest without it could be replayed forever.');
+    process.exit(1);
+  }
   const jwk = loadSigningJwk(keyFile);
   if (!jwk) usage();
   console.log(JSON.stringify(await signManifest(manifest, jwk, kid)));

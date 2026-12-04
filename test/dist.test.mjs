@@ -92,6 +92,7 @@ test('manifest-tool: keygen -> sign -> verify round trip; refuses to sign unsafe
     schemaVersion: 1,
     revision: 3,
     issuedAt: '2026-11-14T00:00:00Z',
+    expiresAt: new Date(Date.now() + 30 * 86_400_000).toISOString().replace(/\.\d+Z$/, 'Z'),
     tokens: { palette: { cyan: '#009AB4' }, taglines: { primary: 'Signed.' } },
   };
   writeFileSync(join(dir, 'm.json'), JSON.stringify(good));
@@ -111,6 +112,7 @@ test('manifest-tool: keygen -> sign -> verify round trip; refuses to sign unsafe
     { ...good, tokens: { palette: { copper: '#3A2A00' } } },
     { ...good, tokens: { palette: { teal: '#112233' } } },
     { ...good, tokens: { palette: { cyan: '#FFF' } } },
+    { ...good, expiresAt: undefined },
   ]) {
     writeFileSync(join(dir, 'bad.json'), JSON.stringify(bad));
     const r = spawnSync(process.execPath, [tool, 'sign', join(dir, 'bad.json'), keyFile, 'k1'], { encoding: 'utf8' });

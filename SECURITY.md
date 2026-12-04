@@ -15,7 +15,7 @@ Latest major only (currently 2.x).
 | Threat                                                     | Control                                                                                          | Evidence                                     |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------- |
 | Compromised/malicious CDN rebrands apps or injects content | Ed25519-signed manifest, pinned public keys, `kid` rotation                                      | `test/remote.test.ts`, `test/e2e/run.mjs`    |
-| Replay of an old signed manifest                           | `revision` ≥ baseline; optional `expiresAt`                                                      | `test/schema.test.ts`, `test/remote.test.ts` |
+| Replay of an old signed manifest                           | `revision` ≥ baseline; `expiresAt` (both signing tools require it)                               | `test/schema.test.ts`, `test/remote.test.ts` |
 | Malicious values (CSS injection, spoofed text)             | Strict `#RRGGBB` only; taglines bounded + control/bidi/zero-width stripped; React text rendering | `test/schema.test.ts`                        |
 | Inaccessible/off-brand update                              | Contrast guard rejects the whole manifest                                                        | `test/schema.test.ts`                        |
 | DoS via large/slow/huge-key manifest                       | 16 KB streaming cap, 5 s timeout, ≤64 keys                                                       | `test/remote.test.ts`                        |

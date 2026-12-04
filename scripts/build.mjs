@@ -42,7 +42,7 @@ for (const [name, entry] of Object.entries(entries)) {
   }
 }
 
-// Self-registering browser bundle for plain HTML (<script src="auto.js"></script>); no dependencies, no network.
+// Self-registering browser bundle for plain HTML (<script src="auto.js"></script>); no dependencies. Starts the signed live update unless data-hd-live="off".
 await build({
   entryPoints: [join(root, 'src/elements/auto.ts')],
   outfile: join(dist, 'elements/auto.js'),

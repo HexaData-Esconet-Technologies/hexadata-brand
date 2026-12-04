@@ -17,7 +17,7 @@ Versions are MAJOR.VISUAL.CHORE: the first number is the major version of the sy
 
 ## Set up
 
-Node 22 or newer.
+Node 22 or newer to develop (the published package runs on Node 20+).
 
 ```bash
 git clone https://github.com/atriganguly/hexadata-brand.git

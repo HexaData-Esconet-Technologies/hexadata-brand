@@ -6,7 +6,7 @@ const inline = (text, repoBase = '') =>
   esc(text)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/_([^_]+)_/g, '<em>$1</em>')
+    .replace(/(^|[\s(])_([^_]+)_(?=$|[\s).,:;!?])/g, '$1<em>$2</em>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label, href) => {
       if (/^(https?:|mailto:|#)/.test(href)) return `<a href="${href}">${label}</a>`;
       // Relative links in repository markdown point at repository files: send them to GitHub, never to a dead path on this site.

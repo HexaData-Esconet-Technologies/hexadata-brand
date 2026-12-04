@@ -14,13 +14,13 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 [![Brand assets: all rights reserved](https://img.shields.io/badge/brand%20assets-all%20rights%20reserved-lightgrey)](BRAND-LICENSE.md)
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-success)](ACCESSIBILITY.md)
 ![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-success)
-![Node >=22](https://img.shields.io/badge/node-%3E%3D22-informational)
+![Node >=20](https://img.shields.io/badge/node-%3E%3D20-informational)
 
 [**Website**](https://atriganguly.github.io/hexadata-brand/) · [Brand Kit PDF](https://atriganguly.github.io/hexadata-brand/downloads/) · [Stacks](https://atriganguly.github.io/hexadata-brand/stacks/) · [Components](https://atriganguly.github.io/hexadata-brand/components/) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
-> **Status:** v2.1.0 is released ([release notes](https://github.com/atriganguly/hexadata-brand/releases/tag/v2.1.0)). npm and PyPI publishing arrives with trusted publishing in v2.2; until then install from the GitHub release assets or use the hosted channel.
+> **Status:** v2.1.1 is released ([release notes](https://github.com/atriganguly/hexadata-brand/releases/tag/v2.1.1)). npm and PyPI publishing arrives with trusted publishing in v2.2; until then install from the GitHub release assets or use the hosted channel.
 
 ## Contents
 
@@ -52,7 +52,7 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 
 ```bash
 npm install @hexadata/brand        # once published to npm (planned with v2.2)
-npm install https://github.com/atriganguly/hexadata-brand/releases/download/v2.1.0/hexadata-brand-2.1.0.tgz   # today
+npm install https://github.com/atriganguly/hexadata-brand/releases/download/v2.1.1/hexadata-brand-2.1.1.tgz   # today
 ```
 
 No package manager? Link the hosted files directly (see [Live brand updates](#live-brand-updates-on-by-default-silent-on-failure)). Other platforms are in the release assets and in [`platforms/`](platforms/README.md).
@@ -147,7 +147,7 @@ const theme = useHexaNativeTheme(useColorScheme() === 'dark' ? 'dark' : 'light')
 
 Change the logo, a colour or a tagline in this repository and every app updates **without a release or any developer action**. Two mechanisms, both automatic:
 
-1. **Build-time:** the package is semver. Apps on `^2` get brand updates (new artwork, colours, taglines) as minor/patch releases; a bot (Renovate/Dependabot, config shipped here) opens and auto-merges them. Names never change inside a major version, so nothing breaks.
+1. **Build-time:** the package is semver. Apps on `^2` get brand updates (new artwork, colours, taglines) as minor/patch releases; enable Renovate or Dependabot in your app to open them for you. Names never change inside a major version, so nothing breaks.
 2. **Runtime, no redeploy:** `HexaProvider` and the `<hexa-*>` elements render the baked-in brand first, then fetch a **signed manifest** from the evergreen hosted channel (`<origin>/v2/manifest.json`) and apply it. Logo URLs carry a content hash, so a new logo shows up immediately despite caches.
 
 ```tsx
@@ -162,20 +162,30 @@ Change the logo, a colour or a tagline in this repository and every app updates 
 <!-- live: off -->
 ```
 
-**What protects you:** Ed25519 signature checked against keys embedded in the package (`brand/keys.json`; unsigned/tampered → rejected) · https only · no cookies/credentials/referrer/custom headers · 16 KB cap · 5 s timeout · anti-rollback (`revision`) · expiry · **contrast guard** (an update that would break any allowed colour pairing is rejected) · nothing written to storage · **any failure keeps the baked-in brand**. With no keys embedded (the state until the brand owner provisions a signing key) no request is made at all.
+**What protects you** (the manifest data only): Ed25519 signature checked against keys embedded in the package (`brand/keys.json`; unsigned/tampered → rejected) · https only · no cookies/credentials/referrer/custom headers · 16 KB cap · 5 s timeout · anti-rollback (`revision`) · expiry · **contrast guard** (an update that would break any allowed colour pairing is rejected) · nothing written to storage · **any failure keeps the baked-in brand**. With no keys embedded (the state until the brand owner provisions a signing key) no request is made at all.
 
 Your own manifest instead of the brand channel: `<HexaProvider remote={{ url, keys }}>` (always wins over `live`). React Native has no WebCrypto Ed25519: live updates are off there unless you pass `remote` with a `verify` function.
+
+**What the signature does not cover:** the hosted JavaScript, CSS, fonts and images. Anything loaded from `/v2/` changes whenever `main` changes. For production pages, pin a released version and add the hash from its `integrity.json`:
+
+```html
+<script
+  src="https://atriganguly.github.io/hexadata-brand/2.1.1/js/hexadata.js"
+  integrity="sha384-…the value of js/hexadata.js in /2.1.1/integrity.json"
+  crossorigin="anonymous"
+></script>
+```
 
 ### The hosted channel
 
 Built by `npm run build:channel` and deployed to GitHub Pages (later your own domain; only `brand/content.json` `origin` changes):
 
-| Path                                                                                      | What                                                                                          |
-| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `/v2/`                                                                                    | **Evergreen**: redeployed on every release; point apps here to update with no release         |
-| `/<version>/`                                                                             | **Immutable** copy; pin it and use the SRI hashes in `integrity.json` for reproducible builds |
-| `css/{all,hexadata,base,components,fonts}.css`, `js/hexadata.js`, `logo/*`, `fonts/ttf/*` | Assets (`css/fonts/*.woff2` are referenced by `css/fonts.css`)                                |
-| `tokens.json`, `manifest.json`, `integrity.json`, `version.json`                          | Resolved tokens for tooling, the signed manifest, SRI hashes, build info                      |
+| Path                                                                                      | What                                                                                                                     |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `/v2/`                                                                                    | **Evergreen**: follows `main`; no integrity guarantee. Use it only if updates without a release matter more than pinning |
+| `/<version>/`                                                                             | **Released** copy, served from that release's channel archive; pin it and use the SRI hashes in `integrity.json`         |
+| `css/{all,hexadata,base,components,fonts}.css`, `js/hexadata.js`, `logo/*`, `fonts/ttf/*` | Assets (`css/fonts/*.woff2` are referenced by `css/fonts.css`)                                                           |
+| `tokens.json`, `manifest.json`, `integrity.json`, `version.json`                          | Resolved tokens for tooling, the signed manifest, SRI hashes, build info                                                 |
 
 ### Content-Security-Policy
 
@@ -185,7 +195,7 @@ Nothing here needs `unsafe-inline`, `unsafe-eval` or inline scripts. Self-hosted
 default-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'
 ```
 
-To use the evergreen channel add its origin: `connect-src https://atriganguly.github.io; img-src 'self' https://atriganguly.github.io` (and `script-src` / `style-src` / `font-src` if you load the files from it).
+To use the hosted channel add `connect-src https://atriganguly.github.io; img-src 'self' https://atriganguly.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path (`https://atriganguly.github.io/hexadata-brand/2.1.1/`), never to the whole origin.
 
 ### Operating keys and manifests
 
@@ -203,7 +213,7 @@ Use a KMS/HSM or a protected CI secret for the production key; never commit it. 
 ```bash
 npm run build && npm run build:fonts && npm run build:logos
 npm run build:channel                 # the hosted /v2/ + /<version>/ files (signed when HEXA_SIGNING_JWK is set)
-npm run build:pdf                     # brand/kit/HexaData-Brand-Kit-v2.0.pdf, rendered from the site (commit it)
+npm run build:pdf                     # brand/kit/HexaData-Brand-Kit-v2.1.pdf, rendered from the site (commit it)
 npm run build:site -- --base /        # site-out/ for local preview
 npm run preview                       # http://127.0.0.1:4173/
 npm run test:site                     # axe (light+dark), links, console, phone width
@@ -214,7 +224,7 @@ The site deploys to GitHub Pages on every push to `main` (Settings > Pages > Sou
 ## Develop
 
 ```bash
-npm install            # FIRST TIME ONLY: creates package-lock.json. Commit it (CI requires it)
+npm ci --ignore-scripts # Node 22 or newer to develop; the published package runs on Node 20+
 npm run generate       # brand/ -> TS, CSS, Tailwind v3/v4, docs/contrast-matrix.md
 npm test               # unit tests (node:test via tsx)
 npm run build && npm run build:fonts
@@ -240,6 +250,16 @@ Every push runs (see [`.github/workflows`](.github/workflows)):
 - The website: axe WCAG 2.2 AA in light and dark on every page, links, console errors, phone width.
 - The Brand Kit PDF, the Figma library and the Claude design system must match the current brand fingerprint.
 - Python, Flutter, SwiftUI and Android packages are compiled with their real toolchains.
+
+| Workflow                                                           | When                       | What                                                         |
+| ------------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------ |
+| [`ci.yml`](.github/workflows/ci.yml)                               | push, pull request, weekly | Generated files, types, lint, tests, package, browser checks |
+| [`platforms.yml`](.github/workflows/platforms.yml)                 | platform or brand changes  | Python, Flutter, Swift and Android builds                    |
+| [`codeql.yml`](.github/workflows/codeql.yml)                       | push, pull request, weekly | Code scanning                                                |
+| [`dependency-review.yml`](.github/workflows/dependency-review.yml) | pull request               | Blocks new dependencies with high-severity advisories        |
+| [`scorecard.yml`](.github/workflows/scorecard.yml)                 | push, weekly               | OpenSSF Scorecard                                            |
+| [`pages.yml`](.github/workflows/pages.yml)                         | push to `main`, monthly    | Builds, signs and deploys the website and hosted channel     |
+| [`release.yml`](.github/workflows/release.yml)                     | `v*` tag                   | Verifies, signs, attests and publishes a release             |
 
 ---
 

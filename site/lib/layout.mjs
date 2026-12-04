@@ -30,6 +30,13 @@ export function logoMarkup(ctx, { form = 'horizontal', size = 'md', tone = 'prim
   return html`<span class="hd-logo hd-logo--${form} hd-logo--${size}" data-on="${on}">${img('light')}${img('dark')}</span>`;
 }
 
+// GitHub Pages cannot send headers, so the policy travels in the page. The brand origin is allowed for the live manifest
+// and its logos when the site is previewed elsewhere.
+function csp(origin) {
+  const host = new URL(origin).origin;
+  return `default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: ${host}; connect-src 'self' ${host}; object-src 'none'; base-uri 'self'; form-action 'self'`;
+}
+
 export function page(ctx, { path, title, description, body, wide = false, print = false }) {
   const { data, base } = ctx;
   ctx.capture?.push({ path, title, body });
@@ -43,6 +50,7 @@ export function page(ctx, { path, title, description, body, wide = false, print 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${print ? '' : html`<meta http-equiv="Content-Security-Policy" content="${csp(data.origin)}">`}
 <title>${fullTitle}</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${url}">
