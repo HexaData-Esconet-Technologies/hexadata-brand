@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.1.4 (2026-12-06)
+
+Chore release: no change to any brand value, colour, shape or component style.
 
 - Docs: the Adobe Express brand is linked from `adobe/README.md` and `adobe/STATE.json`.
 - Licensing: the Python, Flutter, Swift and Android packages now carry the font licence texts (SIL OFL 1.1) and `NOTICE`; `pyproject.toml` uses an SPDX licence expression; `NOTICE` no longer lists a runtime dependency (there is none; edited by the owner).
