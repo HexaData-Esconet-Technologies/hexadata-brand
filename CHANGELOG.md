@@ -1,13 +1,12 @@
 # Changelog
 
-## Unreleased
+## 2.1.2 (2026-12-06)
 
-Android library: built with Android Gradle plugin 8.13, Kotlin 2.4 and Gradle 8.14 (`compilerOptions` replaces the removed `kotlinOptions`).
+Chore release: no change to any brand value, colour, shape or component style.
 
-Dependabot no longer proposes major upgrades of the Android build dependencies; they are upgraded by hand together with Gradle.
-
-Chore: CI and build-tooling dependency updates. No change to any brand value, colour, shape or component style.
-
+- Signing: a second trusted manifest key (`kid` 2026-12) is added for rotation. The channel keeps signing with 2026-11 until apps have this release. Apps on 2.1.1 or older will stop receiving live updates after the switch and keep their built-in brand.
+- Android library: built with Android Gradle plugin 8.13, Kotlin 2.4 and Gradle 8.14 (`compilerOptions` replaces the removed `kotlinOptions`).
+- Dependabot no longer proposes major upgrades of the Android build dependencies; they are upgraded by hand together with Gradle.
 - GitHub Actions: `actions/setup-java` 6.3.0, `gradle/actions/setup-gradle` (pinned SHA), `actions/dependency-review-action` 5.0.1, `ossf/scorecard-action` 2.6.0.
 - Dev tooling: `eslint` 10.15, `typescript-eslint` 8.73, `@capsizecss/metrics` 4.5.
 - Release: the npm tarball no longer includes `dist/platforms`; the release workflow is split into build (read-only), sign and publish jobs, attests every asset and publishes the exact tarball it built.
