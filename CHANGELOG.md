@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: the Adobe Express brand is linked from `adobe/README.md` and `adobe/STATE.json`.
+
 ## 2.1.3 (2026-12-06)
 
 Chore release: no change to any brand value, colour, shape or component style.
