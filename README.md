@@ -20,7 +20,7 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 
 </div>
 
-> **Status:** v2.1.3 is released ([release notes](https://github.com/atriganguly/hexadata-brand/releases/tag/v2.1.3)). npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
+> **Status:** v2.1.4 is released ([release notes](https://github.com/atriganguly/hexadata-brand/releases/tag/v2.1.4)). npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
 
 ## Contents
 
@@ -53,7 +53,7 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 
 ```bash
 npm install @hexadata/brand        # only after npm publishing is switched on (not published yet)
-npm install https://github.com/atriganguly/hexadata-brand/releases/download/v2.1.3/hexadata-brand-2.1.3.tgz   # today
+npm install https://github.com/atriganguly/hexadata-brand/releases/download/v2.1.4/hexadata-brand-2.1.4.tgz   # today
 ```
 
 No package manager? Link the hosted files directly (see [Live brand updates](#live-brand-updates-on-by-default-silent-on-failure)). Other platforms are in the release assets and in [`platforms/`](platforms/README.md).
@@ -192,8 +192,8 @@ Your own manifest instead of the brand channel: `<HexaProvider remote={{ url, ke
 
 ```html
 <script
-  src="https://atriganguly.github.io/hexadata-brand/2.1.3/js/hexadata.js"
-  integrity="sha384-…the value of js/hexadata.js in /2.1.3/integrity.json"
+  src="https://atriganguly.github.io/hexadata-brand/2.1.4/js/hexadata.js"
+  integrity="sha384-…the value of js/hexadata.js in /2.1.4/integrity.json"
   crossorigin="anonymous"
 ></script>
 ```
@@ -217,7 +217,7 @@ Nothing here needs `unsafe-inline`, `unsafe-eval` or inline scripts. Self-hosted
 default-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'
 ```
 
-To use the hosted channel add `connect-src https://atriganguly.github.io; img-src 'self' https://atriganguly.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path (`https://atriganguly.github.io/hexadata-brand/2.1.3/`), never to the whole origin.
+To use the hosted channel add `connect-src https://atriganguly.github.io; img-src 'self' https://atriganguly.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path (`https://atriganguly.github.io/hexadata-brand/2.1.4/`), never to the whole origin.
 
 ### Operating keys and manifests
 
