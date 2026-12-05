@@ -6,6 +6,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { emit as emitAdobe } from './generate/emitters/adobe.ts';
 import { emit as emitCoreTokens } from './generate/emitters/core-tokens.ts';
 import { emit as emitCss } from './generate/emitters/css.ts';
 import { emit as emitDocs } from './generate/emitters/docs.ts';
@@ -42,6 +43,17 @@ const ctx: Ctx = {
   },
 };
 
-for (const emit of [emitCoreTokens, emitCss, emitTailwindV3, emitTailwindV4, emitDocs, emitLogo, emitTrust, emitPlatforms, emitFigma])
+for (const emit of [
+  emitCoreTokens,
+  emitCss,
+  emitTailwindV3,
+  emitTailwindV4,
+  emitDocs,
+  emitLogo,
+  emitTrust,
+  emitPlatforms,
+  emitFigma,
+  emitAdobe,
+])
   emit(t, ctx);
 console.log('generate: ok');

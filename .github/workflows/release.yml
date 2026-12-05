@@ -28,7 +28,7 @@ jobs:
       - run: npm run typecheck && npm run lint && npm run format:check && npm test
       - run: npm run build && npm run build:fonts && npm run build:logos
       - run: npm run test:dist && npm run test:e2e && npm run test:site
-      - run: npm run verify:release && npm run pdf:check && npm run version:check && npm run figma:check
+      - run: npm run verify:release && npm run pdf:check && npm run version:check && npm run figma:check && npm run adobe:check && npm run claude-ds:check
       - run: npm audit --omit=dev --audit-level=high
       - name: Hosted channel (unsigned here)
         run: npm run build:channel
@@ -36,7 +36,7 @@ jobs:
         run: |
           npm run build:platforms
           mkdir -p release
-          for p in flutter swift android office email print; do (cd dist/platforms/$p && zip -qr "../../../release/hexadata-brand-$p-${GITHUB_REF_NAME}.zip" .); done
+          for p in flutter swift android office email print adobe; do (cd dist/platforms/$p && zip -qr "../../../release/hexadata-brand-$p-${GITHUB_REF_NAME}.zip" .); done
           python -m pip install --quiet --require-hashes -r platforms/python/requirements-build.txt
           (cd dist/platforms/python && python -m build --no-isolation --outdir ../../../release/python)
           KIT=$(node -p "require('./package.json').version.split('.').slice(0, 2).join('.')")
@@ -90,11 +90,12 @@ jobs:
         with: { files: 'release/**', generate_release_notes: true, repository: '${{ github.repository }}' }
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         if: vars.PUBLISH_NPM == 'true'
-        with: { node-version: 22, registry-url: 'https://registry.npmjs.org' }
+        # Node 24 bundles an npm new enough for trusted publishing (11.5.1+): nothing extra to install.
+        with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
       - name: Publish to npm (OIDC trusted publishing, with provenance)
         if: vars.PUBLISH_NPM == 'true'
         run: |
-          npm install -g npm@12.2.3 # trusted publishing needs a recent npm; pinned for reproducible releases
+          npm --version
           npm publish ./release/hexadata-brand-*.tgz --provenance --access public --ignore-scripts
 
   pypi:

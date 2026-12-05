@@ -38,11 +38,11 @@ sources; laws change, so re-verify with counsel before each release.
 - [ ] Decide live updates (`live`) on/off and logo hosting (`base`) per product and region; document the legal basis and update privacy notices if on.
 - [ ] Access-log policy for the manifest host (retention ≤ 30 days or pseudonymised).
 - [ ] Incident-response runbook incl. signing-key compromise (see `SECURITY.md`), DPDP/GDPR breach clocks, CERT-In reporting.
-- [ ] **Provision the production signing key** (`npm run manifest -- keygen`), put the PUBLIC key in `brand/keys.json`, store the private key as a protected CI secret `HEXA_SIGNING_JWK` (until then live updates are inert);
-- [ ] Production signing keys in KMS/HSM; npm 2FA; protected `release` environment; branch protection + required reviews on `brand/` (including `brand/keys.json`) and `src/core/remote.ts` (see `CODEOWNERS`).
+- [x] **Production signing key provisioned**: public keys in `brand/keys.json`; the private key is the `HEXA_SIGNING_JWK` secret of the `signing` environment (limited to `main` and `v*` tags). Rotated to `2026-12` on 2026-12-06.
+- [ ] Production signing keys in KMS/HSM; npm 2FA. _Partly done (checked 2026-12-06):_ protected `release` environment and branch rules are on; admins may bypass the rules for emergencies (owner decision) and no review is required while there is a single maintainer.
 - [x] Authorisation for public distribution of this repository and the hosted channel: given on 2026-11-15 by the HexaData Marketing owner (stated in the maintenance session). Keep a written copy with Esconet records.
 - [x] Licence text (`BRAND-LICENSE.md`, Apache-2.0 for the software, copyright line in `NOTICE`) approved on behalf of Esconet's counsel by the HexaData Marketing owner on 2026-11-15; brand contact set to atri.ganguly@esc.co.in / sales@hexadata.in. Consider registering the HexaData marks where not already registered.
-- [ ] npm: confirm ownership of the `@hexadata` scope (public access is configured); PyPI `hexadata-brand`; enable trusted publishing.
-- [ ] Publish `security.txt`; set the real security contact in `SECURITY.md`.
-- [ ] Commit `package-lock.json`; pin GitHub Actions to commit SHAs; enable Dependabot alerts and secret scanning.
+- [ ] npm: create the `@hexadata` scope; PyPI `hexadata-brand`; enable trusted publishing (the workflow is ready; both names were unpublished on 2026-12-06).
+- [x] `security.txt` is published on the website; `SECURITY.md` routes reports to GitHub private vulnerability reporting (enabled).
+- [x] `package-lock.json` committed; GitHub Actions pinned to commit SHAs; Dependabot alerts and security updates, secret scanning and push protection enabled.
 - [ ] Accessibility: run axe + manual audits on products; resolve the grey-text/accent-text design decisions (`docs/AMENDMENT-REQUEST.md`).

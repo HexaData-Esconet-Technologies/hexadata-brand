@@ -18,6 +18,7 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 | `src/core`, `react`, `native`, `elements`, `css`, `tailwind` | Package source. Files headed `GENERATED FILE` are outputs                                                 | Only the non-generated ones            |
 | `platforms/`                                                 | Python, Flutter, Swift, Android, Office, e-mail, print (tokens generated, glue hand-written)              | Glue only                              |
 | `claude-design-system/`                                      | Artifact link, `STATE.json` fingerprint, logo upload ids                                                  | Via the tools                          |
+| `adobe/`                                                     | Generated Adobe Express payload, `STATE.json`, runbook                                                    | `README.md`/`STATE.json` via the tool  |
 | `figma/`                                                     | Generated sync payload, `STATE.json`, runbook                                                             | `README.md`/`STATE.json` via the tool  |
 | `site/`                                                      | Static website generator + print route for the PDF                                                        | Yes                                    |
 | `scripts/`                                                   | Build, release, channel, PDF, logo/font tools                                                             | Yes                                    |
@@ -39,7 +40,7 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 
 ## Recipes
 
-**Change a colour / tagline / font / foundation value (owner-approved only).** Edit the file in `brand/` -> bump `revision` in `brand/content.json` -> `npm run generate` -> `UPDATE_GOLDEN=1 npm test` and review the golden diff -> `npm run build:pdf` (commit the PDF) -> `npm run figma:check` then re-sync Figma and `npm run figma:record` -> CHANGELOG -> full checks.
+**Change a colour / tagline / font / foundation value (owner-approved only).** Edit the file in `brand/` -> bump `revision` in `brand/content.json` -> `npm run generate` -> `UPDATE_GOLDEN=1 npm test` and review the golden diff -> `npm run build:pdf` (commit the PDF) -> `npm run figma:check` then re-sync Figma and `npm run figma:record` -> update the Adobe Express brand (`adobe/README.md`) and `npm run adobe:record` -> CHANGELOG -> full checks.
 
 **Claude Design System (artifact).** After ANY change that touches brand values, logos, fonts, components or the site catalogue: `npm run build && npm run build:logos && node scripts/build-claude-ds.mjs`, publish `claude-ds-out/project` to the artifact in `claude-design-system/STATE.json`, `npm run claude-ds:record`, commit. CI runs `claude-ds:check`. Changed logos also need re-upload (see `claude-design-system/README.md`).
 
@@ -57,9 +58,9 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 
 ## Commands (Node 22+; on the maintainer's Windows machine activate with `fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression; fnm use default`)
 
-`npm run generate` · `generate:check` · `typecheck` · `lint` · `format:check` · `test` · `build` · `build:fonts` · `build:logos` · `build:channel` · `build:platforms` · `build:site -- --base /` · `build:pdf` · `test:dist` · `test:e2e` · `test:site` · `verify:release` · `pdf:check` · `version:check` · `figma:check` · `claude-ds:check` · `logo:check` · `font:check` · `preview`
+`npm run generate` · `generate:check` · `typecheck` · `lint` · `format:check` · `test` · `build` · `build:fonts` · `build:logos` · `build:channel` · `build:platforms` · `build:site -- --base /` · `build:pdf` · `test:dist` · `test:e2e` · `test:site` · `verify:release` · `pdf:check` · `version:check` · `figma:check` · `adobe:check` · `claude-ds:check` · `logo:check` · `font:check` · `preview`
 
-Tools used by the recipes: `build:claude-ds` · `claude-ds:record` · `figma:record` · `logo:measure` · `font:measure` · `manifest` · `format` · `verify` · `check-types` · `prepublishOnly`. `test/docs.test.ts` fails when a script, workflow or platform folder is undocumented, or the README names an old version.
+Tools used by the recipes: `build:claude-ds` · `claude-ds:record` · `figma:record` · `adobe:record` · `links:check` (needs the network; CI runs it weekly) · `logo:measure` · `font:measure` · `manifest` · `format` · `verify` · `check-types` · `prepublishOnly`. `test/docs.test.ts` fails when a script, workflow or platform folder is undocumented, or the README names an old version.
 
 Run the full set before saying "done". `npm test` needs no build; the dist/e2e/site tests need `build`, `build:fonts`, `build:logos` first.
 

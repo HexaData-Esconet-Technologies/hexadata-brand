@@ -21,7 +21,7 @@ Latest major only (currently 2.x).
 | DoS via large/slow/huge-key manifest                       | 16 KB streaming cap, 5 s timeout, ≤64 keys                                                       | `test/remote.test.ts`                        |
 | Downgrade to http / redirect to http / URL credentials     | https-only, post-redirect check                                                                  | `test/remote.test.ts`                        |
 | XSS via inline code                                        | No inline script/style, no `dangerouslySetInnerHTML`/`eval`; CSSOM-only writes                   | CSP e2e, ESLint, `verify-package`            |
-| Supply-chain (install-time code)                           | No lifecycle scripts; 1 runtime dep; lockfile; `npm ci --ignore-scripts`                         | `verify-package`, CI                         |
+| Supply-chain (install-time code)                           | No lifecycle scripts; zero runtime dependencies; lockfile; `npm ci --ignore-scripts`             | `verify-package`, CI                         |
 
 **Out of scope:** compromise of the app itself, of your signing-key custody, or of the registry account.
 

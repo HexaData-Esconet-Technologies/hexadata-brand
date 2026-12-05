@@ -1,0 +1,85 @@
+{
+  "$generated": "GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`).",
+  "version": "2.1.2",
+  "revision": 2,
+  "colors": {
+    "cyan": "#009BB6",
+    "deep-blue": "#046AA7",
+    "obsidian": "#121E36",
+    "vivid-cerulean": "#01A3E5",
+    "midnight": "#040F49",
+    "grey": "#A3B1C6",
+    "white": "#F8FAFC",
+    "crimson": "#FF3B30",
+    "copper": "#F59E0B",
+    "green": "#10B981"
+  },
+  "fonts": {
+    "display": {
+      "family": "Space Grotesk",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    "body": {
+      "family": "Inter Tight",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    }
+  },
+  "logos": [
+    {
+      "id": "centered-primary-on-light",
+      "sha256": "9295fe94b82e9e6fe2e94f88ead90dd3c96f0b7a13f191bd858b6d5e2bf440e8"
+    },
+    {
+      "id": "centered-primary-on-dark",
+      "sha256": "48db2b750456409c496f1fdedb10cd43713c7b39c288af94aaba31af89f0cda7"
+    },
+    {
+      "id": "centered-mono",
+      "sha256": "8e5212c0170ccef8a92729038a376e89cb8906022259381ba5c804d732823acf"
+    },
+    {
+      "id": "horizontal-primary-on-light",
+      "sha256": "735e68dcc4dae14cd9494f3889f854df3bacf75fff9ada376290ae4b1b367f98"
+    },
+    {
+      "id": "horizontal-primary-on-dark",
+      "sha256": "7623570ea35acac284278993737566bdee07e138ee7a9c961dd3e5f08cd12498"
+    },
+    {
+      "id": "horizontal-mono",
+      "sha256": "13fbdb43916f1f04037f48e2b7ee0dd7eb08de4e901de1808109589cb344400c"
+    },
+    {
+      "id": "icon-on-light",
+      "sha256": "af0fad8d00fde41619d042d379db04e264e524f8dfb07678a70adf1893cfb725"
+    },
+    {
+      "id": "icon-on-dark",
+      "sha256": "37c6df1f49cd6fc77e3af0135fc1e6a9136ddf75d9d587aec1740c5c5439c582"
+    }
+  ],
+  "descriptor": "servers and workstations",
+  "taglines": {
+    "primary": "Supercomputing, On-demand.",
+    "secondary": "Engineered in India. Built for the World."
+  }
+}

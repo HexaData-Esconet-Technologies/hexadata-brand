@@ -28,17 +28,18 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 
 ## What you get
 
-| Output                                                      | For                                                  |
-| ----------------------------------------------------------- | ---------------------------------------------------- |
-| CSS variables, base styles and 20+ components (`.hd-*`)     | Any website or framework                             |
-| Tailwind v3 preset and v4 theme                             | Tailwind projects (strict: only brand colours exist) |
-| React wrappers, `<hexa-*>` web components                   | React, Next.js, Vue, Svelte, Angular, plain HTML     |
-| React Native theme and official static fonts                | Mobile apps                                          |
-| Flutter, SwiftUI, Android (Compose + XML)                   | Native apps                                          |
-| Python tokens and chart themes                              | Reports, dashboards, notebooks                       |
-| Office themes, e-mail template, print colour sheet          | Documents, campaigns, print                          |
-| Hosted channel `/v2/` with a signed manifest                | Apps that must update without a release              |
-| Website, Brand Kit PDF, Figma library, Claude design system | Reference for people and for Claude                  |
+| Output                                                           | For                                                  |
+| ---------------------------------------------------------------- | ---------------------------------------------------- |
+| CSS variables, base styles and 20+ components (`.hd-*`)          | Any website or framework                             |
+| Tailwind v3 preset and v4 theme                                  | Tailwind projects (strict: only brand colours exist) |
+| React wrappers, `<hexa-*>` web components                        | React, Next.js, Vue, Svelte, Angular, plain HTML     |
+| React Native theme and official static fonts                     | Mobile apps                                          |
+| Flutter, SwiftUI, Android (Compose + XML)                        | Native apps                                          |
+| Python tokens and chart themes                                   | Reports, dashboards, notebooks                       |
+| Adobe colour swatches (`.ase`) and a tracked Adobe Express brand | Photoshop, Illustrator, InDesign, Express            |
+| Office themes, e-mail template, print colour sheet               | Documents, campaigns, print                          |
+| Hosted channel `/v2/` with a signed manifest                     | Apps that must update without a release              |
+| Website, Brand Kit PDF, Figma library, Claude design system      | Reference for people and for Claude                  |
 
 **Design goals:** brand-exact · WCAG-enforced · no third-party requests by default · no browser storage · no personal data · tamper-evident updates · zero runtime dependencies.
 
@@ -248,7 +249,7 @@ Every push runs (see [`.github/workflows`](.github/workflows)):
 - Built output on Node 22 and 24: dist tests, consumer type-checks (ESM and CJS), `publint`, `attw`, tarball whitelist and size, zero runtime dependencies, `npm audit`.
 - Real Chromium: strict CSP, no third-party requests, nothing stored, signed update applied, forged update ignored, computed contrast of every component in light and dark.
 - The website: axe WCAG 2.2 AA in light and dark on every page, links, console errors, phone width.
-- The Brand Kit PDF, the Figma library and the Claude design system must match the current brand fingerprint.
+- The Brand Kit PDF, the Figma library, the Adobe Express brand and the Claude design system must match the current brand fingerprint.
 - Python, Flutter, SwiftUI and Android packages are compiled with their real toolchains.
 
 | Workflow                                                           | When                       | What                                                         |
