@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Chore: no change to any brand value, colour, shape or component style.
+
+- Adobe: generated `adobe/sync-payload.json`, a tracked Adobe Express brand (`adobe:check`), and an `.ase` swatch export for Photoshop, Illustrator and InDesign.
+- CI: the built package is tested on Node 20; external documentation links are checked weekly.
+- Release and platform workflows no longer install unpinned packages.
+- Docs: compliance checklist and security notes brought up to date.
+
 ## 2.1.2 (2026-12-06)
 
 Chore release: no change to any brand value, colour, shape or component style.

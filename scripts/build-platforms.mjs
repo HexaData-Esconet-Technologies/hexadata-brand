@@ -1,8 +1,9 @@
 // Stages every non-web platform package into dist/platforms/<name>/ with the official fonts and logos copied in
 // (binaries are never committed twice). Needs: npm run build:logos. Output is what release archives/wheels are built from.
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { toAse } from './lib/ase.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist/platforms');
@@ -46,4 +47,8 @@ put(
 for (const p of ['python', 'flutter', 'swift', 'android']) cpSync(join(root, 'LICENSE'), join(out, p, 'LICENSE'));
 for (const p of ['python', 'flutter', 'swift', 'android']) cpSync(join(root, 'BRAND-LICENSE.md'), join(out, p, 'BRAND-LICENSE.md'));
 cpSync(join(root, 'brand/fonts/licenses'), join(out, 'office/fonts/licenses'), { recursive: true });
+copy('platforms/adobe', 'adobe');
+const adobe = JSON.parse(readFileSync(join(root, 'adobe/sync-payload.json'), 'utf8'));
+writeFileSync(join(out, 'adobe/HexaData.ase'), toAse('HexaData', adobe.colors));
+cpSync(join(root, 'BRAND-LICENSE.md'), join(out, 'adobe/BRAND-LICENSE.md'));
 console.log(`build-platforms: ok -> ${out}`);
