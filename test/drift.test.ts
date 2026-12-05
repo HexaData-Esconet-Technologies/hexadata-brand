@@ -84,5 +84,5 @@ test('every `npm run` command in the documents exists', () => {
 });
 
 test('the changelog has a heading for the current version', () => {
-  assert.match(read('CHANGELOG.md'), new RegExp(`^## \\[?${pkg.version.replace(/\./g, '\\.')}\\b`, 'm'));
+  assert.match(read('CHANGELOG.md'), new RegExp(`^## \\[?${pkg.version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'm'));
 });

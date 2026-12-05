@@ -26,7 +26,7 @@ const kindOf = (symbol: ts.Symbol): string => {
 const firstSentence = (text: string): string => {
   const line = text.replace(/\s+/g, ' ').trim();
   const end = line.search(/\.(\s|$)/);
-  return (end < 0 ? line : line.slice(0, end + 1)).replace(/\|/g, '\\|').replace(/</g, '&lt;');
+  return (end < 0 ? line : line.slice(0, end + 1)).replace(/[\\|]/g, '\\$&').replace(/</g, '&lt;');
 };
 
 export function emitApiDocs(root: string, header: string, write: (rel: string, content: string) => void): void {
