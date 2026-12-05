@@ -130,7 +130,7 @@ const expires = new Date(Date.now() + 365 * 86_400_000).toISOString().replace(/\
 write(
   '.well-known/security.txt',
   `Contact: https://github.com/atriganguly/hexadata-brand/security/advisories/new
-Contact: mailto:atri.ganguly@esc.co.in
+Contact: mailto:marketing@hexadata.in
 Expires: ${expires}
 Preferred-Languages: en
 Canonical: ${data.origin}/.well-known/security.txt
