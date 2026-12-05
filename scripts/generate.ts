@@ -6,6 +6,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { emitApiDocs } from './generate/api-docs.ts';
 import { emit as emitAdobe } from './generate/emitters/adobe.ts';
 import { emit as emitCoreTokens } from './generate/emitters/core-tokens.ts';
 import { emit as emitCss } from './generate/emitters/css.ts';
@@ -56,4 +57,5 @@ for (const emit of [
   emitAdobe,
 ])
   emit(t, ctx);
+emitApiDocs(root, ctx.HEADER.replace('brand/', 'src/'), ctx.write);
 console.log('generate: ok');

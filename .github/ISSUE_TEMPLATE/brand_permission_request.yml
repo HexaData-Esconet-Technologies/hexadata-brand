@@ -1,11 +1,11 @@
 name: Brand permission request
 description: Ask permission to use the HexaData name, logo or taglines
-labels: [brand-change, needs-owner-approval]
+labels: [needs-owner-approval]
 body:
   - type: markdown
     attributes:
       value: |
-        The HexaData name, logos and taglines are trademarks of Esconet Technologies Limited. Read [BRAND-LICENSE.md](https://github.com/atriganguly/hexadata-brand/blob/main/BRAND-LICENSE.md) first: co-branding, sponsor acknowledgements, logo gardens, educational or research use and plain-text references need **no** permission when done as described.
+        The HexaData name, logos and taglines are trademarks of Esconet Technologies Limited. Read [BRAND-LICENSE.md](https://github.com/atriganguly/hexadata-brand/blob/main/BRAND-LICENSE.md) first: co-branding, sponsor acknowledgements, logo gardens, educational or research use and plain-text references need **no** permission when done as described. This form is public: do not include confidential information (write to marketing@hexadata.in instead).
   - type: input
     id: org
     attributes:

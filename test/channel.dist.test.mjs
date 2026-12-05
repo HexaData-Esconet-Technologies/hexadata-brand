@@ -103,3 +103,18 @@ test('the npm tarball never contains the staged platform packages', () => {
   );
   assert.ok(size < 5_000_000, `tarball is ${size} bytes`);
 });
+
+test('every platform package that carries the fonts carries their licences and the NOTICE', () => {
+  execFileSync(process.execPath, ['scripts/build-platforms.mjs'], { cwd: root, stdio: 'pipe' });
+  const licences = readdirSync(join(root, 'brand/fonts/licenses')).sort();
+  for (const [pkg, dir] of [
+    ['python', 'src/hexadata_brand/assets/licenses'],
+    ['flutter', 'licenses'],
+    ['swift', 'Sources/HexaDataBrand/Resources/licenses'],
+    ['android', 'hexadata-brand/src/main/assets/licenses'],
+    ['office', 'fonts/licenses'],
+  ]) {
+    assert.deepEqual(readdirSync(join(root, 'dist/platforms', pkg, dir)).sort(), licences, pkg);
+    if (pkg !== 'office') assert.ok(existsSync(join(root, 'dist/platforms', pkg, 'NOTICE')), `${pkg}/NOTICE`);
+  }
+});

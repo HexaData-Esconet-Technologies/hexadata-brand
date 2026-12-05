@@ -3,6 +3,8 @@
 Target: **WCAG 2.2 AA** (a superset of the 2.1 AA level referenced by EN 301 549 / the European Accessibility Act). The brand colours are _measured_, not assumed:
 the full matrix is in [docs/contrast-matrix.md](docs/contrast-matrix.md) (generated; CI fails on drift).
 
+Report an accessibility barrier by opening an issue or writing to marketing@hexadata.in (alternative: sales@hexadata.in).
+
 ## What holds without changing a single brand hex
 
 All four neutrals already pass every pairing the Brand Kit prescribes (AAA: 7.6–17.2:1). Two things can **never** work and are forbidden:

@@ -3,6 +3,10 @@
 ## Unreleased
 
 - Docs: the Adobe Express brand is linked from `adobe/README.md` and `adobe/STATE.json`.
+- Licensing: the Python, Flutter, Swift and Android packages now carry the font licence texts (SIL OFL 1.1) and `NOTICE`; `pyproject.toml` uses an SPDX licence expression.
+- Docs: `docs/API.md` is generated from the package entry points; security, contributing, compliance, privacy and accessibility notes corrected; contact lines added.
+- Checks: tests fail when documented key ids, addresses, Node versions, workflows, environment variables, platform folders or commands drift from the repository.
+- CI: the weekly run fails when the live manifest or `security.txt` expires within 60 days; platform builds run on every pull request and report as `platforms-ok`; npm publishing is a separate, re-runnable job.
 
 ## 2.1.3 (2026-12-06)
 

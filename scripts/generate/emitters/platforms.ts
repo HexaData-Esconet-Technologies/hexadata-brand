@@ -75,7 +75,7 @@ ${t.logo.map((v) => `    {"id": ${JSON.stringify(v.id)}, "form": ${JSON.stringif
     'platforms/python/pyproject.toml',
     `# ${hashHeader}
 [build-system]
-requires = ["hatchling>=1.24"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -84,9 +84,9 @@ version = ${JSON.stringify(t.version)}
 description = "HexaData brand tokens, chart themes and assets for Python (reports, dashboards, e-mail, Streamlit, Plotly, Matplotlib)."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "Apache-2.0 AND LicenseRef-HexaData-Brand" }
+license = "Apache-2.0 AND OFL-1.1 AND LicenseRef-HexaData-Brand"
 dependencies = []
-classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: Apache Software License"]
+classifiers = ["Programming Language :: Python :: 3"]
 
 [project.optional-dependencies]
 matplotlib = ["matplotlib>=3.7"]
