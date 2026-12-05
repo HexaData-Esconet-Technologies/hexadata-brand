@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-Chore: no change to any brand value, colour, shape or component style.
+- Documentation: a table of package entry points and `scripts/README.md`; tests fail when an export or script is undocumented; pull requests that change what ships need a changelog entry.
+- CI: Flutter is installed from its pinned tag and commit instead of a third-party action; a test requires every action to be SHA-pinned.
+  Chore: no change to any brand value, colour, shape or component style.
 
 - Adobe: generated `adobe/sync-payload.json`, a tracked Adobe Express brand (`adobe:check`), and an `.ase` swatch export for Photoshop, Illustrator and InDesign.
 - CI: the built package is tested on Node 20; external documentation links are checked weekly.

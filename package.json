@@ -186,6 +186,7 @@
     "adobe:check": "node scripts/adobe-state.mjs check",
     "adobe:record": "node scripts/adobe-state.mjs record",
     "links:check": "node scripts/check-links.mjs",
+    "changelog:check": "node scripts/check-changelog.mjs",
     "build:claude-ds": "node scripts/build-claude-ds.mjs",
     "claude-ds:check": "node scripts/claude-ds-state.mjs check",
     "claude-ds:record": "node scripts/claude-ds-state.mjs record"
