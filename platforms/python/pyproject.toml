@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hexadata-brand"
-version = "2.1.4"
+version = "2.1.5"
 description = "HexaData brand tokens, chart themes and assets for Python (reports, dashboards, e-mail, Streamlit, Plotly, Matplotlib)."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -18,8 +18,8 @@ matplotlib = ["matplotlib>=3.7"]
 plotly = ["plotly>=5.18"]
 
 [project.urls]
-Homepage = "https://atriganguly.github.io/hexadata-brand"
-Source = "https://github.com/atriganguly/hexadata-brand"
+Homepage = "https://hexadata-esconet-technologies.github.io/hexadata-brand"
+Source = "https://github.com/HexaData-Esconet-Technologies/hexadata-brand"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/hexadata_brand"]

@@ -94,7 +94,7 @@ plotly = ["plotly>=5.18"]
 
 [project.urls]
 Homepage = ${JSON.stringify(t.origin)}
-Source = "https://github.com/atriganguly/hexadata-brand"
+Source = "https://github.com/HexaData-Esconet-Technologies/hexadata-brand"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/hexadata_brand"]
@@ -163,7 +163,7 @@ name: hexadata_brand
 description: HexaData brand colours, typography and Material 3 themes for Flutter.
 version: ${t.version}
 homepage: ${t.origin}
-repository: https://github.com/atriganguly/hexadata-brand
+repository: https://github.com/HexaData-Esconet-Technologies/hexadata-brand
 publish_to: none # flip once the pub.dev publisher is set up
 
 environment:

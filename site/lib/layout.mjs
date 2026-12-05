@@ -108,7 +108,7 @@ ${
             <li><a href="${link('downloads/')}">Downloads</a></li>
             <li><a href="${link('changelog/')}">Changelog</a></li>
             <li><a href="${link('legal/')}">Brand licence &amp; trademarks</a></li>
-            <li><a href="https://github.com/atriganguly/hexadata-brand">Source on GitHub</a></li>
+            <li><a href="https://github.com/HexaData-Esconet-Technologies/hexadata-brand">Source on GitHub</a></li>
           </ul>
           <p class="site-footer__legal">
             HexaData is a trademark of Esconet Technologies Limited. Brand assets: all rights reserved, see the

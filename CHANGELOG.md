@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.5 (2026-12-06)
+
+Chore release: no change to any brand value, colour, shape or component style.
+
+- Move: the repository now lives at `github.com/HexaData-Esconet-Technologies/hexadata-brand` and the website and hosted channel at `https://hexadata-esconet-technologies.github.io/hexadata-brand`.
+- **The old Pages address stops working.** Apps on 2.1.4 or older keep their built-in brand and receive no live updates or remote logos until they upgrade. Update Content Security Policies and any pinned URLs.
+- The change of hosted address within major version 2 is an exception approved by the brand owner.
+
 ## 2.1.4 (2026-12-06)
 
 Chore release: no change to any brand value, colour, shape or component style.

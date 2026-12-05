@@ -1,7 +1,7 @@
 /* GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`). */
 
 /** Where the evergreen hosted channel lives. Apps may self-host instead and pass their own base. */
-export const BRAND_ORIGIN = "https://atriganguly.github.io/hexadata-brand";
+export const BRAND_ORIGIN = "https://hexadata-esconet-technologies.github.io/hexadata-brand";
 export const BRAND_DESCRIPTOR = "servers and workstations";
 export const DEFAULT_LOGO_BASE = `${BRAND_ORIGIN}/v2/logo/`;
 

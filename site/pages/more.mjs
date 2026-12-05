@@ -372,7 +372,7 @@ export function changelogPage(ctx) {
     path: 'changelog/',
     title: 'Changelog',
     body: html`${pageHead('Project', 'Changelog')}
-      <div class="hd-container site-prose">${markdown(ctx.data.changelog.replace(/^# Changelog\s*/, ''), { baseHeading: 2, repoBase: 'https://github.com/atriganguly/hexadata-brand/blob/main/' })}</div>`,
+      <div class="hd-container site-prose">${markdown(ctx.data.changelog.replace(/^# Changelog\s*/, ''), { baseHeading: 2, repoBase: 'https://github.com/HexaData-Esconet-Technologies/hexadata-brand/blob/main/' })}</div>`,
   });
 }
 
@@ -383,7 +383,7 @@ export function legalPage(ctx) {
     path: 'legal/',
     title: 'Brand licence and trademarks',
     body: html`${pageHead('Legal', 'Brand licence and trademark policy')}
-      <div class="hd-container site-prose">${markdown(body, { baseHeading: 2, repoBase: 'https://github.com/atriganguly/hexadata-brand/blob/main/' })}</div>`,
+      <div class="hd-container site-prose">${markdown(body, { baseHeading: 2, repoBase: 'https://github.com/HexaData-Esconet-Technologies/hexadata-brand/blob/main/' })}</div>`,
   });
 }
 
