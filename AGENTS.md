@@ -60,7 +60,7 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 
 `npm run generate` · `generate:check` · `typecheck` · `lint` · `format:check` · `test` · `build` · `build:fonts` · `build:logos` · `build:channel` · `build:platforms` · `build:site -- --base /` · `build:pdf` · `test:dist` · `test:e2e` · `test:site` · `verify:release` · `pdf:check` · `version:check` · `figma:check` · `adobe:check` · `claude-ds:check` · `logo:check` · `font:check` · `preview`
 
-Tools used by the recipes: `build:claude-ds` · `claude-ds:record` · `figma:record` · `adobe:record` · `links:check` (needs the network; CI runs it weekly) · `logo:measure` · `font:measure` · `manifest` · `format` · `verify` · `check-types` · `prepublishOnly`. `test/docs.test.ts` fails when a script, workflow or platform folder is undocumented, or the README names an old version.
+Tools used by the recipes: `build:claude-ds` · `claude-ds:record` · `figma:record` · `adobe:record` · `links:check` (needs the network; CI runs it weekly) · `changelog:check` (CI runs it on pull requests) · `logo:measure` · `font:measure` · `manifest` · `format` · `verify` · `check-types` · `prepublishOnly`. `test/docs.test.ts` fails when a script, workflow or platform folder is undocumented, or the README names an old version.
 
 Run the full set before saying "done". `npm test` needs no build; the dist/e2e/site tests need `build`, `build:fonts`, `build:logos` first.
 

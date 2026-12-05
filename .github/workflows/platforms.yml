@@ -32,8 +32,13 @@ jobs:
         with: { node-version: 22, cache: npm }
       # Fonts and logos are staged (not committed twice), so build the package from the staged copy.
       - run: npm ci --ignore-scripts && npm run build && npm run build:logos && npm run build:platforms
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
-        with: { channel: stable, flutter-version: '3.50.1' }
+      - name: Install Flutter at a pinned tag and commit (no third-party action)
+        env: { FLUTTER_VERSION: '3.50.1', FLUTTER_COMMIT: ae9b586f34a8443573f82ef57c3bf914a908cbf7 }
+        run: |
+          git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter/bin/flutter" --version
       - run: flutter pub get
         working-directory: dist/platforms/flutter
       - run: flutter analyze --no-fatal-infos

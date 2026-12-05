@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 /** Keeps the documentation honest: current version, working links, and nothing shipped without a mention. */
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (f: string): string => readFileSync(join(root, f), 'utf8').replace(/\r\n/g, '\n');
-const pkg = JSON.parse(read('package.json')) as { version: string; scripts: Record<string, string> };
+const pkg = JSON.parse(read('package.json')) as { version: string; scripts: Record<string, string>; exports: Record<string, unknown> };
 const markdown = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '*.md'], {
   cwd: root,
   encoding: 'utf8',
@@ -71,4 +71,16 @@ test('every npm script, workflow and platform folder is documented', () => {
     (p) => statSync(join(root, 'platforms', p)).isDirectory() && !existsSync(join(root, 'platforms', p, 'README.md')),
   );
   assert.deepEqual(platforms, [], 'platform folders without a README');
+});
+
+test('every package entry point and every script file is documented', () => {
+  const readme = read('README.md');
+  const entries = Object.keys(pkg.exports).filter((key) => !readme.includes(`\`@hexadata/brand${key.slice(1)}\``));
+  assert.deepEqual(entries, [], 'exports missing from the README entry point table');
+  const listed = read('scripts/README.md');
+  const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', 'scripts'], { cwd: root, encoding: 'utf8' })
+    .split('\n')
+    .filter((f) => f && !f.endsWith('README.md'))
+    .filter((f) => !listed.includes(`\`${f.slice('scripts/'.length)}\``));
+  assert.deepEqual(files, [], 'files missing from scripts/README.md');
 });

@@ -60,6 +60,27 @@ No package manager? Link the hosted files directly (see [Live brand updates](#li
 
 Peer dependencies are optional: `react` (for `/react`, `/native`), `react-native` (for `/native`), `tailwindcss` (for `/tailwind`).
 
+## Package entry points
+
+| Import                               | What                                                                                    |
+| ------------------------------------ | --------------------------------------------------------------------------------------- |
+| `@hexadata/brand`                    | Tokens, logo and tagline helpers, manifest types (ESM and CommonJS)                     |
+| `@hexadata/brand/react`              | React components and `HexaProvider`                                                     |
+| `@hexadata/brand/native`             | React Native theme and provider                                                         |
+| `@hexadata/brand/elements`           | `<hexa-*>` web components: call `defineHexaElements()` yourself                         |
+| `@hexadata/brand/elements/auto`      | Registers the elements on import and starts the live update unless `data-hd-live="off"` |
+| `@hexadata/brand/tailwind`           | Tailwind v3 preset                                                                      |
+| `@hexadata/brand/tailwind/theme.css` | Tailwind v4 theme                                                                       |
+| `@hexadata/brand/css`                | Colour variables and semantic roles                                                     |
+| `@hexadata/brand/base.css`           | Base element styles                                                                     |
+| `@hexadata/brand/components.css`     | `.hd-*` component styles                                                                |
+| `@hexadata/brand/all.css`            | Variables, base and components together                                                 |
+| `@hexadata/brand/fonts.css`          | Self-hosted web fonts                                                                   |
+| `@hexadata/brand/fonts-fallback.css` | Metric-matched fallback fonts                                                           |
+| `@hexadata/brand/logo/*`             | Logo files                                                                              |
+| `@hexadata/brand/fonts/ttf/*`        | Static TTF files for native apps                                                        |
+| `@hexadata/brand/package.json`       | The package manifest, for tools that read the version                                   |
+
 ## Use
 
 ### CSS (any framework): fonts + variables
@@ -248,6 +269,7 @@ Every push runs (see [`.github/workflows`](.github/workflows)):
 - Generated files match `brand/` (`generate:check`), TypeScript strict, ESLint, Prettier, unit, golden and public-API contract tests.
 - Built output on Node 22 and 24: dist tests, consumer type-checks (ESM and CJS), `publint`, `attw`, tarball whitelist and size, zero runtime dependencies, `npm audit`.
 - Real Chromium: strict CSP, no third-party requests, nothing stored, signed update applied, forged update ignored, computed contrast of every component in light and dark.
+- Pull requests that change what ships need a changelog entry; every export, script, workflow and platform folder must be documented.
 - The website: axe WCAG 2.2 AA in light and dark on every page, links, console errors, phone width.
 - The Brand Kit PDF, the Figma library, the Adobe Express brand and the Claude design system must match the current brand fingerprint.
 - Python, Flutter, SwiftUI and Android packages are compiled with their real toolchains.
