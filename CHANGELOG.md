@@ -1,15 +1,15 @@
 # Changelog
 
-## Unreleased
+## 2.1.3 (2026-12-06)
 
-- Documentation: a table of package entry points and `scripts/README.md`; tests fail when an export or script is undocumented; pull requests that change what ships need a changelog entry.
-- CI: Flutter is installed from its pinned tag and commit instead of a third-party action; a test requires every action to be SHA-pinned.
-  Chore: no change to any brand value, colour, shape or component style.
+Chore release: no change to any brand value, colour, shape or component style.
 
+- Contact: brand, permission, conduct and security.txt enquiries go to marketing@hexadata.in (alternative: sales@hexadata.in). The Brand Kit v2.1 PDF is regenerated with the new address.
+- Signing: the old public key `2026-11` is removed; the channel signs with `2026-12`. Apps on 2.1.1 or older do not receive live updates and keep their built-in brand.
 - Adobe: generated `adobe/sync-payload.json`, a tracked Adobe Express brand (`adobe:check`), and an `.ase` swatch export for Photoshop, Illustrator and InDesign.
-- CI: the built package is tested on Node 20; external documentation links are checked weekly.
-- Release and platform workflows no longer install unpinned packages.
-- Docs: compliance checklist and security notes brought up to date.
+- Documentation: a table of package entry points and `scripts/README.md`; tests fail when an export or script is undocumented; pull requests that change what ships need a changelog entry. Compliance checklist and security notes brought up to date.
+- CI: the built package is tested on Node 20; external documentation links are checked weekly; Flutter is installed from its pinned tag and commit; every action must be SHA-pinned; release and platform workflows no longer install unpinned packages.
+- Dependencies: `minimatch` 11.0.10 (GHSA-3924-r96c-gp9w, development only).
 
 ## 2.1.2 (2026-12-06)
 

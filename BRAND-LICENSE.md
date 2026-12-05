@@ -32,7 +32,7 @@ You may use the logos and names **unmodified**, for these purposes only, and onl
 
 ## Questions, permission requests, reports of misuse
 
-Send them to the HexaData Marketing owner: **atri.ganguly@esc.co.in** (alternative: **sales@hexadata.in**). Esconet may ask you to stop or correct any use that breaches this policy.
+Send them to the HexaData Marketing owner: **marketing@hexadata.in** (alternative: **sales@hexadata.in**). Esconet may ask you to stop or correct any use that breaches this policy.
 
 <!-- public-end -->
 
