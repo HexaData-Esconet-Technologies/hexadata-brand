@@ -1,6 +1,7 @@
 name: Release
 # Tag vX.Y.Z (must equal package.json version, on main) -> verify and build (read-only) -> sign -> publish a GitHub release.
-# Only "publish" can write or request an OIDC token, and it runs none of the build toolchain.
+# Only "publish" can write to the repository. It and the "npm" and "pypi" jobs can request an OIDC token; none of them runs
+# the build toolchain.
 # Publishing to npm / PyPI is OFF until you set the repository VARIABLES PUBLISH_NPM=true / PUBLISH_PYPI=true, after configuring
 # TRUSTED PUBLISHING on npmjs.com (package @hexadata/brand -> this repo + workflow release.yml + environment release) and on PyPI
 # (project hexadata-brand). No long-lived tokens are used anywhere. Actions are pinned to full commit SHAs.
@@ -88,12 +89,22 @@ jobs:
         with: { subject-path: 'release/**' }
       - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with: { files: 'release/**', generate_release_notes: true, repository: '${{ github.repository }}' }
+
+  npm:
+    # Its own job, so a failed publish can be re-run without touching the (immutable) GitHub release.
+    needs: publish
+    if: vars.PUBLISH_NPM == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions: { id-token: write }
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: release, path: release }
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        if: vars.PUBLISH_NPM == 'true'
         # Node 24 bundles an npm new enough for trusted publishing (11.5.1+): nothing extra to install.
         with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
       - name: Publish to npm (OIDC trusted publishing, with provenance)
-        if: vars.PUBLISH_NPM == 'true'
         run: |
           npm --version
           npm publish ./release/hexadata-brand-*.tgz --provenance --access public --ignore-scripts

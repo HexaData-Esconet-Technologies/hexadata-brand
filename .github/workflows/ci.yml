@@ -4,7 +4,7 @@ on:
   pull_request:
   schedule: [{ cron: '7 4 * * 3' }] # weekly: catches drift, expiry and new advisories on a quiet repo
 permissions: { contents: read }
-concurrency: { group: 'ci-${{ github.ref }}', cancel-in-progress: true }
+concurrency: { group: 'ci-${{ github.ref }}-${{ github.event_name }}', cancel-in-progress: true } # a push never cancels the weekly run
 
 jobs:
   verify:
@@ -48,6 +48,9 @@ jobs:
       - name: External documentation links still respond (weekly only, so pull requests never depend on the network)
         if: github.event_name == 'schedule' && matrix.node == 22
         run: npm run links:check
+      - name: The live signed manifest and security.txt are not close to expiry (weekly only)
+        if: github.event_name == 'schedule' && matrix.node == 22
+        run: npm run expiry:check
       - name: Dependency audit (runtime deps must be clean)
         run: npm audit --omit=dev --audit-level=high
 

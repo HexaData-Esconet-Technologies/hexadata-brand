@@ -2,21 +2,25 @@
 
 **Engineering statement, not legal advice.** Have your DPO/counsel review before relying on it externally.
 
+Privacy questions and requests: marketing@hexadata.in (alternative: sales@hexadata.in).
+
 ## Summary
 
 `@hexadata/brand` is a presentation library. It **collects, stores and transmits no personal data** and contains no analytics, telemetry, tracking, cookies or fingerprinting.
 
 ## Data flows
 
-| Surface                     | Default                                                                                                                                                      | When enabled                                      |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
-| Network requests at runtime | **One `GET` of the brand's signed manifest** from the brand origin, only when trusted keys are embedded; **none** with `live={false}` / `data-hd-live="off"` | With `remote`: one `GET` to the URL the app chose |
-| Fonts                       | Self-hosted, served from the app's own origin; **no Google Fonts**                                                                                           | n/a                                               |
-| Browser/device storage      | **None** (no localStorage, sessionStorage, IndexedDB, cookies, Cache API, AsyncStorage)                                                                      | **None**                                          |
-| Install time                | No lifecycle scripts (`preinstall`/`install`/`postinstall`); **zero runtime dependencies**                                                                   | n/a                                               |
-| Build/CI                    | No telemetry                                                                                                                                                 | n/a                                               |
+| Surface                     | Default                                                                                                                                                                                                                                   | When enabled                                      |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Network requests at runtime | **One `GET` of the brand's signed manifest** from the brand origin, only when trusted keys are embedded; no manifest request with `live={false}` / `data-hd-live="off"`. Logo images also load from the brand origin unless `base` is set | With `remote`: one `GET` to the URL the app chose |
+| Fonts                       | Self-hosted, served from the app's own origin; **no Google Fonts**                                                                                                                                                                        | n/a                                               |
+| Browser/device storage      | **None** (no localStorage, sessionStorage, IndexedDB, cookies, Cache API, AsyncStorage)                                                                                                                                                   | **None**                                          |
+| Install time                | No lifecycle scripts (`preinstall`/`install`/`postinstall`); **zero runtime dependencies**                                                                                                                                                | n/a                                               |
+| Build/CI                    | No telemetry                                                                                                                                                                                                                              | n/a                                               |
 
 The brand **website** (not the package) keeps one key, `hd-theme`, in tab-scoped `sessionStorage`, written only after a visitor presses the theme toggle and cleared when the tab closes. It never leaves the browser and is strictly necessary for the choice the visitor made, so it needs no consent banner (ePrivacy Art. 5(3) exemption).
+
+The website and the hosted channel run on GitHub Pages. GitHub logs visitors' IP addresses for security purposes; HexaData does not receive or control those logs.
 
 Each row is enforced by tests/CI (`test/e2e/run.mjs`, `scripts/verify-package.mjs`, ESLint `no-restricted-*`, `test/react.test.tsx`).
 

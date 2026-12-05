@@ -1,8 +1,8 @@
 name: Platforms
 # Compiles the generated non-web packages with their real toolchains. Kept separate from CI so a toolchain outage never blocks web work.
 on:
-  push: { branches: [main], paths: ['platforms/**', 'Package.swift', 'brand/**', 'scripts/generate/**', '.github/workflows/platforms.yml'] }
-  pull_request: { paths: ['platforms/**', 'Package.swift', 'brand/**', 'scripts/generate/**', '.github/workflows/platforms.yml'] }
+  push: { branches: [main] }
+  pull_request: # no path filter: "platforms-ok" is a required check, so it has to report on every pull request
 permissions: { contents: read }
 concurrency: { group: 'platforms-${{ github.ref }}', cancel-in-progress: true }
 
@@ -68,3 +68,15 @@ jobs:
         # basic = the MIT-licensed cache; the default provider carries separate terms of use.
         with: { gradle-version: '8.14.4', cache-provider: basic }
       - run: gradle :hexadata-brand:assembleRelease
+
+  platforms-ok:
+    # The one required check for the four toolchain builds.
+    needs: [python, flutter, swift, android]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env: { RESULTS: "${{ join(needs.*.result, ' ') }}" }
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do test "$r" = success; done

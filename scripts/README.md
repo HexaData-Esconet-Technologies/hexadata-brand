@@ -11,6 +11,7 @@ Build, generation and release tools. Run them through the npm scripts in `packag
 | `generate/types.ts`                | Types of that model                                               |
 | `generate/validate.ts`             | Refuses to generate from an inconsistent source                   |
 | `generate/lib.ts`                  | Naming and number helpers for emitters                            |
+| `generate/api-docs.ts`             | `docs/API.md` from the package entry points                       |
 | `generate/emitters/core-tokens.ts` | Token modules of the core package                                 |
 | `generate/emitters/css.ts`         | CSS variables                                                     |
 | `generate/emitters/tailwind-v3.ts` | Tailwind v3 preset                                                |
@@ -46,6 +47,7 @@ Build, generation and release tools. Run them through the npm scripts in `packag
 | `check-version.mjs`   | Enforces MAJOR.VISUAL.CHORE                      |
 | `check-changelog.mjs` | Requires a changelog entry on pull requests      |
 | `check-links.mjs`     | External documentation links (needs the network) |
+| `check-expiry.mjs`    | Live manifest and security.txt expiry (network)  |
 
 ## Tools and recorded state
 
@@ -71,3 +73,31 @@ Build, generation and release tools. Run them through the npm scripts in `packag
 | `lib/ase.d.mts`         | Its types                                  |
 | `lib/changelog.mjs`     | The changelog rule                         |
 | `lib/changelog.d.mts`   | Its types                                  |
+
+## Flags and environment variables
+
+| Script                | Flags                                                        |
+| --------------------- | ------------------------------------------------------------ |
+| `build-channel.mjs`   | `--out`, `--key`, `--expires-days`, `--require-signed`       |
+| `sign-channel.mjs`    | `--dir`, `--key`, `--keys`, `--require-signed`               |
+| `restore-pinned.mjs`  | `--out`, `--dir`, `--zips`, `--pattern`, `--limit`, `--json` |
+| `build-pdf.mjs`       | `--base`, `--out`, `--check`                                 |
+| `build-claude-ds.mjs` | `--out`, `--hash`                                            |
+| `claude-ds-state.mjs` | `--hash`                                                     |
+| `check-changelog.mjs` | `--base`                                                     |
+| `check-version.mjs`   | `--list`                                                     |
+| `verify-package.mjs`  | `--strict`                                                   |
+| `build.mjs`           | none of its own                                              |
+| `check-expiry.mjs`    | `--days` (default 60)                                        |
+
+| Name                   | Where                               | Meaning                                                 |
+| ---------------------- | ----------------------------------- | ------------------------------------------------------- |
+| `HEXA_SIGNING_JWK`     | secret of the `signing` environment | Private signing key; read only by the signing scripts   |
+| `PUBLISH_NPM`          | repository variable                 | `true` switches the npm job on (environment `release`)  |
+| `PUBLISH_PYPI`         | repository variable                 | `true` switches the PyPI job on (environment `pypi`)    |
+| `GH_TOKEN`             | Pages workflow                      | Lets `restore-pinned.mjs` download release archives     |
+| `BASE_REF`             | CI                                  | Base branch for the changelog check                     |
+| `PR_AUTHOR`            | CI                                  | Pull request author for the changelog check             |
+| `PLAYWRIGHT_MODULE`    | local, optional                     | Alternative Playwright module for the browser tests     |
+| `HEXA_ALLOW_PROTECTED` | local, owner request only           | Lets the guard hook accept one edit of a protected file |
+| `CLAUDE_PROJECT_DIR`   | set by Claude Code                  | Project root used by the guard hook                     |

@@ -16,7 +16,7 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 | `brand/keys.json`                                            | PUBLIC Ed25519 keys for the signed live manifest                                                          | Owner only                             |
 | `scripts/generate/` + `generate.ts`                          | Model loader, validator and one emitter per output                                                        | Yes                                    |
 | `src/core`, `react`, `native`, `elements`, `css`, `tailwind` | Package source. Files headed `GENERATED FILE` are outputs                                                 | Only the non-generated ones            |
-| `platforms/`                                                 | Python, Flutter, Swift, Android, Office, e-mail, print (tokens generated, glue hand-written)              | Glue only                              |
+| `platforms/`                                                 | Python, Flutter, Swift, Android, Office, e-mail, print, Adobe (tokens generated, glue hand-written)       | Glue only                              |
 | `claude-design-system/`                                      | Artifact link, `STATE.json` fingerprint, logo upload ids                                                  | Via the tools                          |
 | `adobe/`                                                     | Generated Adobe Express payload, `STATE.json`, runbook                                                    | `README.md`/`STATE.json` via the tool  |
 | `figma/`                                                     | Generated sync payload, `STATE.json`, runbook                                                             | `README.md`/`STATE.json` via the tool  |
@@ -60,9 +60,13 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 
 `npm run generate` · `generate:check` · `typecheck` · `lint` · `format:check` · `test` · `build` · `build:fonts` · `build:logos` · `build:channel` · `build:platforms` · `build:site -- --base /` · `build:pdf` · `test:dist` · `test:e2e` · `test:site` · `verify:release` · `pdf:check` · `version:check` · `figma:check` · `adobe:check` · `claude-ds:check` · `logo:check` · `font:check` · `preview`
 
-Tools used by the recipes: `build:claude-ds` · `claude-ds:record` · `figma:record` · `adobe:record` · `links:check` (needs the network; CI runs it weekly) · `changelog:check` (CI runs it on pull requests) · `logo:measure` · `font:measure` · `manifest` · `format` · `verify` · `check-types` · `prepublishOnly`. `test/docs.test.ts` fails when a script, workflow or platform folder is undocumented, or the README names an old version.
+Tools used by the recipes: `build:claude-ds` · `claude-ds:record` · `figma:record` · `adobe:record` · `links:check` and `expiry:check` (need the network; CI runs them weekly) · `changelog:check` (CI runs it on pull requests) · `logo:measure` · `font:measure` · `manifest` · `format` · `verify` · `check-types` · `prepublishOnly`. `test/docs.test.ts` fails when a script, workflow or platform folder is undocumented, or the README names an old version.
 
 Run the full set before saying "done". `npm test` needs no build; the dist/e2e/site tests need `build`, `build:fonts`, `build:logos` first.
+
+## Pins Dependabot cannot update
+
+Check these by hand a few times a year: the Flutter version and commit and the Gradle version in `platforms.yml`; Android Gradle plugin and Kotlin major releases (they need a newer Gradle); `platforms/flutter/pubspec.yaml` constraints (generated: change the emitter); the Node version in `.node-version` and the workflow matrices.
 
 ## Website and PDF
 

@@ -1,7 +1,7 @@
 changelog:
   exclude:
     labels: [skip-changelog]
-    authors: [dependabot]
+    authors: [dependabot, 'dependabot[bot]']
   categories:
     - title: Brand changes
       labels: [brand-change]

@@ -27,7 +27,7 @@ Latest major only (currently 2.x).
 
 ## Key management and incident response
 
-- Keep the private key in a KMS/HSM; CI signs via short-lived, access-controlled credentials; never commit `*.jwk`/`*.pem` (git-ignored).
+- The private key is the `HEXA_SIGNING_JWK` secret of the `signing` environment (limited to `main` and `v*` tags), with a backup in the owner's password manager; it is not held in a KMS/HSM. Never commit `*.jwk`/`*.pem` (git-ignored).
 - **Rotation:** add the new key to `brand/keys.json` (second slot) and release the package, wait for apps to adopt it, then sign with the new key and later drop the old one. `build:channel` refuses to sign with a key that is not listed.
-- **Suspected key compromise:** stop signing; publish a new key; ship app updates trusting only the new `kid`; bump the baseline `revision` in a package release so previously issued manifests become rollbacks; rotate hosting credentials. Because keys are pinned in app builds, revocation is **only as fast as your app release cycle**. Keep `expiresAt` short (e.g. 30 days) on issued manifests to bound exposure.
-- **npm account:** enforce 2FA, use granular/automation tokens scoped to this package, require approval on the `release` environment.
+- **Suspected key compromise:** stop signing; publish a new key; ship app updates trusting only the new `kid`; bump the baseline `revision` in a package release so previously issued manifests become rollbacks; rotate hosting credentials. Because keys are pinned in app builds, revocation is **only as fast as your app release cycle**. Issued manifests expire after 120 days by default and the signer refuses more than 180 (`--expires-days` shortens it). The monthly Pages run renews the manifest and the weekly CI run fails when fewer than 60 days remain. GitHub pauses schedules in a repository with no activity for 60 days: re-enable them under Actions.
+- **Registries:** publishing is off. When switched on it uses OIDC trusted publishing (no stored tokens); keep 2FA on the registry accounts and approval on the `release` environment.

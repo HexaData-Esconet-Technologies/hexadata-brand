@@ -46,7 +46,17 @@ put(
 );
 for (const p of ['python', 'flutter', 'swift', 'android']) cpSync(join(root, 'LICENSE'), join(out, p, 'LICENSE'));
 for (const p of ['python', 'flutter', 'swift', 'android']) cpSync(join(root, 'BRAND-LICENSE.md'), join(out, p, 'BRAND-LICENSE.md'));
-cpSync(join(root, 'brand/fonts/licenses'), join(out, 'office/fonts/licenses'), { recursive: true });
+// The fonts are SIL OFL: every package that carries them carries their licence texts and the NOTICE too.
+for (const p of ['python', 'flutter', 'swift', 'android']) cpSync(join(root, 'NOTICE'), join(out, p, 'NOTICE'));
+for (const dir of [
+  'python/src/hexadata_brand/assets/licenses',
+  'flutter/licenses',
+  'swift/Sources/HexaDataBrand/Resources/licenses',
+  'android/hexadata-brand/src/main/assets/licenses',
+  'office/fonts/licenses',
+]) {
+  copy('brand/fonts/licenses', dir);
+}
 copy('platforms/adobe', 'adobe');
 const adobe = JSON.parse(readFileSync(join(root, 'adobe/sync-payload.json'), 'utf8'));
 writeFileSync(join(out, 'adobe/HexaData.ase'), toAse('HexaData', adobe.colors));

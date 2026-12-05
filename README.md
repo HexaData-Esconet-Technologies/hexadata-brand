@@ -20,7 +20,7 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 
 </div>
 
-> **Status:** v2.1.3 is released ([release notes](https://github.com/atriganguly/hexadata-brand/releases/tag/v2.1.3)). npm and PyPI publishing arrives with trusted publishing in v2.2; until then install from the GitHub release assets or use the hosted channel.
+> **Status:** v2.1.3 is released ([release notes](https://github.com/atriganguly/hexadata-brand/releases/tag/v2.1.3)). npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
 
 ## Contents
 
@@ -52,7 +52,7 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 ## Install
 
 ```bash
-npm install @hexadata/brand        # once published to npm (planned with v2.2)
+npm install @hexadata/brand        # only after npm publishing is switched on (not published yet)
 npm install https://github.com/atriganguly/hexadata-brand/releases/download/v2.1.3/hexadata-brand-2.1.3.tgz   # today
 ```
 
@@ -223,12 +223,12 @@ To use the hosted channel add `connect-src https://atriganguly.github.io; img-sr
 
 ```bash
 npm run build
-npm run manifest -- keygen 2026-11 ./brand-signing.jwk     # prints {kid, publicKey}; add the public key to brand/keys.json, release
+npm run manifest -- keygen <new-kid> ./brand-signing.jwk     # prints {kid, publicKey}; add the public key to brand/keys.json, release
 HEXA_SIGNING_JWK="$(cat brand-signing.jwk)" npm run build:channel -- --require-signed   # sign + assemble the channel
-npm run manifest -- verify channel-out/v2/manifest.json 2026-11 <public-key>
+npm run manifest -- verify channel-out/v2/manifest.json 2026-12 <public-key>
 ```
 
-Use a KMS/HSM or a protected CI secret for the production key; never commit it. Rotation and compromise response: [SECURITY.md](SECURITY.md).
+The production key is a protected CI secret (environment `signing`) with an offline backup; never commit it. Rotation and compromise response: [SECURITY.md](SECURITY.md).
 
 ## Website, Brand Kit PDF and local preview
 
@@ -260,14 +260,14 @@ allowed pairing drops below its WCAG minimum or if generated files drift.
 ## Documents
 
 [ACCESSIBILITY.md](ACCESSIBILITY.md) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [docs/COMPLIANCE.md](docs/COMPLIANCE.md) ·
-[docs/contrast-matrix.md](docs/contrast-matrix.md) · [docs/AMENDMENT-REQUEST.md](docs/AMENDMENT-REQUEST.md) · [CHANGELOG.md](CHANGELOG.md)
+[docs/API.md](docs/API.md) (every export and element) · [docs/contrast-matrix.md](docs/contrast-matrix.md) · [docs/AMENDMENT-REQUEST.md](docs/AMENDMENT-REQUEST.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ## How it is verified
 
 Every push runs (see [`.github/workflows`](.github/workflows)):
 
 - Generated files match `brand/` (`generate:check`), TypeScript strict, ESLint, Prettier, unit, golden and public-API contract tests.
-- Built output on Node 22 and 24: dist tests, consumer type-checks (ESM and CJS), `publint`, `attw`, tarball whitelist and size, zero runtime dependencies, `npm audit`.
+- Built output also loads on Node 20. On Node 22 and 24: dist tests, consumer type-checks (ESM and CJS), `publint`, `attw`, tarball whitelist and size, zero runtime dependencies, `npm audit`.
 - Real Chromium: strict CSP, no third-party requests, nothing stored, signed update applied, forged update ignored, computed contrast of every component in light and dark.
 - Pull requests that change what ships need a changelog entry; every export, script, workflow and platform folder must be documented.
 - The website: axe WCAG 2.2 AA in light and dark on every page, links, console errors, phone width.
@@ -277,7 +277,7 @@ Every push runs (see [`.github/workflows`](.github/workflows)):
 | Workflow                                                           | When                       | What                                                         |
 | ------------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------ |
 | [`ci.yml`](.github/workflows/ci.yml)                               | push, pull request, weekly | Generated files, types, lint, tests, package, browser checks |
-| [`platforms.yml`](.github/workflows/platforms.yml)                 | platform or brand changes  | Python, Flutter, Swift and Android builds                    |
+| [`platforms.yml`](.github/workflows/platforms.yml)                 | pull request, push to main | Python, Flutter, Swift and Android builds                    |
 | [`codeql.yml`](.github/workflows/codeql.yml)                       | push, pull request, weekly | Code scanning                                                |
 | [`dependency-review.yml`](.github/workflows/dependency-review.yml) | pull request               | Blocks new dependencies with high-severity advisories        |
 | [`scorecard.yml`](.github/workflows/scorecard.yml)                 | push, weekly               | OpenSSF Scorecard                                            |
