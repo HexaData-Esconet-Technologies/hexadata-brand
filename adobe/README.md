@@ -1,6 +1,6 @@
 # Adobe Express brand: "HexaData"
 
-The Express brand (library `STATE.json` → `brandUrn`, private to the owner) lets Express designs use the official colours, fonts and logos. `adobe/sync-payload.json` is **generated** from `brand/` (never edit it) and `STATE.json` records the payload the Express brand was last updated to.
+The Express brand <https://express.adobe.com/brands/urn:aaid:sc:AP:f995edc6-c7e3-435b-9dc5-b5bf5b7294f6> (private to the owner; also in `STATE.json`) lets Express designs use the official colours, fonts and logos. `adobe/sync-payload.json` is **generated** from `brand/` (never edit it) and `STATE.json` records the payload the Express brand was last updated to.
 
 ## What the brand holds
 
