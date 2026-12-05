@@ -1,9 +1,9 @@
 # GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`).
 name: hexadata_brand
 description: HexaData brand colours, typography and Material 3 themes for Flutter.
-version: 2.1.4
-homepage: https://atriganguly.github.io/hexadata-brand
-repository: https://github.com/atriganguly/hexadata-brand
+version: 2.1.5
+homepage: https://hexadata-esconet-technologies.github.io/hexadata-brand
+repository: https://github.com/HexaData-Esconet-Technologies/hexadata-brand
 publish_to: none # flip once the pub.dev publisher is set up
 
 environment:

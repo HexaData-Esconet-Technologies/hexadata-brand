@@ -162,7 +162,7 @@ put('tokens.json', JSON.stringify(tokens, null, 2));
 const logoRows = logoDoc.variants.map((v) => `| \`${v.id}\` | ${v.form} | ${v.tone} | ${v.background} |`).join('\n');
 put(
   'README.md',
-  `Use this system for ANYTHING that carries the HexaData brand: web pages, apps, slides, documents, e-mails, charts, social posts. It is generated from the official repository (https://github.com/atriganguly/hexadata-brand, Brand Kit v${pkg.version.split('.').slice(0, 2).join('.')}, brand revision ${core.BRAND_REVISION}, package \`@hexadata/brand\` ${pkg.version.split('.').slice(0, 2).join('.')}.x); the repository is the source of truth and always wins.
+  `Use this system for ANYTHING that carries the HexaData brand: web pages, apps, slides, documents, e-mails, charts, social posts. It is generated from the official repository (https://github.com/HexaData-Esconet-Technologies/hexadata-brand, Brand Kit v${pkg.version.split('.').slice(0, 2).join('.')}, brand revision ${core.BRAND_REVISION}, package \`@hexadata/brand\` ${pkg.version.split('.').slice(0, 2).join('.')}.x); the repository is the source of truth and always wins.
 
 ## Content fundamentals
 
@@ -194,9 +194,9 @@ The brand defines no icon set. Use plain text labels, native browser controls an
 
 ## Using the brand in code
 
-- Web: \`npm install @hexadata/brand\`, then \`@import '@hexadata/brand/all.css'\` and \`@import '@hexadata/brand/fonts.css'\`; components are \`.hd-*\` classes (\`hd-btn\`, \`hd-card\`, \`hd-alert\`...), React wrappers in \`@hexadata/brand/react\`, web components \`<hexa-logo>\`, \`<hexa-tagline>\`. No build step: https://atriganguly.github.io/hexadata-brand/v2/css/all.css and /v2/js/hexadata.js.
-- Variables are \`--hd-<name>\` in the package (this system's compiled \`tokens.css\` uses the bare names). Tailwind v3/v4, React Native, Flutter, SwiftUI, Android, Python, Office, e-mail and print outputs exist; see the website https://atriganguly.github.io/hexadata-brand/stacks/.
-- Full reference website: https://atriganguly.github.io/hexadata-brand/ and the Brand Kit PDF https://atriganguly.github.io/hexadata-brand/downloads/.
+- Web: \`npm install @hexadata/brand\`, then \`@import '@hexadata/brand/all.css'\` and \`@import '@hexadata/brand/fonts.css'\`; components are \`.hd-*\` classes (\`hd-btn\`, \`hd-card\`, \`hd-alert\`...), React wrappers in \`@hexadata/brand/react\`, web components \`<hexa-logo>\`, \`<hexa-tagline>\`. No build step: https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/css/all.css and /v2/js/hexadata.js.
+- Variables are \`--hd-<name>\` in the package (this system's compiled \`tokens.css\` uses the bare names). Tailwind v3/v4, React Native, Flutter, SwiftUI, Android, Python, Office, e-mail and print outputs exist; see the website https://hexadata-esconet-technologies.github.io/hexadata-brand/stacks/.
+- Full reference website: https://hexadata-esconet-technologies.github.io/hexadata-brand/ and the Brand Kit PDF https://hexadata-esconet-technologies.github.io/hexadata-brand/downloads/.
 
 ## Legal: do not misuse the brand
 

@@ -1,6 +1,6 @@
 # HexaDataBrand (Swift / SwiftUI)
 
-Add the package by URL (`https://github.com/atriganguly/hexadata-brand`, product `HexaDataBrand`), then:
+Add the package by URL (`https://github.com/HexaData-Esconet-Technologies/hexadata-brand`, product `HexaDataBrand`), then:
 
 ```swift
 import HexaDataBrand

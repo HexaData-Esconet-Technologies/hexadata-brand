@@ -1,26 +1,26 @@
 <div align="center">
 
-# <picture><source media="(prefers-color-scheme: dark)" srcset="https://atriganguly.github.io/hexadata-brand/v2/logo/icon-on-dark-256.png"><img src="https://atriganguly.github.io/hexadata-brand/v2/logo/icon-on-light-256.png" alt="HexaData" width="64" height="64" align="absmiddle"></picture> @hexadata/brand
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/logo/icon-on-dark-256.png"><img src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/logo/icon-on-light-256.png" alt="HexaData" width="64" height="64" align="absmiddle"></picture> @hexadata/brand
 
 **Supercomputing, On-demand.**<br>
 Engineered in India. Built for the World.
 
 The official HexaData brand system: logo, colour, type, foundations and components for web, React, React Native, Flutter, SwiftUI, Android, Python, Office, e-mail and print. One source, generated everywhere, updated everywhere.
 
-[![CI](https://github.com/atriganguly/hexadata-brand/actions/workflows/ci.yml/badge.svg)](https://github.com/atriganguly/hexadata-brand/actions/workflows/ci.yml)
-[![Pages](https://github.com/atriganguly/hexadata-brand/actions/workflows/pages.yml/badge.svg)](https://github.com/atriganguly/hexadata-brand/actions/workflows/pages.yml)
-[![Release](https://img.shields.io/github/v/release/atriganguly/hexadata-brand?label=release)](https://github.com/atriganguly/hexadata-brand/releases/latest)
+[![CI](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/actions/workflows/ci.yml/badge.svg)](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/actions/workflows/ci.yml)
+[![Pages](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/actions/workflows/pages.yml/badge.svg)](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/actions/workflows/pages.yml)
+[![Release](https://img.shields.io/github/v/release/HexaData-Esconet-Technologies/hexadata-brand?label=release)](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/latest)
 [![Software: Apache-2.0](https://img.shields.io/badge/software-Apache--2.0-blue)](LICENSE)
 [![Brand assets: all rights reserved](https://img.shields.io/badge/brand%20assets-all%20rights%20reserved-lightgrey)](BRAND-LICENSE.md)
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-success)](ACCESSIBILITY.md)
 ![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-success)
 ![Node >=20](https://img.shields.io/badge/node-%3E%3D20-informational)
 
-[**Website**](https://atriganguly.github.io/hexadata-brand/) · [Brand Kit PDF](https://atriganguly.github.io/hexadata-brand/downloads/) · [Stacks](https://atriganguly.github.io/hexadata-brand/stacks/) · [Components](https://atriganguly.github.io/hexadata-brand/components/) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[**Website**](https://hexadata-esconet-technologies.github.io/hexadata-brand/) · [Brand Kit PDF](https://hexadata-esconet-technologies.github.io/hexadata-brand/downloads/) · [Stacks](https://hexadata-esconet-technologies.github.io/hexadata-brand/stacks/) · [Components](https://hexadata-esconet-technologies.github.io/hexadata-brand/components/) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
-> **Status:** v2.1.4 is released ([release notes](https://github.com/atriganguly/hexadata-brand/releases/tag/v2.1.4)). npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
+> **Status:** v2.1.5 is released ([release notes](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/tag/v2.1.5)). npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
 
 ## Contents
 
@@ -53,7 +53,7 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 
 ```bash
 npm install @hexadata/brand        # only after npm publishing is switched on (not published yet)
-npm install https://github.com/atriganguly/hexadata-brand/releases/download/v2.1.4/hexadata-brand-2.1.4.tgz   # today
+npm install https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/download/v2.1.5/hexadata-brand-2.1.5.tgz   # today
 ```
 
 No package manager? Link the hosted files directly (see [Live brand updates](#live-brand-updates-on-by-default-silent-on-failure)). Other platforms are in the release assets and in [`platforms/`](platforms/README.md).
@@ -117,7 +117,7 @@ import { HexaLogo } from '@hexadata/brand/react';
 ```
 
 ```html
-<script src="https://atriganguly.github.io/hexadata-brand/v2/js/hexadata.js"></script>
+<script src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/js/hexadata.js"></script>
 <hexa-logo form="horizontal"></hexa-logo>
 ```
 
@@ -178,9 +178,9 @@ Change the logo, a colour or a tagline in this repository and every app updates 
 ```
 
 ```html
-<script src="https://atriganguly.github.io/hexadata-brand/v2/js/hexadata.js"></script>
+<script src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/js/hexadata.js"></script>
 <!-- live: on -->
-<script src="https://atriganguly.github.io/hexadata-brand/v2/js/hexadata.js" data-hd-live="off"></script>
+<script src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/js/hexadata.js" data-hd-live="off"></script>
 <!-- live: off -->
 ```
 
@@ -192,8 +192,8 @@ Your own manifest instead of the brand channel: `<HexaProvider remote={{ url, ke
 
 ```html
 <script
-  src="https://atriganguly.github.io/hexadata-brand/2.1.4/js/hexadata.js"
-  integrity="sha384-…the value of js/hexadata.js in /2.1.4/integrity.json"
+  src="https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.5/js/hexadata.js"
+  integrity="sha384-…the value of js/hexadata.js in /2.1.5/integrity.json"
   crossorigin="anonymous"
 ></script>
 ```
@@ -217,7 +217,7 @@ Nothing here needs `unsafe-inline`, `unsafe-eval` or inline scripts. Self-hosted
 default-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'
 ```
 
-To use the hosted channel add `connect-src https://atriganguly.github.io; img-src 'self' https://atriganguly.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path (`https://atriganguly.github.io/hexadata-brand/2.1.4/`), never to the whole origin.
+To use the hosted channel add `connect-src https://hexadata-esconet-technologies.github.io; img-src 'self' https://hexadata-esconet-technologies.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path (`https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.5/`), never to the whole origin.
 
 ### Operating keys and manifests
 
