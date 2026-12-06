@@ -14,3 +14,10 @@ test('every action is pinned to a full commit SHA', () => {
   );
   assert.deepEqual(loose, []);
 });
+
+test('the release workflow writes its notes outside the checkout, which later steps format-check', () => {
+  const release = readFileSync(new URL('../.github/workflows/release.yml', import.meta.url), 'utf8');
+  const build = release.slice(release.indexOf('  build:'), release.indexOf('  sign:'));
+  assert.match(build, /> "\$RUNNER_TEMP\/notes\/notes\.md"/);
+  assert.doesNotMatch(build, /mkdir -p notes|> notes\//);
+});
