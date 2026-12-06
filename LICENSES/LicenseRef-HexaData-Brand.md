@@ -38,12 +38,12 @@ Send them to the HexaData Marketing owner at **marketing@hexadata.in**, the only
 
 ## Terms
 
-- **Limited permission.** Any permission in or under this policy is non-exclusive, non-transferable and royalty-free unless agreed otherwise in writing. Esconet Technologies Limited may withdraw it by notice, and the use must then stop within a reasonable time. This does not limit uses permitted by law, or rights under the Apache License 2.0 or the SIL Open Font License.
+- **Limited permission.** Any permission in or under this policy is non-exclusive, non-transferable and royalty-free unless agreed otherwise in writing. Esconet Technologies Limited may withdraw it by notice, and the use must then stop within a reasonable time. This does not limit uses permitted by law, or rights under the licences that cover the software and the fonts.
 - **No warranty.** The Brand Assets are provided "as is", without warranty of any kind, express or implied, including title, non-infringement and fitness for a particular purpose.
 - **Liability.** To the extent the law allows, Esconet Technologies Limited is not liable for any loss or damage arising from use of the Brand Assets.
 - **Reserved rights.** All rights not expressly granted are reserved. Goodwill arising from use of the names, logos and taglines belongs to Esconet Technologies Limited.
 - **In writing.** "Written permission", "written approval" and "in writing" mean an e-mail sent from marketing@hexadata.in or a document signed by an authorised signatory of Esconet Technologies Limited.
-- **Changes.** Esconet Technologies Limited may update this policy. The current version in the official repository applies, and where it differs from usage statements in a Brand Kit, this policy applies.
+- **Changes.** Esconet Technologies Limited may update this policy. The current version published by Esconet Technologies Limited applies, and where it differs from usage statements in a Brand Kit, this policy applies.
 - **Severability.** If any term cannot be enforced, the rest of the policy is not affected.
 - **Governing law.** This policy is governed by the laws of India. The courts at New Delhi have non-exclusive jurisdiction.
 
