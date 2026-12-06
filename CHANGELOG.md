@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.6 (2026-12-06)
+
+Chore release: no change to any brand value, colour, shape or component style.
+
+- Contact: marketing@hexadata.in is the only official contact; the alternative address is withdrawn. The Brand Kit v2.1 PDF is regenerated.
+- Brand licence v1.1: terms added (limited and revocable permission, no warranty, liability, reserved rights, written approval, changes, severability, governing law of India with non-exclusive jurisdiction of the courts at New Delhi).
+- Licensing: `LICENSE` is the exact Apache-2.0 text; `NOTICE` describes the fonts accurately; the npm licence expression includes OFL-1.1; a generated REUSE layout (`LICENSES/`, `REUSE.toml`); every platform bundle carries `NOTICE` and the brand licence.
+- Documentation: privacy and "no third-party requests" claims corrected; `brand/` and `test/` documented; how to verify a release; more drift tests.
+- CI: Pages refuses to deploy an unsigned channel; the monthly run keeps the schedules enabled; release notes come from this changelog.
+
 ## 2.1.5 (2026-12-06)
 
 Chore release: no change to any brand value, colour, shape or component style.

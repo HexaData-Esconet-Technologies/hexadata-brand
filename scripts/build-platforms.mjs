@@ -44,10 +44,11 @@ put(
   'android/hexadata-brand/src/main/res/drawable-nodpi',
   androidLogo,
 );
-for (const p of ['python', 'flutter', 'swift', 'android']) cpSync(join(root, 'LICENSE'), join(out, p, 'LICENSE'));
-for (const p of ['python', 'flutter', 'swift', 'android']) cpSync(join(root, 'BRAND-LICENSE.md'), join(out, p, 'BRAND-LICENSE.md'));
+const bundles = ['python', 'flutter', 'swift', 'android', 'office', 'email', 'print'];
+for (const p of bundles) cpSync(join(root, 'LICENSE'), join(out, p, 'LICENSE'));
+for (const p of bundles) cpSync(join(root, 'BRAND-LICENSE.md'), join(out, p, 'BRAND-LICENSE.md'));
 // The fonts are SIL OFL: every package that carries them carries their licence texts and the NOTICE too.
-for (const p of ['python', 'flutter', 'swift', 'android']) cpSync(join(root, 'NOTICE'), join(out, p, 'NOTICE'));
+for (const p of bundles) cpSync(join(root, 'NOTICE'), join(out, p, 'NOTICE'));
 for (const dir of [
   'python/src/hexadata_brand/assets/licenses',
   'flutter/licenses',

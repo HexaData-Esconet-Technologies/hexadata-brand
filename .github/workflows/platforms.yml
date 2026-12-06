@@ -15,10 +15,17 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: '3.12' }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 22, cache: npm }
+      # The wheel is built from the staged copy, which is what releases ship (fonts, logos and licence files included).
+      - run: npm ci --ignore-scripts && npm run build && npm run build:logos && npm run build:platforms
       - run: pip install --require-hashes -r platforms/python/requirements-ci.txt
       - name: Build the wheel with the hash-pinned backend and unpack it
         run: |
-          (cd platforms/python && python -m hatchling build -t wheel -d "$RUNNER_TEMP/wheel")
+          (cd dist/platforms/python && python -m hatchling build -t wheel -d "$RUNNER_TEMP/wheel")
+          for f in /licenses/LICENSE /licenses/NOTICE /licenses/BRAND-LICENSE.md inter-tight-OFL.txt; do
+            python -m zipfile -l "$RUNNER_TEMP"/wheel/*.whl | grep -q "$f" || { echo "wheel lacks $f"; exit 1; }
+          done
           python -m zipfile -e "$RUNNER_TEMP"/wheel/*.whl "$(python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
       - run: python -I -m unittest discover -s platforms/python/tests -v
 

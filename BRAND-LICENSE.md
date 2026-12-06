@@ -1,6 +1,6 @@
 # HexaData Brand Assets Licence and Trademark Policy
 
-**Who this is from:** Esconet Technologies Limited, owner of the HexaData brand ("HexaData").
+**Who this is from:** Esconet Technologies Limited, owner of the HexaData brand.
 
 ## The HexaData Brand Assets
 
@@ -20,7 +20,7 @@ You may use the logos and names **unmodified**, for these purposes only, and onl
 3. **"Logo garden"** displays that list HexaData among other companies you genuinely work with.
 4. **Educational or research** applications that actually use HexaData technologies and products.
 5. **Factual references** to HexaData in plain text (for example "runs on HexaData servers"), without the logo.
-6. Any other use that HexaData has **approved in writing**.
+6. Any other use that Esconet Technologies Limited has **approved in writing**.
 
 ## What you may not do without written permission
 
@@ -32,21 +32,34 @@ You may use the logos and names **unmodified**, for these purposes only, and onl
 
 ## Questions, permission requests, reports of misuse
 
-Send them to the HexaData Marketing owner: **marketing@hexadata.in** (alternative: **sales@hexadata.in**). Esconet may ask you to stop or correct any use that breaches this policy.
+Send them to the HexaData Marketing owner at **marketing@hexadata.in**, the only official contact for the HexaData brand. Esconet Technologies Limited may ask you to stop or correct any use that breaches this policy.
+
+## Terms
+
+- **Limited permission.** Any permission in or under this policy is non-exclusive, non-transferable and royalty-free unless agreed otherwise in writing. Esconet Technologies Limited may withdraw it by notice, and the use must then stop within a reasonable time. This does not limit uses permitted by law, or rights under the Apache License 2.0 or the SIL Open Font License.
+- **No warranty.** The Brand Assets are provided "as is", without warranty of any kind, express or implied, including title, non-infringement and fitness for a particular purpose.
+- **Liability.** To the extent the law allows, Esconet Technologies Limited is not liable for any loss or damage arising from use of the Brand Assets.
+- **Reserved rights.** All rights not expressly granted are reserved. Goodwill arising from use of the names, logos and taglines belongs to Esconet Technologies Limited.
+- **In writing.** "Written permission", "written approval" and "in writing" mean an e-mail sent from marketing@hexadata.in or a document signed by an authorised signatory of Esconet Technologies Limited.
+- **Changes.** Esconet Technologies Limited may update this policy. The current version in the official repository applies, and where it differs from usage statements in a Brand Kit, this policy applies.
+- **Severability.** If any term cannot be enforced, the rest of the policy is not affected.
+- **Governing law.** This policy is governed by the laws of India. The courts at New Delhi have non-exclusive jurisdiction.
+
+Version 1.1 of this policy, last updated 2026-12-06.
 
 <!-- public-end -->
 
 ## About this repository (not part of the public policy page)
 
-**Status:** v1.0 of this policy, derived from the usage rules in _HexaData Brand Kit v1.0_. Approved on behalf of Esconet Technologies Limited's counsel by the HexaData Marketing owner on 2026-11-15.
+**Status:** this policy is derived from the usage rules in _HexaData Brand Kit v1.0_.
 
 This repository is **two things with two licences**:
 
-|                                                                                                                                                | Licence                                                                                                            |
-| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **The software**: generators, build scripts, CSS/React/React Native/web-component source, tests, docs, workflows (everything not listed below) | **Apache License 2.0** ([LICENSE](LICENSE)). Use it for anything, including your own brand.                        |
-| **The HexaData Brand Assets** (listed below)                                                                                                   | **Not open source.** All rights reserved by Esconet Technologies Limited, except as stated here.                   |
-| **The fonts** (Space Grotesk, Inter Tight, JetBrains Mono in `brand/fonts`, `dist/fonts`, `dist/css/fonts`)                                    | Their own **SIL Open Font License 1.1** (see `dist/licenses/`). Free to use, unmodified or modified under the OFL. |
+|                                                                                                                                                | Licence                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **The software**: generators, build scripts, CSS/React/React Native/web-component source, tests, docs, workflows (everything not listed below) | **Apache License 2.0** ([LICENSE](LICENSE)). Use it for anything, including your own brand.                                                    |
+| **The HexaData Brand Assets** (listed below)                                                                                                   | **Not open source.** All rights reserved by Esconet Technologies Limited, except as stated here.                                               |
+| **The fonts** (Space Grotesk, Inter Tight, JetBrains Mono in `brand/fonts`, `dist/fonts`, `dist/css/fonts`)                                    | Their own **SIL Open Font License 1.1** (see `brand/fonts/licenses/` and `dist/licenses/`). Free to use, unmodified or modified under the OFL. |
 
 Nothing in the Apache License grants any right to HexaData's trade names, trademarks or service marks (Apache-2.0 section 6).
 
@@ -67,4 +80,4 @@ Apps, sites and documents **built by or for HexaData / Esconet** use the officia
 
 ### Using this repository for your own brand
 
-The software is designed to be reused: the whole identity lives in `brand/`, and everything else is generated from it. To build **your own** brand system, fork or copy the repository under Apache-2.0 and follow [docs/USE-FOR-YOUR-OWN-BRAND.md](docs/USE-FOR-YOUR-OWN-BRAND.md): replace the contents of `brand/` with your own, remove the HexaData Brand Assets above, and rename the packages. Do **not** keep HexaData's names, logos, taglines or brand pack in your fork.
+The software is designed to be reused: the whole identity lives in `brand/`, and everything else is generated from it. To build **your own** brand system, fork or copy the repository under Apache-2.0 (give a fork its own repository name before publishing it as your brand) and follow [docs/USE-FOR-YOUR-OWN-BRAND.md](docs/USE-FOR-YOUR-OWN-BRAND.md): replace the contents of `brand/` with your own, remove the HexaData Brand Assets above, and rename the packages. Do **not** keep HexaData's names, logos, taglines or brand pack in your fork.

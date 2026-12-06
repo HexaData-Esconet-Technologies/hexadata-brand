@@ -49,7 +49,7 @@ npm run test:dist && npm run test:e2e && npm run test:site && npm run verify:rel
 
 - Small, focused, with a clear title in the imperative (`fix: ...`, `feat: ...`, `docs: ...`). PRs are squash-merged, so the title becomes the commit message.
 - Fill in the template checklist honestly, including anything you could not verify.
-- By contributing you agree that your contribution is licensed under Apache-2.0 (the software). You cannot contribute HexaData trademarks or brand assets; see [BRAND-LICENSE.md](BRAND-LICENSE.md).
+- By contributing you confirm that the work is yours to submit, and you agree that it is licensed under Apache-2.0 (the software). You cannot contribute HexaData trademarks or brand assets; see [BRAND-LICENSE.md](BRAND-LICENSE.md).
 
 ### Review and testing policy
 

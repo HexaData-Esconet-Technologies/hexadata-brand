@@ -1,4 +1,4 @@
-<div align="center">
+<div>
 
 # <picture><source media="(prefers-color-scheme: dark)" srcset="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/logo/icon-on-dark-256.png"><img src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/logo/icon-on-light-256.png" alt="HexaData" width="64" height="64" align="absmiddle"></picture> @hexadata/brand
 
@@ -20,7 +20,7 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 
 </div>
 
-> **Status:** v2.1.5 is released ([release notes](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/tag/v2.1.5)). npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
+> **Status:** v2.1.6 is released ([release notes](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/tag/v2.1.6)). npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
 
 ## Contents
 
@@ -41,7 +41,7 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 | Hosted channel `/v2/` with a signed manifest                     | Apps that must update without a release              |
 | Website, Brand Kit PDF, Figma library, Claude design system      | Reference for people and for Claude                  |
 
-**Design goals:** brand-exact · WCAG-enforced · no third-party requests by default · no browser storage · no personal data · tamper-evident updates · zero runtime dependencies.
+**Design goals:** brand-exact · WCAG-enforced · no third-party requests apart from the live brand update from the brand origin, which you can turn off · no browser storage · no personal data · tamper-evident updates · zero runtime dependencies.
 
 ## Licence: open software, protected brand
 
@@ -53,7 +53,7 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 
 ```bash
 npm install @hexadata/brand        # only after npm publishing is switched on (not published yet)
-npm install https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/download/v2.1.5/hexadata-brand-2.1.5.tgz   # today
+npm install https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/download/v2.1.6/hexadata-brand-2.1.6.tgz   # today
 ```
 
 No package manager? Link the hosted files directly (see [Live brand updates](#live-brand-updates-on-by-default-silent-on-failure)). Other platforms are in the release assets and in [`platforms/`](platforms/README.md).
@@ -192,8 +192,8 @@ Your own manifest instead of the brand channel: `<HexaProvider remote={{ url, ke
 
 ```html
 <script
-  src="https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.5/js/hexadata.js"
-  integrity="sha384-…the value of js/hexadata.js in /2.1.5/integrity.json"
+  src="https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.6/js/hexadata.js"
+  integrity="sha384-…the value of js/hexadata.js in /2.1.6/integrity.json"
   crossorigin="anonymous"
 ></script>
 ```
@@ -202,12 +202,12 @@ Your own manifest instead of the brand channel: `<HexaProvider remote={{ url, ke
 
 Built by `npm run build:channel` and deployed to GitHub Pages (later your own domain; only `brand/content.json` `origin` changes):
 
-| Path                                                                                      | What                                                                                                                     |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `/v2/`                                                                                    | **Evergreen**: follows `main`; no integrity guarantee. Use it only if updates without a release matter more than pinning |
-| `/<version>/`                                                                             | **Released** copy, served from that release's channel archive; pin it and use the SRI hashes in `integrity.json`         |
-| `css/{all,hexadata,base,components,fonts}.css`, `js/hexadata.js`, `logo/*`, `fonts/ttf/*` | Assets (`css/fonts/*.woff2` are referenced by `css/fonts.css`)                                                           |
-| `tokens.json`, `manifest.json`, `integrity.json`, `version.json`                          | Resolved tokens for tooling, the signed manifest, SRI hashes, build info                                                 |
+| Path                                                                                                     | What                                                                                                                     |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `/v2/`                                                                                                   | **Evergreen**: follows `main`; no integrity guarantee. Use it only if updates without a release matter more than pinning |
+| `/<version>/`                                                                                            | **Released** copy, served from that release's channel archive; pin it and use the SRI hashes in `integrity.json`         |
+| `css/{all,hexadata,base,components,fonts,fonts-fallback}.css`, `js/hexadata.js`, `logo/*`, `fonts/ttf/*` | Assets (`css/fonts/*.woff2` are referenced by `css/fonts.css`)                                                           |
+| `tokens.json`, `manifest.json`, `integrity.json`, `version.json`                                         | Resolved tokens for tooling, the signed manifest, SRI hashes, build info                                                 |
 
 ### Content-Security-Policy
 
@@ -217,7 +217,7 @@ Nothing here needs `unsafe-inline`, `unsafe-eval` or inline scripts. Self-hosted
 default-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'
 ```
 
-To use the hosted channel add `connect-src https://hexadata-esconet-technologies.github.io; img-src 'self' https://hexadata-esconet-technologies.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path (`https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.5/`), never to the whole origin.
+To use the hosted channel add `connect-src https://hexadata-esconet-technologies.github.io; img-src 'self' https://hexadata-esconet-technologies.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path (`https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.6/`), never to the whole origin.
 
 ### Operating keys and manifests
 
@@ -254,7 +254,7 @@ npm run test:dist && npm run test:e2e   # built output + real Chromium (strict C
 npm run verify:release # exports, banned APIs/URLs, tarball whitelist, consumer types, publint, attw
 ```
 
-**Changing the brand = edit `brand/` + the golden values in `test/tokens.test.ts`, run `npm run generate`.** CI fails if any
+**Changing the brand = edit `brand/` + the golden snapshot `test/golden/brand.golden.json` (`UPDATE_GOLDEN=1 npm test`), run `npm run generate`.** CI fails if any
 allowed pairing drops below its WCAG minimum or if generated files drift.
 
 ## Documents
@@ -276,7 +276,7 @@ Every push runs (see [`.github/workflows`](.github/workflows)):
 
 | Workflow                                                           | When                       | What                                                         |
 | ------------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------ |
-| [`ci.yml`](.github/workflows/ci.yml)                               | push, pull request, weekly | Generated files, types, lint, tests, package, browser checks |
+| [`ci.yml`](.github/workflows/ci.yml)                               | push to main, PR, weekly   | Generated files, types, lint, tests, package, browser checks |
 | [`platforms.yml`](.github/workflows/platforms.yml)                 | pull request, push to main | Python, Flutter, Swift and Android builds                    |
 | [`codeql.yml`](.github/workflows/codeql.yml)                       | push, pull request, weekly | Code scanning                                                |
 | [`dependency-review.yml`](.github/workflows/dependency-review.yml) | pull request               | Blocks new dependencies with high-severity advisories        |
@@ -286,8 +286,8 @@ Every push runs (see [`.github/workflows`](.github/workflows)):
 
 ---
 
-<div align="center">
+<div>
 
-HexaData and the HexaData logo are trademarks of Esconet Technologies Limited. Use of the name, logos and taglines is governed by [BRAND-LICENSE.md](BRAND-LICENSE.md). Software licensed under [Apache-2.0](LICENSE). Brand and permission questions: marketing@hexadata.in (alternative: sales@hexadata.in).
+HexaData, the HexaData logo and the HexaData taglines are trademarks of Esconet Technologies Limited. Use of the name, logos and taglines is governed by [BRAND-LICENSE.md](BRAND-LICENSE.md). Software licensed under [Apache-2.0](LICENSE). Brand and permission questions: marketing@hexadata.in.
 
 </div>

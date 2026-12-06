@@ -115,6 +115,7 @@ test('every platform package that carries the fonts carries their licences and t
     ['office', 'fonts/licenses'],
   ]) {
     assert.deepEqual(readdirSync(join(root, 'dist/platforms', pkg, dir)).sort(), licences, pkg);
-    if (pkg !== 'office') assert.ok(existsSync(join(root, 'dist/platforms', pkg, 'NOTICE')), `${pkg}/NOTICE`);
   }
+  for (const pkg of ['python', 'flutter', 'swift', 'android', 'office', 'email', 'print'])
+    for (const f of ['LICENSE', 'NOTICE', 'BRAND-LICENSE.md']) assert.ok(existsSync(join(root, 'dist/platforms', pkg, f)), `${pkg}/${f}`);
 });

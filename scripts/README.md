@@ -12,6 +12,7 @@ Build, generation and release tools. Run them through the npm scripts in `packag
 | `generate/validate.ts`             | Refuses to generate from an inconsistent source                   |
 | `generate/lib.ts`                  | Naming and number helpers for emitters                            |
 | `generate/api-docs.ts`             | `docs/API.md` from the package entry points                       |
+| `generate/licenses.ts`             | `LICENSES/` from the licence texts                                |
 | `generate/emitters/core-tokens.ts` | Token modules of the core package                                 |
 | `generate/emitters/css.ts`         | CSS variables                                                     |
 | `generate/emitters/tailwind-v3.ts` | Tailwind v3 preset                                                |
@@ -87,7 +88,7 @@ Build, generation and release tools. Run them through the npm scripts in `packag
 | `check-changelog.mjs` | `--base`                                                     |
 | `check-version.mjs`   | `--list`                                                     |
 | `verify-package.mjs`  | `--strict`                                                   |
-| `build.mjs`           | none of its own                                              |
+| `build.mjs`           | `--tsconfig` (default `tsconfig.build.json`)                 |
 | `check-expiry.mjs`    | `--days` (default 60)                                        |
 
 | Name                   | Where                               | Meaning                                                 |
@@ -101,3 +102,7 @@ Build, generation and release tools. Run them through the npm scripts in `packag
 | `PLAYWRIGHT_MODULE`    | local, optional                     | Alternative Playwright module for the browser tests     |
 | `HEXA_ALLOW_PROTECTED` | local, owner request only           | Lets the guard hook accept one edit of a protected file |
 | `CLAUDE_PROJECT_DIR`   | set by Claude Code                  | Project root used by the guard hook                     |
+| `UPDATE_GOLDEN`        | local, brand owner changes          | `1` rewrites the golden brand snapshot                  |
+| `UPDATE_CONTRACT`      | local                               | `1` rewrites the public-API snapshot                    |
+| `FLUTTER_VERSION`      | Platforms workflow                  | Pinned Flutter tag                                      |
+| `FLUTTER_COMMIT`       | Platforms workflow                  | Commit that tag must resolve to                         |

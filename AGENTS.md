@@ -64,9 +64,22 @@ Tools used by the recipes: `build:claude-ds` · `claude-ds:record` · `figma:rec
 
 Run the full set before saying "done". `npm test` needs no build; the dist/e2e/site tests need `build`, `build:fonts`, `build:logos` first.
 
+## Configuration files
+
+| File                                                                                             | What it controls                                           |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| `package.json`, `.node-version`, `.npmrc`                                                        | Scripts, engines, Node and npm behaviour                   |
+| `tsconfig.json`, `tsconfig.build.json`, `eslint.config.js`                                       | Types and lint rules                                       |
+| `.prettierrc`, `.prettierignore`, `.editorconfig`, `.gitattributes`                              | Formatting and line endings                                |
+| `REUSE.toml`, `LICENSES/`                                                                        | Which licence covers which path (`LICENSES/` is generated) |
+| `Package.swift`                                                                                  | Swift package manifest at the repository root              |
+| `.github/dependabot.yml`, `.github/release.yml`, `.github/CODEOWNERS`, `.github/ISSUE_TEMPLATE/` | Updates, release notes, ownership, issue forms             |
+| `.claude/settings.json`, `.claude/hooks/guard.mjs`                                               | Guardrails for AI agents                                   |
+| `platforms/android/gradle.properties`, `platforms/flutter/analysis_options.yaml`                 | Platform build settings                                    |
+
 ## Pins Dependabot cannot update
 
-Check these by hand a few times a year: the Flutter version and commit and the Gradle version in `platforms.yml`; Android Gradle plugin and Kotlin major releases (they need a newer Gradle); `platforms/flutter/pubspec.yaml` constraints (generated: change the emitter); the Node version in `.node-version` and the workflow matrices.
+Check these by hand a few times a year: the Flutter version and commit and the Gradle version in `platforms.yml`; Android Gradle plugin and Kotlin major releases (they need a newer Gradle); `platforms/flutter/pubspec.yaml` constraints (generated: change the emitter); the Node version in `.node-version` and the workflow matrices; Python and Java in `platforms.yml`; the `macos-latest` runner used for Swift; the Node 20 job that backs the `engines` promise.
 
 ## Website and PDF
 

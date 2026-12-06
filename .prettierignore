@@ -7,6 +7,8 @@ src/tailwind/preset.cjs
 src/tailwind/theme.css
 docs/contrast-matrix.md
 docs/API.md
+LICENSES
+LICENSE
 react/package.json
 native/package.json
 tailwind/package.json

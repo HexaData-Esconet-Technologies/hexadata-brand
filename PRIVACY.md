@@ -2,11 +2,11 @@
 
 **Engineering statement, not legal advice.** Have your DPO/counsel review before relying on it externally.
 
-Privacy questions and requests: marketing@hexadata.in (alternative: sales@hexadata.in).
+Privacy questions and requests: marketing@hexadata.in.
 
 ## Summary
 
-`@hexadata/brand` is a presentation library. It **collects, stores and transmits no personal data** and contains no analytics, telemetry, tracking, cookies or fingerprinting.
+`@hexadata/brand` is a presentation library. It **collects and stores no personal data** and contains no analytics, telemetry, tracking, cookies or fingerprinting. By default it requests the signed brand manifest (and logo images) from the brand origin, which exposes the visitor's IP address to whoever serves it; see below for how to turn that off.
 
 ## Data flows
 

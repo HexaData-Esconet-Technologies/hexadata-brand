@@ -1,6 +1,6 @@
-# Proposal: v2.0 foundations and components (needs owner approval)
+# v2.0 foundations and components (approved 2026-11-15)
 
-**Status: APPROVED by the HexaData Marketing owner on 2026-11-15** (stated in the maintenance session), including the logo rules and the hosted-channel logo default. Values are tagged `"status": "approved"` in `brand/tokens/*`. Brand Kit v1.0 itself did not define them; the next Brand Kit revision should be sourced from here.
+**Status: APPROVED by the HexaData Marketing owner on 2026-11-15** (stated in the maintenance session), including the logo rules and the hosted-channel logo default. The foundation token files in `brand/tokens/` are tagged `"status": "approved"`. Brand Kit v1.0 itself did not define them; the next Brand Kit revision should be sourced from here.
 
 Nothing here changes any Kit-defined value (palette, fonts, taglines, black/grey/white rules).
 
@@ -20,7 +20,7 @@ Nothing here changes any Kit-defined value (palette, fonts, taglines, black/grey
 - **Raster only for 2.0 (decided).** The official PNGs supplied by HexaData Marketing (500 px wordmarks, 4096 px icon tiles) are the masters; vector (SVG) masters will follow in a later visual update. 500 px is soft for large displays. When vectors arrive, drop them into `brand/logo/source/`, run `npm run logo:measure`, and nothing else changes.
 - **Inconsistent artwork in the Kit:** the three centered lockups have different proportions (442x296, 456x293, 479x362) and the dark-tile icon uses a navy that is not in the palette. Flagged, not altered.
 - **Mono artwork exists only for dark surfaces**, and there is no transparent icon (only white and navy tiles).
-- **Clear space, minimum size and misuse rules are proposals** (in `brand/logo/logo.json`, `rules`): clear space of about 0.2 x logo height; minimum widths 24 px icon, 96 px centered, 120 px horizontal.
+- **Clear space, minimum size and misuse rules** (approved 2026-11-15; in `brand/logo/logo.json`, `rules`): clear space of about 0.2 x logo height; minimum widths 24 px icon, 96 px centered, 120 px horizontal.
 - **Default image source is the hosted channel** (`<origin>/v2/logo/`). Say if you would rather default to self-hosting.
 
 ## Rules the components follow (derived from the Kit, not invented)
