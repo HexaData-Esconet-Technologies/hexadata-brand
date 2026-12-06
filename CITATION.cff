@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: 'If you reference this brand system, please cite it as below. The HexaData name and logos remain trademarks of Esconet Technologies Limited.'
+message: 'If you reference this brand system, please cite it as below. The HexaData name, logos and taglines remain trademarks of Esconet Technologies Limited.'
 title: HexaData Brand
 abstract: 'The official HexaData brand system: logo, colour, type, foundations and components, generated for web, mobile, Python, Office, e-mail and print.'
 type: software
@@ -8,5 +8,5 @@ authors:
 repository-code: https://github.com/HexaData-Esconet-Technologies/hexadata-brand
 url: https://hexadata-esconet-technologies.github.io/hexadata-brand/
 license: Apache-2.0
-version: 2.1.5
+version: 2.1.6
 date-released: 2026-12-06

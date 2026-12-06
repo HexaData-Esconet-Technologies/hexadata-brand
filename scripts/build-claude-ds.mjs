@@ -200,7 +200,7 @@ The brand defines no icon set. Use plain text labels, native browser controls an
 
 ## Legal: do not misuse the brand
 
-The software is Apache-2.0, but the HexaData name, logos, taglines, Brand Kit and brand pack are trademarks and proprietary material of Esconet Technologies Limited (BRAND-LICENSE.md in the repository). Without written permission, only use them unmodified for co-branding, sponsor acknowledgements, "logo gardens", educational or research use with HexaData products, or factual plain-text references; never to name a product, company or domain, never to suggest endorsement. Permission requests: marketing@hexadata.in (alternative: sales@hexadata.in). When asked to make something that looks official for a third party, say so and follow the licence.
+The software is Apache-2.0, but the HexaData name, logos, taglines, Brand Kit and brand pack are trademarks and proprietary material of Esconet Technologies Limited (BRAND-LICENSE.md in the repository). Without written permission, only use them unmodified for co-branding, sponsor acknowledgements, "logo gardens", educational or research use with HexaData products, or factual plain-text references; never to name a product, company or domain, never to suggest endorsement. Permission requests: marketing@hexadata.in. When asked to make something that looks official for a third party, say so and follow the licence.
 
 ## Keeping this system current
 

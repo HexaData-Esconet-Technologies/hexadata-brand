@@ -1,15 +1,22 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contrastRatio } from '../src/core/contrast.ts';
+import { DEFAULT_PALETTE } from '../src/core/tokens.ts';
 import { TRUSTED_KEYS } from '../src/core/trust.ts';
 
 /** Facts that documents repeat from the code or the configuration. Each test fails when one side changes alone. */
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (f: string): string => readFileSync(join(root, f), 'utf8').replace(/\r\n/g, '\n');
-const pkg = JSON.parse(read('package.json')) as { version: string; scripts: Record<string, string>; engines: { node: string } };
+const pkg = JSON.parse(read('package.json')) as {
+  version: string;
+  scripts: Record<string, string>;
+  engines: { node: string };
+  dependencies?: Record<string, string>;
+};
 const tracked = (...patterns: string[]): string[] =>
   execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', ...patterns], { cwd: root, encoding: 'utf8' })
     .split('\n')
@@ -28,10 +35,30 @@ test('signing key ids used in command examples are trusted ones', () => {
   );
 });
 
-test('the only hexadata.in addresses published are the two contacts', () => {
-  const found = all(/[\w.+-]+@hexadata\.in/g, tracked('*.md', '*.yml', '*.cff', 'package.json', 'NOTICE', 'site/*'));
+test('marketing@hexadata.in is the only contact address published', () => {
+  const files = tracked(
+    '*.md',
+    '*.yml',
+    '*.toml',
+    '*.cff',
+    '*.json',
+    '*.ts',
+    '*.tsx',
+    '*.mjs',
+    '*.js',
+    '*.css',
+    '*.html',
+    '*.txt',
+    '*.xml',
+    '*.py',
+    '*.dart',
+    '*.kt',
+    '*.swift',
+    'NOTICE',
+  ).filter((f) => f !== 'CHANGELOG.md' && f !== 'package-lock.json');
+  const allowed = /^(marketing@hexadata\.in|you@example\.com|p@brand\.example\.com|[\w.+[\]-]+@users\.noreply\.github\.com)$/;
   assert.deepEqual(
-    found.filter(([, mail]) => !/^(marketing|sales)@hexadata\.in$/.test(mail)),
+    all(/[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b/g, files).filter(([, mail]) => !allowed.test(mail) && !/\.(png|webp|svg)$/.test(mail)),
     [],
   );
 });
@@ -54,15 +81,34 @@ test('every workflow has its own row in the README table', () => {
   assert.deepEqual(missing, []);
 });
 
-test('every CI secret, CI variable and script environment variable is documented', () => {
-  const code = tracked('.github/workflows/*.yml', 'scripts/*', 'test/*.mjs', '.claude/hooks/*');
-  const names = new Set(all(/(?:secrets\.|vars\.|process\.env\.)([A-Z][A-Za-z0-9_]+)/g, code).map(([, n]) => n));
+test('every CI secret, CI variable and environment variable is documented', () => {
+  const code = tracked('.github/workflows/*.yml', 'scripts', 'test', 'src', '.claude/hooks');
+  const names = new Set(all(/(?:secrets\.|vars\.|process\.env\.|process\.env\[['"])([A-Z][A-Za-z0-9_]+)/g, code).map(([, n]) => n));
+  for (const file of tracked('.github/workflows/*.yml')) {
+    let block = -1; // indentation of an open multi-line env: map
+    for (const line of read(file).split('\n')) {
+      const indent = line.search(/\S/);
+      if (/\benv: \{/.test(line)) for (const m of line.matchAll(/[{,] *([A-Z][A-Z0-9_]+):/g)) names.add(m[1] ?? '');
+      else if (/^\s*(- )?env:\s*$/.test(line)) block = line.indexOf('env:');
+      else if (block >= 0 && indent > block) names.add(/^\s*([A-Z][A-Z0-9_]+):/.exec(line)?.[1] ?? 'GITHUB_TOKEN');
+      else if (indent >= 0) block = -1;
+    }
+  }
   const listed = read('scripts/README.md');
-  const ignored = new Set(['GITHUB_TOKEN', 'NODE_ENV', 'SystemRoot']);
+  const ignored = new Set(['GITHUB_TOKEN', 'NODE_ENV', 'SystemRoot', 'REPO', 'RESULTS']);
   assert.deepEqual(
     [...names].filter((n) => !ignored.has(n) && !listed.includes(`\`${n}\``)),
     [],
   );
+});
+
+test('every command-line flag of a script is documented', () => {
+  const listed = read('scripts/README.md');
+  const external = new Set(['--name-only', '--dry-run', '--ignore-scripts']); // passed on to git and npm
+  const missing = all(/["'`](--[a-z][a-z-]+)["'`]/g, tracked('scripts/*.mjs', 'scripts/*.ts')).filter(
+    ([, f]) => !external.has(f) && !listed.includes(`\`${f}\``),
+  );
+  assert.deepEqual(missing, []);
 });
 
 test('AGENTS.md names every platform folder', () => {
@@ -85,4 +131,78 @@ test('every `npm run` command in the documents exists', () => {
 
 test('the changelog has a heading for the current version', () => {
   assert.match(read('CHANGELOG.md'), new RegExp(`^## \\[?${pkg.version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'm'));
+});
+
+test('repository paths quoted in the documents exist', () => {
+  const quoted = all(
+    /`((?:brand|scripts|test|src|site|docs|platforms|figma|adobe|claude-design-system|\.github|\.claude)\/[\w./-]+\.[a-z0-9]+)`/g,
+    docs,
+  );
+  assert.ok(quoted.length > 10);
+  assert.deepEqual(
+    quoted.filter(([, path]) => !existsSync(join(root, path))),
+    [],
+  );
+});
+
+test('the documentation index lists every document in docs/', () => {
+  const index = read('docs/README.md');
+  assert.deepEqual(
+    readdirSync(join(root, 'docs')).filter((f) => f.endsWith('.md') && f !== 'README.md' && !index.includes(`](${f})`)),
+    [],
+  );
+});
+
+test('limits and expiry periods quoted in the documents match the code', () => {
+  const security = read('SECURITY.md');
+  const number = (file: string, re: RegExp): number => Number(re.exec(read(file))?.[1]);
+  const days = number('scripts/build-channel.mjs', /'--expires-days', '(\d+)'/);
+  const max = number('scripts/sign-channel.mjs', /MAX_DAYS = (\d+)/);
+  const warn = number('scripts/check-expiry.mjs', /: (\d+)\);/);
+  assert.match(security, new RegExp(`expire after ${days} days`));
+  assert.match(security, new RegExp(`more than ${max}\\b`));
+  assert.match(security, new RegExp(`fewer than ${warn} days`));
+  assert.match(security, new RegExp(`${number('src/core/remote.ts', /maxBytes \?\? (\d+)/) / 1024} KB`));
+  assert.match(security, new RegExp(`${number('src/core/remote.ts', /timeoutMs \?\? (\d+)/) / 1000} s timeout`));
+  assert.match(security, new RegExp(`${number('src/core/schema.ts', /MAX_KEYS = (\d+)/)} keys`));
+});
+
+test('every contrast ratio quoted in the documents is one some pair of those colours produces', () => {
+  const files = ['ACCESSIBILITY.md', 'docs/AMENDMENT-REQUEST.md'];
+  const colours = new Set<string>([...Object.values(DEFAULT_PALETTE), ...all(/#[0-9A-Fa-f]{6}\b/g, files).map(([, c]) => c)]);
+  const ratios = [...colours].flatMap((a) => [...colours].map((b) => contrastRatio(a, b)));
+  const ceiling = 3.98; // proven in tokens.test.ts: the best any single grey can reach on both grounds
+  const wrong = all(/(\d+\.\d{2}):1/g, files).filter(
+    ([, q]) => Number(q) !== ceiling && !ratios.some((r) => Math.abs(r - Number(q)) <= 0.01),
+  );
+  assert.deepEqual(wrong, []);
+});
+
+test('CONTRIBUTING names the checks the workflows report', () => {
+  const text = read('CONTRIBUTING.md');
+  const ci = read('.github/workflows/ci.yml');
+  const versions =
+    /node: \[([\d, ]+)\]/
+      .exec(ci)?.[1]
+      ?.split(',')
+      .map((v) => v.trim()) ?? [];
+  assert.ok(versions.length > 0);
+  for (const name of [...versions.map((v) => `verify (${v})`), 'node20', 'browser', 'platforms-ok', 'review', 'analyze'])
+    assert.ok(text.includes(`\`${name}\``), name);
+});
+
+test('CITATION.cff and the README badges match the package', () => {
+  const cff = read('CITATION.cff');
+  assert.match(cff, new RegExp(`^version: ${pkg.version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm'));
+  const date = /^date-released: (\S+)$/m.exec(cff)?.[1];
+  assert.ok(read('CHANGELOG.md').includes(`## ${pkg.version} (${date})`), 'release date');
+  const readme = read('README.md');
+  assert.ok(readme.includes('runtime%20dependencies-0') && Object.keys(pkg.dependencies ?? {}).length === 0);
+  assert.ok(readme.includes(`node-%3E%3D${/\d+/.exec(pkg.engines.node)?.[0]}`));
+});
+
+test('the README lists the style sheets the hosted channel publishes', () => {
+  const list = /for \(const f of \[([^\]]+)\]\) put\(`dist\/css/.exec(read('scripts/build-channel.mjs'))?.[1] ?? '';
+  const names = [...list.matchAll(/'([\w-]+)'/g)].map((m) => m[1]);
+  assert.ok(read('README.md').includes(`css/{${names.join(',')}}.css`), names.join(','));
 });

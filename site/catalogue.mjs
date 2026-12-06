@@ -30,7 +30,7 @@ export const CATALOGUE = [
     html: `<div class="hd-stack">
   <div class="hd-field">
     <label class="hd-label" for="f-email">Work email</label>
-    <input class="hd-input" id="f-email" type="email" placeholder="you@company.com" aria-describedby="f-email-help">
+    <input class="hd-input" id="f-email" type="email" placeholder="you@example.com" aria-describedby="f-email-help">
     <p class="hd-help" id="f-email-help">We only use it to reply to you.</p>
   </div>
   <div class="hd-field">

@@ -4,7 +4,17 @@
 
 Report privately through GitHub: <https://github.com/HexaData-Esconet-Technologies/hexadata-brand/security/advisories/new> (private vulnerability reporting), with details and reproduction steps. Please do not open public issues for vulnerabilities.
 Target response: acknowledgement within 3 business days; fix or mitigation plan within 14 days for high severity. Coordinated disclosure; credit given if you wish.
-Publish a `/.well-known/security.txt` (RFC 9116) for the domain that hosts the manifest.
+The website publishes `security.txt` (RFC 9116) at `/.well-known/security.txt` under its project path, not at the domain root. If you host the manifest on your own domain, publish one there.
+
+## Verifying a release
+
+Every release asset carries a build provenance attestation:
+
+```bash
+gh attestation verify <file> --repo HexaData-Esconet-Technologies/hexadata-brand
+```
+
+Releases up to 2.1.4 were attested before the repository moved: use `--repo atriganguly/hexadata-brand` for those.
 
 ## Supported versions
 
@@ -29,5 +39,5 @@ Latest major only (currently 2.x).
 
 - The private key is the `HEXA_SIGNING_JWK` secret of the `signing` environment (limited to `main` and `v*` tags), with a backup in the owner's password manager; it is not held in a KMS/HSM. Never commit `*.jwk`/`*.pem` (git-ignored).
 - **Rotation:** add the new key to `brand/keys.json` (second slot) and release the package, wait for apps to adopt it, then sign with the new key and later drop the old one. `build:channel` refuses to sign with a key that is not listed.
-- **Suspected key compromise:** stop signing; publish a new key; ship app updates trusting only the new `kid`; bump the baseline `revision` in a package release so previously issued manifests become rollbacks; rotate hosting credentials. Because keys are pinned in app builds, revocation is **only as fast as your app release cycle**. Issued manifests expire after 120 days by default and the signer refuses more than 180 (`--expires-days` shortens it). The monthly Pages run renews the manifest and the weekly CI run fails when fewer than 60 days remain. GitHub pauses schedules in a repository with no activity for 60 days: re-enable them under Actions.
+- **Suspected key compromise:** stop signing; publish a new key; ship app updates trusting only the new `kid`; bump the baseline `revision` in a package release so previously issued manifests become rollbacks; rotate hosting credentials. Because keys are pinned in app builds, revocation is **only as fast as your app release cycle**. Issued manifests expire after 120 days by default and the signer refuses more than 180 (`--expires-days` shortens it). The monthly Pages run renews the manifest and the weekly CI run fails when fewer than 60 days remain. GitHub pauses schedules in a repository with no activity for 60 days; the monthly Pages run re-enables them, and they can be re-enabled by hand under Actions.
 - **Registries:** publishing is off. When switched on it uses OIDC trusted publishing (no stored tokens); keep 2FA on the registry accounts and approval on the `release` environment.

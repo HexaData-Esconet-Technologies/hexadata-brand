@@ -13,8 +13,8 @@ const read = (f: string): string => readFileSync(join(root, f), 'utf8');
 const pkg = JSON.parse(read('package.json')) as { license: string; files: string[]; publishConfig: { access: string } };
 
 test('software is Apache-2.0; brand assets carry their own licence reference in the package licence expression', () => {
-  assert.match(read('LICENSE'), /^Apache License\s+Version 2\.0, January 2004/);
-  assert.equal(pkg.license, 'Apache-2.0 AND LicenseRef-HexaData-Brand');
+  assert.match(read('LICENSE'), /^\s*Apache License\s+Version 2\.0, January 2004/);
+  assert.equal(pkg.license, 'Apache-2.0 AND OFL-1.1 AND LicenseRef-HexaData-Brand');
   assert.equal(pkg.publishConfig.access, 'public');
   for (const f of ['LICENSE', 'BRAND-LICENSE.md', 'NOTICE']) assert.ok(pkg.files.includes(f), `${f} must ship in the package`);
 });

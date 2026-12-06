@@ -4,6 +4,7 @@
 | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | [../README.md](../README.md)                                                                                     | Overview, install, use                               |
 | [FOUNDATIONS-PROPOSAL.md](FOUNDATIONS-PROPOSAL.md)                                                               | Approved foundations, component rules and logo rules |
+| [API.md](API.md)                                                                                                 | Every public export and element (generated)          |
 | [USE-FOR-YOUR-OWN-BRAND.md](USE-FOR-YOUR-OWN-BRAND.md)                                                           | Reuse this software for another brand                |
 | [COMPLIANCE.md](COMPLIANCE.md)                                                                                   | Controls, regimes and the owner checklist            |
 | [contrast-matrix.md](contrast-matrix.md)                                                                         | Generated WCAG contrast matrix                       |

@@ -85,6 +85,7 @@ description = "HexaData brand tokens, chart themes and assets for Python (report
 readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0 AND OFL-1.1 AND LicenseRef-HexaData-Brand"
+license-files = ["LICENSE*", "NOTICE", "BRAND-LICENSE*", "src/hexadata_brand/assets/licenses/*"]
 dependencies = []
 classifiers = ["Programming Language :: Python :: 3"]
 

@@ -1,8 +1,8 @@
 {
   "name": "@hexadata/brand",
-  "version": "2.1.5",
-  "description": "HexaData brand system (colour, type, logos, taglines, foundations, components) for web, React, React Native and Tailwind, generated from one source of truth. Self-contained: no third-party requests by default, no browser storage, no personal data.",
-  "license": "Apache-2.0 AND LicenseRef-HexaData-Brand",
+  "version": "2.1.6",
+  "description": "HexaData brand system (colour, type, logos, taglines, foundations, components) for web, React, React Native and Tailwind, generated from one source of truth. No runtime dependencies and no browser storage; live brand updates from the brand origin are on by default and can be turned off.",
+  "license": "Apache-2.0 AND OFL-1.1 AND LicenseRef-HexaData-Brand",
   "author": "HexaData (Esconet Technologies Limited)",
   "type": "module",
   "sideEffects": [
@@ -153,7 +153,7 @@
   },
   "scripts": {
     "generate": "tsx scripts/generate.ts",
-    "generate:check": "npm run generate && git diff --exit-code -- src docs/contrast-matrix.md docs/API.md platforms Package.swift figma adobe/sync-payload.json",
+    "generate:check": "npm run generate && git diff --exit-code -- src docs/contrast-matrix.md docs/API.md LICENSES platforms Package.swift figma adobe/sync-payload.json",
     "build": "npm run generate && node scripts/build.mjs",
     "build:fonts": "node scripts/build-fonts.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",

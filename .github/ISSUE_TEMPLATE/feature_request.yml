@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Brand values (colours, fonts, taglines, logos) are decided by the HexaData brand owner. You can propose one here; it will be labelled `needs-owner-approval`.
+        Brand values (colours, fonts, taglines, logos) are decided by the HexaData brand owner. You can propose one here; the maintainer will label it `needs-owner-approval`.
   - type: textarea
     id: problem
     attributes:

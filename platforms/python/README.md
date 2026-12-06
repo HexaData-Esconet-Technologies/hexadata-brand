@@ -16,5 +16,7 @@ with the semantic roles, not raw palette colours.
 
 Release wheels also bundle the official logos (`logo_path("horizontal-primary-on-light")`) and static fonts (`font_path("SpaceGrotesk-Bold.ttf")`).
 
+**Build requirements:** `requirements-ci.txt` and `requirements-build.txt` are hash-pinned from the matching `.in` files (Dependabot proposes updates; by hand, use pip-tools: `pip-compile --generate-hashes`).
+
 **Licence:** software Apache-2.0. The HexaData name, logos and taglines are trademarks of Esconet Technologies Limited, usable only as
 permitted by `BRAND-LICENSE.md` in the repository. Fonts are SIL OFL 1.1.
