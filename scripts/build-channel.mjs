@@ -91,6 +91,8 @@ put('dist/fonts/ttf', 'fonts/ttf');
 put('dist/elements/auto.js', 'js/hexadata.js');
 put('dist/logo', 'logo');
 put('dist/licenses', 'licenses');
+// The channel serves logos and fonts, so their terms travel with it.
+for (const f of ['LICENSE', 'NOTICE', 'BRAND-LICENSE.md']) put(f, f);
 writeFileSync(join(stage, 'tokens.json'), `${JSON.stringify(tokens, null, 2)}\n`);
 writeFileSync(join(stage, envelope ? 'manifest.json' : 'manifest.unsigned.json'), `${JSON.stringify(envelope ?? payload)}\n`);
 

@@ -20,7 +20,7 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 
 </div>
 
-> **Status:** v2.1.7 is released ([release notes](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/tag/v2.1.7)). npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
+> **Status:** v2.1.8 is released ([release notes](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/tag/v2.1.8)). npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
 
 ## Contents
 
@@ -53,7 +53,7 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 
 ```bash
 npm install @hexadata/brand        # only after npm publishing is switched on (not published yet)
-npm install https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/download/v2.1.7/hexadata-brand-2.1.7.tgz   # today
+npm install https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/download/v2.1.8/hexadata-brand-2.1.8.tgz   # today
 ```
 
 No package manager? Link the hosted files directly (see [Live brand updates](#live-brand-updates-on-by-default-silent-on-failure)). Other platforms are in the release assets and in [`platforms/`](platforms/README.md).
@@ -192,8 +192,8 @@ Your own manifest instead of the brand channel: `<HexaProvider remote={{ url, ke
 
 ```html
 <script
-  src="https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.7/js/hexadata.js"
-  integrity="sha384-…the value of js/hexadata.js in /2.1.7/integrity.json"
+  src="https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.8/js/hexadata.js"
+  integrity="sha384-…the value of js/hexadata.js in /2.1.8/integrity.json"
   crossorigin="anonymous"
 ></script>
 ```
@@ -207,6 +207,7 @@ Built by `npm run build:channel` and deployed to GitHub Pages (later your own do
 | `/v2/`                                                                                                   | **Evergreen**: follows `main`; no integrity guarantee. Use it only if updates without a release matter more than pinning |
 | `/<version>/`                                                                                            | **Released** copy, served from that release's channel archive; pin it and use the SRI hashes in `integrity.json`         |
 | `css/{all,hexadata,base,components,fonts,fonts-fallback}.css`, `js/hexadata.js`, `logo/*`, `fonts/ttf/*` | Assets (`css/fonts/*.woff2` are referenced by `css/fonts.css`)                                                           |
+| `LICENSE`, `NOTICE`, `BRAND-LICENSE.md`, `licenses/*`                                                    | The terms that travel with the files                                                                                     |
 | `tokens.json`, `manifest.json`, `integrity.json`, `version.json`                                         | Resolved tokens for tooling, the signed manifest, SRI hashes, build info                                                 |
 
 ### Content-Security-Policy
@@ -217,7 +218,7 @@ Nothing here needs `unsafe-inline`, `unsafe-eval` or inline scripts. Self-hosted
 default-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'
 ```
 
-To use the hosted channel add `connect-src https://hexadata-esconet-technologies.github.io; img-src 'self' https://hexadata-esconet-technologies.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path (`https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.7/`), never to the whole origin.
+To use the hosted channel add `connect-src https://hexadata-esconet-technologies.github.io; img-src 'self' https://hexadata-esconet-technologies.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path (`https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.8/`), never to the whole origin.
 
 ### Operating keys and manifests
 
