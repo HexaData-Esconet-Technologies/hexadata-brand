@@ -3,7 +3,7 @@
 
 BRAND_SOURCE = "HexaData Brand Kit v1.0"
 BRAND_REVISION = 2
-VERSION = "2.1.7"
+VERSION = "2.1.8"
 ORIGIN = "https://hexadata-esconet-technologies.github.io/hexadata-brand"
 DESCRIPTOR = "servers and workstations"
 

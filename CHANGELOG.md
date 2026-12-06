@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.8 (2026-12-06)
+
+Chore release: no change to any brand value, colour, shape or component style.
+
+- Licensing: the hosted channel and its release archive carry `LICENSE`, `NOTICE` and `BRAND-LICENSE.md`; so does the Adobe swatch bundle.
+- CI: the job that keeps scheduled workflows enabled also runs when Pages is started by hand.
+
 ## 2.1.7 (2026-12-06)
 
 Chore release: no change to any brand value, colour, shape or component style.

@@ -32,6 +32,9 @@ test('channel build: v2 + immutable copy, hashed assets, unsigned preview withou
     'manifest.unsigned.json',
     'integrity.json',
     'version.json',
+    'LICENSE',
+    'NOTICE',
+    'BRAND-LICENSE.md',
   ];
   for (const dir of ['v2', pkg.version]) for (const f of expected) assert.ok(existsSync(join(out, dir, f)), `${dir}/${f}`);
   const integrity = JSON.parse(readFileSync(join(out, 'v2/integrity.json'), 'utf8'));
@@ -116,6 +119,6 @@ test('every platform package that carries the fonts carries their licences and t
   ]) {
     assert.deepEqual(readdirSync(join(root, 'dist/platforms', pkg, dir)).sort(), licences, pkg);
   }
-  for (const pkg of ['python', 'flutter', 'swift', 'android', 'office', 'email', 'print'])
+  for (const pkg of ['python', 'flutter', 'swift', 'android', 'office', 'email', 'print', 'adobe'])
     for (const f of ['LICENSE', 'NOTICE', 'BRAND-LICENSE.md']) assert.ok(existsSync(join(root, 'dist/platforms', pkg, f)), `${pkg}/${f}`);
 });
