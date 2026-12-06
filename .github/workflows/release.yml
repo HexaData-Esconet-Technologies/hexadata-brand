@@ -26,11 +26,11 @@ jobs:
           git merge-base --is-ancestor HEAD origin/main
       - name: Release notes come from the CHANGELOG section of this version
         run: |
-          mkdir -p notes
-          awk -v v="## ${GITHUB_REF_NAME#v} " 'index($0, v) == 1 { f = 1; next } /^## / { f = 0 } f' CHANGELOG.md > notes/notes.md
-          grep -q '[^[:space:]]' notes/notes.md
+          mkdir -p "$RUNNER_TEMP/notes" # outside the checkout: the checks below read every file in it
+          awk -v v="## ${GITHUB_REF_NAME#v} " 'index($0, v) == 1 { f = 1; next } /^## / { f = 0 } f' CHANGELOG.md > "$RUNNER_TEMP/notes/notes.md"
+          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes/notes.md"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: { name: notes, path: notes, retention-days: 1 }
+        with: { name: notes, path: '${{ runner.temp }}/notes', retention-days: 1 }
       - run: npx playwright install --with-deps chromium
       - run: npm run generate:check
       - run: npm run typecheck && npm run lint && npm run format:check && npm test

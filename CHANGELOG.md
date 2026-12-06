@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.7 (2026-12-06)
+
+Chore release: no change to any brand value, colour, shape or component style.
+
+- Release: the release notes are written outside the checkout. Version 2.1.6 was tagged but never published, because that file failed the format check; 2.1.7 carries everything listed under 2.1.6.
+
 ## 2.1.6 (2026-12-06)
 
 Chore release: no change to any brand value, colour, shape or component style.
