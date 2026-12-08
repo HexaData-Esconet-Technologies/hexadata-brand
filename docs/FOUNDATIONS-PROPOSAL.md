@@ -1,4 +1,4 @@
-# v2.0 foundations and components (approved 2026-11-15)
+# Foundations and components (v2.0, revised in 2.1; approved 2026-11-15)
 
 **Status: APPROVED by the HexaData Marketing owner on 2026-11-15** (stated in the maintenance session), including the logo rules and the hosted-channel logo default. The foundation token files in `brand/tokens/` are tagged `"status": "approved"`. Brand Kit v1.0 itself did not define them; the next Brand Kit revision should be sourced from here.
 
@@ -21,7 +21,7 @@ Nothing here changes any Kit-defined value (palette, fonts, taglines, black/grey
 - **Inconsistent artwork in the Kit:** the three centered lockups have different proportions (442x296, 456x293, 479x362) and the dark-tile icon uses a navy that is not in the palette. Flagged, not altered.
 - **Mono artwork exists only for dark surfaces**, and there is no transparent icon (only white and navy tiles).
 - **Clear space, minimum size and misuse rules** (approved 2026-11-15; in `brand/logo/logo.json`, `rules`): clear space of about 0.2 x logo height; minimum widths 24 px icon, 96 px centered, 120 px horizontal.
-- **Default image source is the hosted channel** (`<origin>/v2/logo/`). Say if you would rather default to self-hosting.
+- **Default image source is the hosted channel** (`<origin>/v2/logo/`). Approved 2026-11-15; to default to self-hosting instead, ask the brand owner.
 
 ## Rules the components follow (derived from the Kit, not invented)
 

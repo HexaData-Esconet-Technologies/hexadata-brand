@@ -14,7 +14,7 @@ Every release asset carries a build provenance attestation:
 gh attestation verify <file> --repo HexaData-Esconet-Technologies/hexadata-brand
 ```
 
-Releases up to 2.1.4 were attested before the repository moved: use `--repo atriganguly/hexadata-brand` for those.
+Releases up to 2.1.4 were attested before the repository moved (historic): use `--repo atriganguly/hexadata-brand` for those.
 
 ## Supported versions
 

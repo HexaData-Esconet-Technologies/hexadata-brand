@@ -14,6 +14,7 @@ import { emit as emitCss } from './generate/emitters/css.ts';
 import { emit as emitDocs } from './generate/emitters/docs.ts';
 import { emit as emitLogo } from './generate/emitters/logo.ts';
 import { emit as emitFigma } from './generate/emitters/figma.ts';
+import { emit as emitReadme } from './generate/emitters/readme.ts';
 import { emit as emitPlatforms } from './generate/emitters/platforms.ts';
 import { emit as emitTrust } from './generate/emitters/trust.ts';
 import { emit as emitTailwindV3 } from './generate/emitters/tailwind-v3.ts';
@@ -56,6 +57,7 @@ for (const emit of [
   emitPlatforms,
   emitFigma,
   emitAdobe,
+  emitReadme,
 ])
   emit(t, ctx);
 emitApiDocs(root, ctx.HEADER.replace('brand/', 'src/'), ctx.write);

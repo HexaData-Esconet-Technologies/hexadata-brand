@@ -15,6 +15,7 @@ Build, generation and release tools. Run them through the npm scripts in `packag
 | `generate/licenses.ts`             | `LICENSES/` from the licence texts                                |
 | `generate/emitters/core-tokens.ts` | Token modules of the core package                                 |
 | `generate/emitters/css.ts`         | CSS variables                                                     |
+| `generate/emitters/readme.ts`      | Release and brand facts inside README.md                          |
 | `generate/emitters/tailwind-v3.ts` | Tailwind v3 preset                                                |
 | `generate/emitters/tailwind-v4.ts` | Tailwind v4 theme                                                 |
 | `generate/emitters/docs.ts`        | `docs/contrast-matrix.md`                                         |
@@ -41,14 +42,16 @@ Build, generation and release tools. Run them through the npm scripts in `packag
 
 ## Checks
 
-| File                  | What it does                                     |
-| --------------------- | ------------------------------------------------ |
-| `verify-package.mjs`  | Release gate for the npm package                 |
-| `check-types.mjs`     | Type-checks the package as a consumer would      |
-| `check-version.mjs`   | Enforces MAJOR.VISUAL.CHORE                      |
-| `check-changelog.mjs` | Requires a changelog entry on pull requests      |
-| `check-links.mjs`     | External documentation links (needs the network) |
-| `check-expiry.mjs`    | Live manifest and security.txt expiry (network)  |
+| File                  | What it does                                          |
+| --------------------- | ----------------------------------------------------- |
+| `verify-package.mjs`  | Release gate for the npm package                      |
+| `check-types.mjs`     | Type-checks the package as a consumer would           |
+| `check-version.mjs`   | Enforces MAJOR.VISUAL.CHORE                           |
+| `check-changelog.mjs` | Requires a changelog entry on pull requests           |
+| `check-docs.d.mts`    | Its types                                             |
+| `check-docs.mjs`      | Docs index, kit versions, citation, legal review date |
+| `check-links.mjs`     | External documentation links (needs the network)      |
+| `check-expiry.mjs`    | Live manifest and security.txt expiry (network)       |
 
 ## Tools and recorded state
 
@@ -63,17 +66,18 @@ Build, generation and release tools. Run them through the npm scripts in `packag
 
 ## Shared helpers (`lib/`)
 
-| File                    | What it does                               |
-| ----------------------- | ------------------------------------------ |
-| `lib/sign.mjs`          | Ed25519 signing                            |
-| `lib/static-server.mjs` | Static file server for preview and the PDF |
-| `lib/fonts.mjs`         | Font pipeline helpers                      |
-| `lib/ttf.mjs`           | TrueType name reader                       |
-| `lib/token-hash.mjs`    | Fingerprint of the visual brand            |
-| `lib/ase.mjs`           | Adobe swatch file writer                   |
-| `lib/ase.d.mts`         | Its types                                  |
-| `lib/changelog.mjs`     | The changelog rule                         |
-| `lib/changelog.d.mts`   | Its types                                  |
+| File                    | What it does                                   |
+| ----------------------- | ---------------------------------------------- |
+| `lib/sign.mjs`          | Ed25519 signing                                |
+| `lib/static-server.mjs` | Static file server for preview and the PDF     |
+| `lib/fonts.mjs`         | Font pipeline helpers                          |
+| `lib/ttf.mjs`           | TrueType name reader                           |
+| `lib/token-hash.mjs`    | Fingerprint of the visual brand                |
+| `lib/ase.mjs`           | Adobe swatch file writer                       |
+| `lib/readme-art.mjs`    | README hero and palette images for the channel |
+| `lib/ase.d.mts`         | Its types                                      |
+| `lib/changelog.mjs`     | The changelog rule                             |
+| `lib/changelog.d.mts`   | Its types                                      |
 
 ## Flags and environment variables
 

@@ -4,9 +4,11 @@
 
 Privacy questions and requests: marketing@hexadata.in.
 
+<!-- legal-verified: 2026-12-06 -->
+
 ## Summary
 
-`@hexadata/brand` is a presentation library. It **collects and stores no personal data** and contains no analytics, telemetry, tracking, cookies or fingerprinting. By default it requests the signed brand manifest (and logo images) from the brand origin, which exposes the visitor's IP address to whoever serves it; see below for how to turn that off.
+`@hexadata/brand` is a presentation library. It **collects and stores no personal data itself** and contains no analytics, telemetry, tracking, cookies or fingerprinting. By default it requests the signed brand manifest (and logo images) from the brand origin, which exposes the visitor's IP address to whoever serves it; see below for how to turn that off.
 
 ## Data flows
 
@@ -26,7 +28,7 @@ Each row is enforced by tests/CI (`test/e2e/run.mjs`, `scripts/verify-package.mj
 
 ## Live updates (default) and `remote`
 
-Live updates are on by default, so unless an app sets `live={false}` its visitors' browsers send one request to the brand origin (GitHub Pages today). The request exposes the **visitor's IP address, User-Agent and TLS parameters to whoever serves the manifest URL**; IP addresses are personal data under GDPR/UK GDPR and are likely "personal data" under India's DPDP Act. The request carries **no cookies, no credentials, no Referer and no custom headers** (tested).
+Live updates are on by default, so unless an app sets `live={false}` its visitors' browsers send one request to the brand origin (currently GitHub Pages). The request exposes the **visitor's IP address, User-Agent and TLS parameters to whoever serves the manifest URL**; IP addresses are personal data under GDPR/UK GDPR and are likely "personal data" under India's DPDP Act. The request carries **no cookies, no credentials, no Referer and no custom headers** (tested).
 
 To keep exposure to zero third parties:
 

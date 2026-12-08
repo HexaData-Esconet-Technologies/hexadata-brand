@@ -104,7 +104,7 @@ test('every CI secret, CI variable and environment variable is documented', () =
 
 test('every command-line flag of a script is documented', () => {
   const listed = read('scripts/README.md');
-  const external = new Set(['--name-only', '--dry-run', '--ignore-scripts']); // passed on to git and npm
+  const external = new Set(['--name-only', '--dry-run', '--ignore-scripts', '--cached', '--others', '--exclude-standard']); // passed on to git and npm
   const missing = all(/["'`](--[a-z][a-z-]+)["'`]/g, tracked('scripts/*.mjs', 'scripts/*.ts')).filter(
     ([, f]) => !external.has(f) && !listed.includes(`\`${f}\``),
   );

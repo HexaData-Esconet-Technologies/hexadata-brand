@@ -5,6 +5,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { citationProblems, orphans, staleKitMentions } from '../scripts/check-docs.mjs';
+
 /** Keeps the documentation honest: current version, working links, and nothing shipped without a mention. */
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (f: string): string => readFileSync(join(root, f), 'utf8').replace(/\r\n/g, '\n');
@@ -83,4 +85,22 @@ test('every package entry point and every script file is documented', () => {
     .filter((f) => f && !f.endsWith('README.md'))
     .filter((f) => !listed.includes(`\`${f.slice('scripts/'.length)}\``));
   assert.deepEqual(files, [], 'files missing from scripts/README.md');
+});
+
+test('every document is linked from the docs index, names the current Brand Kit and the citation matches the release', () => {
+  assert.deepEqual(orphans(), [], 'documents missing from docs/README.md');
+  assert.deepEqual(staleKitMentions(), []);
+  assert.deepEqual(citationProblems(), []);
+});
+
+test('README generated blocks are present and the hero images are hosted on the brand origin', () => {
+  const readme = read('README.md');
+  for (const name of ['hero', 'palette', 'status', 'install', 'pinned', 'csp'])
+    assert.ok(
+      readme.indexOf(`<!-- hd:begin ${name} -->`) >= 0 &&
+        readme.indexOf(`<!-- hd:end ${name} -->`) > readme.indexOf(`<!-- hd:begin ${name} -->`),
+      name,
+    );
+  assert.match(readme, /\/v2\/readme\/hero-dark\.svg/);
+  assert.match(readme, /\/v2\/readme\/hero-light\.svg/);
 });
