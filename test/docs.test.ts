@@ -104,3 +104,8 @@ test('README generated blocks are present and the hero images are hosted on the 
   assert.match(readme, /\/v2\/readme\/hero-dark\.svg/);
   assert.match(readme, /\/v2\/readme\/hero-light\.svg/);
 });
+
+test('HTML attributes in the README contain no raw angle brackets (GitHub would cut the tag and print the rest)', () => {
+  const bad = [...read('README.md').matchAll(/(?:alt|title)="([^"]*[<>][^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(bad, []);
+});

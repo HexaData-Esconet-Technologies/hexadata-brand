@@ -26,7 +26,7 @@
   <a href="BRAND-LICENSE.md"><img alt="Brand assets: all rights reserved" src="https://img.shields.io/badge/brand%20assets-all%20rights%20reserved-046AA7?labelColor=121E36&style=flat-square"></a>
   <a href="ACCESSIBILITY.md"><img alt="WCAG 2.2 AA" src="https://img.shields.io/badge/WCAG-2.2%20AA-046AA7?labelColor=121E36&style=flat-square"></a>
   <img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20dependencies-0-046AA7?labelColor=121E36&style=flat-square">
-  <img alt="Node >=20" src="https://img.shields.io/badge/node-%3E%3D20-046AA7?labelColor=121E36&style=flat-square">
+  <img alt="Node 20 or newer" src="https://img.shields.io/badge/node-%3E%3D20-046AA7?labelColor=121E36&style=flat-square">
 </p>
 
 <!-- hd:begin palette -->
