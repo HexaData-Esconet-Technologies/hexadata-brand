@@ -153,7 +153,7 @@
   },
   "scripts": {
     "generate": "tsx scripts/generate.ts",
-    "generate:check": "npm run generate && git diff --exit-code -- src docs/contrast-matrix.md docs/API.md LICENSES platforms Package.swift figma adobe/sync-payload.json",
+    "generate:check": "npm run generate && git diff --exit-code -- src README.md docs/contrast-matrix.md docs/API.md LICENSES platforms Package.swift figma adobe/sync-payload.json",
     "build": "npm run generate && node scripts/build.mjs",
     "build:fonts": "node scripts/build-fonts.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -186,6 +186,7 @@
     "adobe:check": "node scripts/adobe-state.mjs check",
     "adobe:record": "node scripts/adobe-state.mjs record",
     "expiry:check": "node scripts/check-expiry.mjs",
+    "docs:check": "node scripts/check-docs.mjs",
     "links:check": "node scripts/check-links.mjs",
     "changelog:check": "node scripts/check-changelog.mjs",
     "build:claude-ds": "node scripts/build-claude-ds.mjs",

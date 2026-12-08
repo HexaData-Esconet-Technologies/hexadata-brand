@@ -27,7 +27,7 @@ All of the above are encoded as `ALLOWED_PAIRS`/`FORBIDDEN_PAIRS`, tested in CI,
 ## Built in
 
 `prefers-color-scheme` + `data-theme`, `prefers-contrast: more` (subtle borders/muted text promote to strong), `color-scheme` set so native controls follow the theme.
-Pure `#000000`/`#FFFFFF` are never tokens; per Brand Kit v1.0 they are available only as `FALLBACK_COLORS` for print/email/forced-colors situations.
+Pure `#000000`/`#FFFFFF` are never tokens; per the Brand Kit they are available only as `FALLBACK_COLORS` for print/email/forced-colors situations.
 
 ## Not guaranteed by a token package
 

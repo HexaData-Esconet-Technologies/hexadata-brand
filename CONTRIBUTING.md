@@ -55,7 +55,7 @@ npm run test:dist && npm run test:e2e && npm run test:site && npm run verify:rel
 
 - The project is maintained by one person, so there is no mandatory second human review. Every change to `main` is instead gated by the required CI checks in the `main protection` ruleset (pull request, squash merge, and passing `verify (22)`, `verify (24)`, `node20`, `browser`, `platforms-ok`, `review` and the three `analyze` jobs).
 - Changes that touch brand values also need the two-key golden update described in [AGENTS.md](AGENTS.md).
-- Fuzzing is not yet in CI. Parsing-heavy code (the signed-manifest verifier and token readers) is covered by unit and e2e tests instead.
+- Fuzzing is not in CI (as of 2026-12-06). Parsing-heavy code (the signed-manifest verifier and token readers) is covered by unit and e2e tests instead.
 
 ## Security and conduct
 

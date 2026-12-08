@@ -1,26 +1,48 @@
-<div>
+<!-- hd:begin hero -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/readme/hero-dark.svg">
+    <img src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/readme/hero-light.svg" alt="HexaData servers and workstations. Supercomputing, On-demand. Engineered in India. Built for the World." width="100%">
+  </picture>
+</p>
+<!-- hd:end hero -->
 
-# <picture><source media="(prefers-color-scheme: dark)" srcset="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/logo/icon-on-dark-256.png"><img src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/logo/icon-on-light-256.png" alt="HexaData" width="64" height="64" align="absmiddle"></picture> @hexadata/brand
+<p align="center">
+  <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/"><b>Website</b></a> &nbsp;·&nbsp;
+  <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/downloads/">Brand Kit PDF</a> &nbsp;·&nbsp;
+  <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/stacks/">Stacks</a> &nbsp;·&nbsp;
+  <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/components/">Components</a> &nbsp;·&nbsp;
+  <a href="docs/README.md">Docs</a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">Changelog</a> &nbsp;·&nbsp;
+  <a href="SECURITY.md">Security</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
 
-**Supercomputing, On-demand.**<br>
-Engineered in India. Built for the World.
+<p align="center">
+  <a href="https://github.com/HexaData-Esconet-Technologies/hexadata-brand/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/HexaData-Esconet-Technologies/hexadata-brand/ci.yml?branch=main&label=CI&labelColor=121E36&color=046AA7&style=flat-square"></a>
+  <a href="https://github.com/HexaData-Esconet-Technologies/hexadata-brand/actions/workflows/pages.yml"><img alt="Pages" src="https://img.shields.io/github/actions/workflow/status/HexaData-Esconet-Technologies/hexadata-brand/pages.yml?branch=main&label=Pages&labelColor=121E36&color=046AA7&style=flat-square"></a>
+  <a href="https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/HexaData-Esconet-Technologies/hexadata-brand?label=release&labelColor=121E36&color=046AA7&style=flat-square"></a>
+  <a href="LICENSE"><img alt="Software: Apache-2.0" src="https://img.shields.io/badge/software-Apache--2.0-046AA7?labelColor=121E36&style=flat-square"></a>
+  <a href="BRAND-LICENSE.md"><img alt="Brand assets: all rights reserved" src="https://img.shields.io/badge/brand%20assets-all%20rights%20reserved-046AA7?labelColor=121E36&style=flat-square"></a>
+  <a href="ACCESSIBILITY.md"><img alt="WCAG 2.2 AA" src="https://img.shields.io/badge/WCAG-2.2%20AA-046AA7?labelColor=121E36&style=flat-square"></a>
+  <img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20dependencies-0-046AA7?labelColor=121E36&style=flat-square">
+  <img alt="Node 20 or newer" src="https://img.shields.io/badge/node-%3E%3D20-046AA7?labelColor=121E36&style=flat-square">
+</p>
 
-The official HexaData brand system: logo, colour, type, foundations and components for web, React, React Native, Flutter, SwiftUI, Android, Python, Office, e-mail and print. One source, generated everywhere, updated everywhere.
+<!-- hd:begin palette -->
+<p align="center">
+  <img src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/readme/palette.svg" alt="The HexaData palette: cyan #009BB6, deepBlue #046AA7, obsidian #121E36, vividCerulean #01A3E5, midnight #040F49, grey #A3B1C6, white #F8FAFC, crimson #FF3B30, copper #F59E0B, green #10B981" width="100%">
+</p>
+<!-- hd:end palette -->
 
-[![CI](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/actions/workflows/ci.yml/badge.svg)](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/actions/workflows/ci.yml)
-[![Pages](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/actions/workflows/pages.yml/badge.svg)](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/actions/workflows/pages.yml)
-[![Release](https://img.shields.io/github/v/release/HexaData-Esconet-Technologies/hexadata-brand?label=release)](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/latest)
-[![Software: Apache-2.0](https://img.shields.io/badge/software-Apache--2.0-blue)](LICENSE)
-[![Brand assets: all rights reserved](https://img.shields.io/badge/brand%20assets-all%20rights%20reserved-lightgrey)](BRAND-LICENSE.md)
-[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-success)](ACCESSIBILITY.md)
-![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-success)
-![Node >=20](https://img.shields.io/badge/node-%3E%3D20-informational)
+<h3 align="center">The official HexaData brand system</h3>
 
-[**Website**](https://hexadata-esconet-technologies.github.io/hexadata-brand/) · [Brand Kit PDF](https://hexadata-esconet-technologies.github.io/hexadata-brand/downloads/) · [Stacks](https://hexadata-esconet-technologies.github.io/hexadata-brand/stacks/) · [Components](https://hexadata-esconet-technologies.github.io/hexadata-brand/components/) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+<p align="center">
+  Logo, colour, type, foundations and components for web, React, React Native, Flutter, SwiftUI, Android, Python, Office, e-mail and print.<br>
+  <b>One source, generated everywhere, updated everywhere.</b>
+</p>
 
-</div>
-
-> **Status:** v2.1.8 is released ([release notes](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/tag/v2.1.8)). npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
+> **Status:** <!-- hd:begin status -->v2.1.8 is released ([release notes](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/tag/v2.1.8)).<!-- hd:end status --> npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
 
 ## Contents
 
@@ -41,7 +63,7 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 | Hosted channel `/v2/` with a signed manifest                     | Apps that must update without a release              |
 | Website, Brand Kit PDF, Figma library, Claude design system      | Reference for people and for Claude                  |
 
-**Design goals:** brand-exact · WCAG-enforced · no third-party requests apart from the live brand update from the brand origin, which you can turn off · no browser storage · no personal data · tamper-evident updates · zero runtime dependencies.
+**Design goals:** brand-exact · WCAG-enforced · no third-party requests apart from the live brand update from the brand origin, which you can turn off · no browser storage · no personal data collected · tamper-evident updates · zero runtime dependencies.
 
 ## Licence: open software, protected brand
 
@@ -51,16 +73,23 @@ The official HexaData brand system: logo, colour, type, foundations and componen
 
 ## Install
 
+<!-- hd:begin install -->
+
 ```bash
 npm install @hexadata/brand        # only after npm publishing is switched on (not published yet)
-npm install https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/download/v2.1.8/hexadata-brand-2.1.8.tgz   # today
+npm install https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/download/v2.1.8/hexadata-brand-2.1.8.tgz   # current release
 ```
+
+<!-- hd:end install -->
 
 No package manager? Link the hosted files directly (see [Live brand updates](#live-brand-updates-on-by-default-silent-on-failure)). Other platforms are in the release assets and in [`platforms/`](platforms/README.md).
 
 Peer dependencies are optional: `react` (for `/react`, `/native`), `react-native` (for `/native`), `tailwindcss` (for `/tailwind`).
 
 ## Package entry points
+
+<details>
+<summary><b>Every entry point</b></summary>
 
 | Import                               | What                                                                                    |
 | ------------------------------------ | --------------------------------------------------------------------------------------- |
@@ -80,6 +109,8 @@ Peer dependencies are optional: `react` (for `/react`, `/native`), `react-native
 | `@hexadata/brand/logo/*`             | Logo files                                                                              |
 | `@hexadata/brand/fonts/ttf/*`        | Static TTF files for native apps                                                        |
 | `@hexadata/brand/package.json`       | The package manifest, for tools that read the version                                   |
+
+</details>
 
 ## Use
 
@@ -190,6 +221,8 @@ Your own manifest instead of the brand channel: `<HexaProvider remote={{ url, ke
 
 **What the signature does not cover:** the hosted JavaScript, CSS, fonts and images. Anything loaded from `/v2/` changes whenever `main` changes. For production pages, pin a released version and add the hash from its `integrity.json`:
 
+<!-- hd:begin pinned -->
+
 ```html
 <script
   src="https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.8/js/hexadata.js"
@@ -198,9 +231,14 @@ Your own manifest instead of the brand channel: `<HexaProvider remote={{ url, ke
 ></script>
 ```
 
+<!-- hd:end pinned -->
+
 ### The hosted channel
 
-Built by `npm run build:channel` and deployed to GitHub Pages (later your own domain; only `brand/content.json` `origin` changes):
+Built by `npm run build:channel` and deployed to GitHub Pages (your own domain is planned; only `brand/content.json` `origin` would change):
+
+<details>
+<summary><b>Hosted paths</b></summary>
 
 | Path                                                                                                     | What                                                                                                                     |
 | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -210,6 +248,8 @@ Built by `npm run build:channel` and deployed to GitHub Pages (later your own do
 | `LICENSE`, `NOTICE`, `BRAND-LICENSE.md`, `licenses/*`                                                    | The terms that travel with the files                                                                                     |
 | `tokens.json`, `manifest.json`, `integrity.json`, `version.json`                                         | Resolved tokens for tooling, the signed manifest, SRI hashes, build info                                                 |
 
+</details>
+
 ### Content-Security-Policy
 
 Nothing here needs `unsafe-inline`, `unsafe-eval` or inline scripts. Self-hosted everything:
@@ -218,7 +258,7 @@ Nothing here needs `unsafe-inline`, `unsafe-eval` or inline scripts. Self-hosted
 default-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'
 ```
 
-To use the hosted channel add `connect-src https://hexadata-esconet-technologies.github.io; img-src 'self' https://hexadata-esconet-technologies.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path (`https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.8/`), never to the whole origin.
+To use the hosted channel add `connect-src https://hexadata-esconet-technologies.github.io; img-src 'self' https://hexadata-esconet-technologies.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path <!-- hd:begin csp -->(`https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.8/`)<!-- hd:end csp -->, never to the whole origin.
 
 ### Operating keys and manifests
 
@@ -252,6 +292,7 @@ npm run generate       # brand/ -> TS, CSS, Tailwind v3/v4, docs/contrast-matrix
 npm test               # unit tests (node:test via tsx)
 npm run build && npm run build:fonts
 npm run test:dist && npm run test:e2e   # built output + real Chromium (strict CSP, no 3rd-party, no storage)
+npm run docs:check     # docs index, kit versions, citation, legal review date
 npm run verify:release # exports, banned APIs/URLs, tarball whitelist, consumer types, publint, attw
 ```
 
@@ -275,6 +316,9 @@ Every push runs (see [`.github/workflows`](.github/workflows)):
 - The Brand Kit PDF, the Figma library, the Adobe Express brand and the Claude design system must match the current brand fingerprint.
 - Python, Flutter, SwiftUI and Android packages are compiled with their real toolchains.
 
+<details>
+<summary><b>Every workflow</b></summary>
+
 | Workflow                                                           | When                       | What                                                         |
 | ------------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------ |
 | [`ci.yml`](.github/workflows/ci.yml)                               | push to main, PR, weekly   | Generated files, types, lint, tests, package, browser checks |
@@ -285,10 +329,12 @@ Every push runs (see [`.github/workflows`](.github/workflows)):
 | [`pages.yml`](.github/workflows/pages.yml)                         | push to `main`, monthly    | Builds, signs and deploys the website and hosted channel     |
 | [`release.yml`](.github/workflows/release.yml)                     | `v*` tag                   | Verifies, signs, attests and publishes a release             |
 
+</details>
+
 ---
 
-<div>
+<div align="center">
 
-HexaData, the HexaData logo and the HexaData taglines are trademarks of Esconet Technologies Limited. Use of the name, logos and taglines is governed by [BRAND-LICENSE.md](BRAND-LICENSE.md). Software licensed under [Apache-2.0](LICENSE). Brand and permission questions: marketing@hexadata.in.
+<sub>HexaData, the HexaData logo and the HexaData taglines are trademarks of Esconet Technologies Limited. Use of the name, logos and taglines is governed by [BRAND-LICENSE.md](BRAND-LICENSE.md). Software licensed under [Apache-2.0](LICENSE). Brand and permission questions: marketing@hexadata.in.</sub>
 
 </div>

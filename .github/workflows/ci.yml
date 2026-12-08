@@ -41,6 +41,8 @@ jobs:
         run: npm run version:check
       - name: Claude Design System artifact is in sync with the repo (last published fingerprint)
         run: npm run claude-ds:check
+      - name: Documentation is current (index, kit versions, citation, legal review date)
+        run: npm run docs:check
       - name: Figma library is in sync with the brand (last recorded sync)
         run: npm run figma:check
       - name: Adobe Express brand is in sync with the brand (last recorded update)

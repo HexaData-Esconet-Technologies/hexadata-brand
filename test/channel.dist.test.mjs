@@ -35,8 +35,23 @@ test('channel build: v2 + immutable copy, hashed assets, unsigned preview withou
     'LICENSE',
     'NOTICE',
     'BRAND-LICENSE.md',
+    'readme/hero-light.svg',
+    'readme/hero-dark.svg',
+    'readme/palette.svg',
   ];
   for (const dir of ['v2', pkg.version]) for (const f of expected) assert.ok(existsSync(join(out, dir, f)), `${dir}/${f}`);
+  // README artwork is static and self-contained: no script, no external request, and it carries the current taglines and palette.
+  for (const f of ['hero-light', 'hero-dark', 'palette']) {
+    const svg = readFileSync(join(out, `v2/readme/${f}.svg`), 'utf8');
+    assert.ok(!/<script|onload=|javascript:/i.test(svg), `${f}: no script`);
+    assert.deepEqual(
+      [...svg.matchAll(/(?:href|src)="(https?:[^"]+)"/g)].map((m) => m[1]),
+      [],
+      `${f}: no external request`,
+    );
+    if (f !== 'palette') for (const t of Object.values(DEFAULT_MANIFEST.tokens.taglines)) assert.ok(svg.includes(t), `${f}: ${t}`);
+    else for (const hex of Object.values(DEFAULT_MANIFEST.tokens.palette)) assert.ok(svg.includes(hex), `palette ${hex}`);
+  }
   const integrity = JSON.parse(readFileSync(join(out, 'v2/integrity.json'), 'utf8'));
   assert.ok('css/all.css' in integrity.files && 'js/hexadata.js' in integrity.files);
   assert.ok(Object.values(integrity.files).every((v) => v.startsWith('sha384-')));

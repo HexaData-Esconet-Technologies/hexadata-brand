@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadSigningJwk, signManifest } from './lib/sign.mjs';
+import { readmeArt } from './lib/readme-art.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -91,6 +92,13 @@ put('dist/fonts/ttf', 'fonts/ttf');
 put('dist/elements/auto.js', 'js/hexadata.js');
 put('dist/logo', 'logo');
 put('dist/licenses', 'licenses');
+// README artwork (hero banner and palette bar), generated from the brand data so the README never shows a stale brand.
+for (const [rel, svg] of Object.entries(
+  readmeArt({ root, palette: DEFAULT_MANIFEST.tokens.palette, taglines: DEFAULT_MANIFEST.tokens.taglines }),
+)) {
+  mkdirSync(dirname(join(stage, rel)), { recursive: true });
+  writeFileSync(join(stage, rel), svg);
+}
 // The channel serves logos and fonts, so their terms travel with it.
 for (const f of ['LICENSE', 'NOTICE', 'BRAND-LICENSE.md']) put(f, f);
 writeFileSync(join(stage, 'tokens.json'), `${JSON.stringify(tokens, null, 2)}\n`);
