@@ -42,7 +42,7 @@
   <b>One source, generated everywhere, updated everywhere.</b>
 </p>
 
-> **Status:** <!-- hd:begin status -->v2.1.8 is released ([release notes](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/tag/v2.1.8)).<!-- hd:end status --> npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
+> **Status:** <!-- hd:begin status -->v2.1.9 is released ([release notes](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/tag/v2.1.9)).<!-- hd:end status --> npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
 
 ## Contents
 
@@ -77,7 +77,7 @@
 
 ```bash
 npm install @hexadata/brand        # only after npm publishing is switched on (not published yet)
-npm install https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/download/v2.1.8/hexadata-brand-2.1.8.tgz   # current release
+npm install https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/download/v2.1.9/hexadata-brand-2.1.9.tgz   # current release
 ```
 
 <!-- hd:end install -->
@@ -225,8 +225,8 @@ Your own manifest instead of the brand channel: `<HexaProvider remote={{ url, ke
 
 ```html
 <script
-  src="https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.8/js/hexadata.js"
-  integrity="sha384-…the value of js/hexadata.js in /2.1.8/integrity.json"
+  src="https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.9/js/hexadata.js"
+  integrity="sha384-…the value of js/hexadata.js in /2.1.9/integrity.json"
   crossorigin="anonymous"
 ></script>
 ```
@@ -258,7 +258,7 @@ Nothing here needs `unsafe-inline`, `unsafe-eval` or inline scripts. Self-hosted
 default-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'
 ```
 
-To use the hosted channel add `connect-src https://hexadata-esconet-technologies.github.io; img-src 'self' https://hexadata-esconet-technologies.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path <!-- hd:begin csp -->(`https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.8/`)<!-- hd:end csp -->, never to the whole origin.
+To use the hosted channel add `connect-src https://hexadata-esconet-technologies.github.io; img-src 'self' https://hexadata-esconet-technologies.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path <!-- hd:begin csp -->(`https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.9/`)<!-- hd:end csp -->, never to the whole origin.
 
 ### Operating keys and manifests
 
