@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hexadata-brand"
-version = "2.1.8"
+version = "2.1.9"
 description = "HexaData brand tokens, chart themes and assets for Python (reports, dashboards, e-mail, Streamlit, Plotly, Matplotlib)."
 readme = "README.md"
 requires-python = ">=3.9"

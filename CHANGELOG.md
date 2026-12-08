@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.9 (2026-12-09)
 
 Chore release: no change to any brand value, colour, shape or component style.
 
