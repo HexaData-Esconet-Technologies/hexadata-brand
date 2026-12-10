@@ -27,18 +27,19 @@ Build, generation and release tools. Run them through the npm scripts in `packag
 
 ## Build and publish
 
-| File                  | What it does                                            |
-| --------------------- | ------------------------------------------------------- |
-| `build.mjs`           | Builds the package (ESM, CommonJS, types, assets)       |
-| `build-fonts.mjs`     | Self-hosted web fonts and their licences                |
-| `build-logos.mjs`     | Published logo files from the masters                   |
-| `build-platforms.mjs` | Stages the platform packages                            |
-| `build-channel.mjs`   | Assembles the hosted channel                            |
-| `sign-channel.mjs`    | Signs the assembled channel without the build toolchain |
-| `restore-pinned.mjs`  | Restores released version folders from release archives |
-| `build-pdf.mjs`       | Brand Kit PDF from the website's print route            |
-| `build-claude-ds.mjs` | Claude Design System content                            |
-| `serve.mjs`           | Local preview server                                    |
+| File                  | What it does                                                              |
+| --------------------- | ------------------------------------------------------------------------- |
+| `build.mjs`           | Builds the package (ESM, CommonJS, types, assets)                         |
+| `build-fonts.mjs`     | Self-hosted web fonts and their licences                                  |
+| `build-logos.mjs`     | Published logo files from the masters                                     |
+| `build-motion.mjs`    | MP4 of the proposed motions (`npm run build:motion`, after `build:logos`) |
+| `build-platforms.mjs` | Stages the platform packages                                              |
+| `build-channel.mjs`   | Assembles the hosted channel                                              |
+| `sign-channel.mjs`    | Signs the assembled channel without the build toolchain                   |
+| `restore-pinned.mjs`  | Restores released version folders from release archives                   |
+| `build-pdf.mjs`       | Brand Kit PDF from the website's print route                              |
+| `build-claude-ds.mjs` | Claude Design System content                                              |
+| `serve.mjs`           | Local preview server                                                      |
 
 ## Checks
 
