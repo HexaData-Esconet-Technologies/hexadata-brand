@@ -10,6 +10,7 @@ path = [
   "brand/logo/**",
   "brand/kit/**",
   "brand/tokens/**",
+  "src/graphics/**",
   "brand/content.json",
   "brand/contrast.json",
   "BRAND-LICENSE.md",

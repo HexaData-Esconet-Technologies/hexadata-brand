@@ -1,6 +1,8 @@
 /**
  * "Drawn to scale": graphic elements built from the EIA-310 / IEC 60297 19-inch rack.
  *
+ * HexaData Brand Asset: not open source. All rights reserved by Esconet Technologies Limited (see BRAND-LICENSE.md).
+ *
  * NOT YET PUBLIC: this module is not exported by the package, so none of these names is frozen. See
  * docs/GRAPHICS-PROPOSAL.md.
  *
