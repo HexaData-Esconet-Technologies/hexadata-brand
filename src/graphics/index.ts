@@ -9,7 +9,7 @@
  * Every builder is pure and returns an SVG string: same input, same output. Colours come from the brand tokens through
  * a `Paint`; nothing here uses a raw colour, a gradient, opacity, an image or a font file.
  */
-import { DEFAULT_PALETTE, FONTS, SEMANTIC, type ThemeMode } from '../core/tokens.ts';
+import { DEFAULT_PALETTE, FONTS, FOUNDATIONS, SEMANTIC, type ThemeMode } from '../core/tokens.ts';
 
 /** Rack constants in millimetres. */
 export const RACK = Object.freeze({
@@ -111,7 +111,7 @@ export type PanelUnits = 1 | 2 | 4;
 export const panelHeight = (width: number, units: PanelUnits): number => ((units * RACK.unit - RACK.clearance) * width) / RACK.panelWidth;
 
 /** Generic front panel at the origin. 1U: small-drive bays. 2U: large-drive bays. 4U: drive row over a vent grille. */
-function panel(width: number, units: PanelUnits, p: Paint): string {
+function panel(width: number, units: PanelUnits, p: Paint, motion = false): string {
   const k = width / RACK.panelWidth;
   const mm = (v: number): number => v * k;
   const hmm = units * RACK.unit - RACK.clearance;
@@ -126,7 +126,10 @@ function panel(width: number, units: PanelUnits, p: Paint): string {
 
   const x0 = ear + 8;
   const inner = RACK.bodyWidth - 16;
-  const light = (x: number, y: number): string => circle(mm(x), mm(y), mm(2), p.accent, 2, p.accent);
+  const light = (x: number, y: number): string => {
+    const dot = circle(mm(x), mm(y), mm(2), p.accent, 2, p.accent);
+    return motion ? dot.replace('<circle ', '<circle class="hd-gfx-light" ') : dot;
+  };
   const bay = (x: number, y: number, w: number, h: number): string => {
     let out = rect(mm(x), mm(y), mm(w), mm(h), p.line, 1.5, 'none', 2);
     for (let i = 1; i < 5; i++) out += line(mm(x + 6), mm(y + (h * i) / 5), mm(x + w - 22), mm(y + (h * i) / 5), p.quiet, 1.5);
@@ -175,18 +178,23 @@ export interface RackStackOptions {
   /** Top to bottom. */
   units: readonly PanelUnits[];
   paint: Paint;
+  /** Adds the classes `MOTION_CSS` animates: panels slide onto the rack from the right, bottom first, then light up. */
+  motion?: boolean;
 }
 
 /** Panels on whole rack units, so a scale edge with `unit: unitFor(width)` reads true beside them. */
-export function rackStack({ width, units, paint: p }: RackStackOptions): string {
+export function rackStack({ width, units, paint: p, motion = false }: RackStackOptions): string {
   positive('width', width);
   if (units.length === 0) throw new RangeError('units must name at least one panel');
   const unit = unitFor(width);
   let used = 0;
   let body = '';
-  for (const u of units) {
+  for (const [i, u] of units.entries()) {
     if (u !== 1 && u !== 2 && u !== 4) throw new RangeError(`units must be 1, 2 or 4, got ${String(u)}`);
-    body += `<g transform="translate(0 ${n(used * unit)})">${panel(width, u, p)}</g>`;
+    // The outer group places the panel; the inner one moves, so the animation never overrides the position.
+    const front = panel(width, u, p, motion);
+    const order = Math.min(units.length - 1 - i, MOTION.maxDelays - 1);
+    body += `<g transform="translate(0 ${n(used * unit)})">${motion ? `<g class="hd-gfx-seat hd-gfx-d${order}">${front}</g>` : front}</g>`;
     used += u;
   }
   return svg(width, used * unit, body);
@@ -292,16 +300,19 @@ export interface DimensionOptions {
   label: string;
   paint: Paint;
   size?: number;
+  /** The measured line draws itself under `MOTION_CSS`; ticks and label stay put. */
+  motion?: boolean;
 }
 
 /** A measured line with end ticks. The label must name what the line actually spans. */
-export function dimension({ from, to, label, paint: p, size = 30 }: DimensionOptions): string {
+export function dimension({ from, to, label, paint: p, size = 30, motion = false }: DimensionOptions): string {
   const [x1, y1] = from;
   const [x2, y2] = to;
   const vertical = x1 === x2;
   if (!vertical && y1 !== y2) throw new RangeError('a dimension is horizontal or vertical');
   const a = 12;
-  let body = line(x1, y1, x2, y2, p.accent, 3);
+  const measured = line(x1, y1, x2, y2, p.accent, 3);
+  let body = motion ? measured.replace('<line ', '<line class="hd-gfx-draw" pathLength="1" ') : measured;
   for (const [x, y] of [from, to]) body += vertical ? line(x - a, y, x + a, y, p.accent, 3) : line(x, y - a, x, y + a, p.accent, 3);
   body += vertical
     ? text(x1 + 22, (y1 + y2) / 2 + size / 3, p.accent, label, size)
@@ -319,13 +330,15 @@ export interface LeaderOptions {
   label: string;
   paint: Paint;
   size?: number;
+  /** The line draws itself under `MOTION_CSS`. */
+  motion?: boolean;
 }
 
 /** A dot on the thing, a line, and its name. */
-export function leader({ at, elbow, run, label, paint: p, size = 30 }: LeaderOptions): string {
+export function leader({ at, elbow, run, label, paint: p, size = 30, motion = false }: LeaderOptions): string {
   const end = elbow[0] + run;
   return (
-    `<g><path d="M${n(at[0])} ${n(at[1])}L${n(elbow[0])} ${n(elbow[1])}H${n(end)}" fill="none" stroke="${p.accent}" stroke-width="3"/>` +
+    `<g><path ${motion ? 'class="hd-gfx-draw" pathLength="1" ' : ''}d="M${n(at[0])} ${n(at[1])}L${n(elbow[0])} ${n(elbow[1])}H${n(end)}" fill="none" stroke="${p.accent}" stroke-width="3"/>` +
     circle(at[0], at[1], 7, p.accent, 2, p.accent) +
     text(end, elbow[1] + size + 10, p.line, label, size, run < 0 ? 'start' : 'end') +
     '</g>'
@@ -390,13 +403,15 @@ export interface BlockDiagramOptions {
   links: readonly DiagramLink[];
   paint: Paint;
   size?: number;
+  /** Links draw themselves under `MOTION_CSS`, one level of the tree after another. Boxes are there from the start. */
+  motion?: boolean;
 }
 
 /**
  * Boxes joined point to point, for lanes, channels and storage paths. A tree: each box takes one link from above.
  * Links from one box leave from separate points and turn at separate heights, so they never read as a shared bus.
  */
-export function blockDiagram({ width, height, nodes, links, paint: p, size = 30 }: BlockDiagramOptions): string {
+export function blockDiagram({ width, height, nodes, links, paint: p, size = 30, motion = false }: BlockDiagramOptions): string {
   positive('width', width);
   positive('height', height);
   positive('size', size);
@@ -418,6 +433,12 @@ export function blockDiagram({ width, height, nodes, links, paint: p, size = 30 
     fed.add(b.id);
   }
 
+  // How many links sit above a box: links lower down the tree draw later. Boxes only link downwards, so this ends.
+  const depth = (id: string): number => {
+    const above = links.find((link) => link.to === id);
+    return above ? depth(above.from) + 1 : 0;
+  };
+
   let body = '';
   for (const source of nodes) {
     const out = links.filter((link) => link.from === source.id).sort((a, b) => centre(find(a.to)) - centre(find(b.to)));
@@ -436,7 +457,8 @@ export function blockDiagram({ width, height, nodes, links, paint: p, size = 30 
       const turn = bottom + step * (rank + 1);
       const stroke = link.kind === 'shared' ? 16 : link.kind === 'accent' ? 4 : 3;
       const colour = link.kind ? p.accent : p.line;
-      body += `<path d="M${n(port)} ${n(bottom)}V${n(turn)}H${n(centre(target))}V${n(target.y)}" fill="none" stroke="${colour}" stroke-width="${stroke}"/>`;
+      const drawn = motion ? `class="hd-gfx-draw hd-gfx-step${Math.min(depth(source.id), MOTION.maxSteps - 1)}" pathLength="1" ` : '';
+      body += `<path ${drawn}d="M${n(port)} ${n(bottom)}V${n(turn)}H${n(centre(target))}V${n(target.y)}" fill="none" stroke="${colour}" stroke-width="${stroke}"/>`;
     });
   }
   for (const node of nodes) {
@@ -445,4 +467,47 @@ export function blockDiagram({ width, height, nodes, links, paint: p, size = 30 
     body += text(centre(node), node.y + node.height / 2 + size / 3, p.line, node.label, size, 'middle');
   }
   return svg(width, height, body);
+}
+
+// ---------- motion ----------
+
+/** Milliseconds. Easing and the light's fade come from the motion tokens; the others are proposed. */
+export const MOTION = Object.freeze({
+  seat: 480,
+  stagger: 120,
+  draw: 960,
+  /** Panels beyond this share the last delay, and diagram levels beyond `maxSteps` the last step, to end within 5 s. */
+  maxDelays: 16,
+  maxSteps: 4,
+});
+
+const lightFade = FOUNDATIONS.duration.slow;
+const delays = Array.from({ length: MOTION.maxDelays }, (_, i) => {
+  const start = i * MOTION.stagger;
+  return `.hd-gfx-seat.hd-gfx-d${i}{animation-delay:${start}ms}.hd-gfx-d${i} .hd-gfx-light{animation-delay:${start + MOTION.seat}ms}`;
+}).join('');
+const steps = Array.from({ length: MOTION.maxSteps }, (_, i) => `.hd-gfx-draw.hd-gfx-step${i}{animation-delay:${i * MOTION.draw}ms}`).join(
+  '',
+);
+
+/**
+ * The stylesheet for every `motion` option. Each animation plays once and ends on the still drawing; with reduced
+ * motion, in print, or without this stylesheet, the still drawing is all there is.
+ */
+export const MOTION_CSS: string =
+  '@media screen and (prefers-reduced-motion:no-preference){' +
+  `.hd-gfx-seat{animation:hd-gfx-seat ${MOTION.seat}ms ${FOUNDATIONS.easing.enter} both}` +
+  `.hd-gfx-light{animation:hd-gfx-light ${lightFade} ${FOUNDATIONS.easing.enter} both}` +
+  `.hd-gfx-draw{stroke-dasharray:1;animation:hd-gfx-draw ${MOTION.draw}ms ${FOUNDATIONS.easing.standard} both}` +
+  delays +
+  steps +
+  '}' +
+  '@keyframes hd-gfx-seat{from{transform:translateX(100%)}}' +
+  '@keyframes hd-gfx-light{from{visibility:hidden;opacity:0}}' +
+  '@keyframes hd-gfx-draw{from{stroke-dashoffset:1}}';
+
+/** A drawing carrying its own motion stylesheet, for use as a standalone animated SVG. */
+export function animated(drawing: string): string {
+  if (!drawing.startsWith('<svg ')) throw new RangeError('animated() takes a whole <svg> drawing');
+  return drawing.replace(/^(<svg [^>]*>)/, `$1<style>${MOTION_CSS}</style>`);
 }
