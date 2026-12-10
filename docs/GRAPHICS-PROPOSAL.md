@@ -43,6 +43,8 @@ Pass `motion: true` to a builder and add `MOTION_CSS` (or wrap a drawing in `ani
 
 Proposed timings: seat 480 ms, stagger 120 ms, draw 960 ms; the light fade is the approved 320 ms. Each plays once and ends within 5 seconds. With reduced motion or in print the still drawing shows. The only opacity anywhere is the lights fading in; they end solid.
 
+MP4 for social channels: `npm run build:logos && npm run build:motion` writes `motion-out/`. It uses `ffmpeg-static` (GPL-3.0-or-later), a development tool only: neither it nor its program ships in any package. CI installs with `--ignore-scripts`, so it never downloads the program.
+
 ## Rules
 
 - Never beside, behind or over the logo inside its clear space; the logo itself is never redrawn or animated.
