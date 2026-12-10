@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Proposed graphic elements, "drawn to scale" (scale edge, rack faceplates, hole field, dimension and leader marks, specification readout) in `src/graphics/`, with tests and `docs/GRAPHICS-PROPOSAL.md`. Not exported by the package and not part of the Brand Kit.
+- Proposed graphic elements, "drawn to scale" (scale edge, rack faceplates, hole field, dimension and leader marks, specification readout, unit marks, rack wall, block diagram) in `src/graphics/`, with tests and `docs/GRAPHICS-PROPOSAL.md`. Not exported by the package and not part of the Brand Kit.
 - Licence: the graphic elements and `src/graphics/**` are HexaData Brand Assets, not open source (brand licence policy 1.2).
 
 ## 2.1.9 (2026-12-09)

@@ -11,7 +11,7 @@ These are not open: all rights are reserved by Esconet Technologies Limited, exc
 - The names **HexaData** and "HexaData servers and workstations", and the HexaData logo in every form (icon, centred, horizontal; full colour, white, mono).
 - The taglines "Supercomputing, On-demand." and "Engineered in India. Built for the World."
 - The Brand Kit documents.
-- The HexaData **graphic elements**: the "drawn to scale" designs (rack scale edge, front-panel drawings, hole field background, dimension and leader marks, specification readout) and the code that draws them. The rack standard they follow (EIA-310) is not claimed.
+- The HexaData **graphic elements**: the "drawn to scale" designs (rack scale edge, front-panel drawings, hole field, unit marks and rack wall backgrounds, dimension and leader marks, specification readout, block diagram style) and the code that draws them. The rack standard they follow (EIA-310) is not claimed.
 - The HexaData **brand pack**: the specific colour palette, semantic roles and type selection, as the identity of HexaData.
 
 ## What you may do without asking

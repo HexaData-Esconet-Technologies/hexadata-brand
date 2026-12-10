@@ -192,39 +192,94 @@ export function rackStack({ width, units, paint: p }: RackStackOptions): string 
   return svg(width, used * unit, body);
 }
 
-// ---------- 3. hole field ----------
+// ---------- 3. backgrounds ----------
 
-export interface HoleFieldOptions {
+export interface FieldOptions {
   width: number;
   height: number;
   mode: ThemeMode;
-  /** Pixels per rack unit; the tile is one unit square. */
+  /** Pixels per rack unit. */
   unit?: number;
   /** Left plain, for the logo and its clear space: x, y, width, height. */
-  clear?: readonly [number, number, number, number];
+  clear?: Box;
 }
 
-/** The rail's three-holes-per-unit rhythm as a background that text can sit on. */
-export function holeField({ width, height, mode, unit = 54, clear }: HoleFieldOptions): string {
+export type Box = readonly [number, number, number, number];
+
+const plain = (box: Box | undefined, fill: string): string =>
+  box ? `<rect x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" fill="${fill}"/>` : '';
+
+/** A seamless square tile over the ground. The id carries every value that changes the tile, so two never clash. */
+function tiled(name: string, options: FieldOptions, tile: number, marks: string): string {
+  const { width, height, mode, clear } = options;
+  const p = paint(mode);
+  const id = `hd-${name}-${mode}-${String(n(tile)).replace('.', '-')}`;
+  return svg(
+    width,
+    height,
+    `<defs><pattern id="${id}" width="${n(tile)}" height="${n(tile)}" patternUnits="userSpaceOnUse">${marks}</pattern></defs>` +
+      `<rect width="100%" height="100%" fill="${p.ground}"/><rect width="100%" height="100%" fill="url(#${id})"/>` +
+      plain(clear, p.ground),
+  );
+}
+
+function field(options: FieldOptions): { unit: number; p: Paint } {
+  const { width, height, mode, unit = 54 } = options;
   positive('width', width);
   positive('height', height);
   positive('unit', unit);
-  const p = paint(mode);
-  const size = (unit / 54) * (mode === 'dark' ? 8 : 3);
-  const id = `hd-holes-${mode}-${String(n(unit)).replace('.', '-')}`;
+  return { unit, p: paint(mode) };
+}
+
+/** The rail's three-holes-per-unit rhythm as a background that text can sit on. */
+export function holeField(options: FieldOptions): string {
+  const { unit, p } = field(options);
+  const size = (unit / 54) * (options.mode === 'dark' ? 8 : 3);
   const holes = RACK.holeOffsets
     .map(
       (mm) =>
         `<rect x="${n((unit - size) / 2)}" y="${n(unit - (mm / RACK.unit) * unit - size / 2)}" width="${n(size)}" height="${n(size)}" fill="${p.field}"/>`,
     )
     .join('');
-  return svg(
-    width,
-    height,
-    `<defs><pattern id="${id}" width="${n(unit)}" height="${n(unit)}" patternUnits="userSpaceOnUse">${holes}</pattern></defs>` +
-      `<rect width="100%" height="100%" fill="${p.ground}"/><rect width="100%" height="100%" fill="url(#${id})"/>` +
-      (clear ? `<rect x="${clear[0]}" y="${clear[1]}" width="${clear[2]}" height="${clear[3]}" fill="${p.ground}"/>` : ''),
-  );
+  return tiled('holes', options, unit, holes);
+}
+
+/** Small crosses every two rack units: the quietest background, for long copy. */
+export function unitMarks(options: FieldOptions): string {
+  const { unit, p } = field(options);
+  const stroke = (unit / 54) * (options.mode === 'dark' ? 2.5 : 1.5);
+  const arm = (unit / 54) * 7;
+  const marks = line(unit - arm, unit, unit + arm, unit, p.field, n(stroke)) + line(unit, unit - arm, unit, unit + arm, p.field, n(stroke));
+  return tiled('marks', options, unit * 2, marks);
+}
+
+export interface RackWallOptions {
+  width: number;
+  height: number;
+  /** Pixels across one front panel. */
+  panelSize?: number;
+  clear?: Box;
+}
+
+/** Stacked servers drawn large and faint, for covers and section openers. Dark ground only. */
+export function rackWall({ width, height, panelSize = 900, clear }: RackWallOptions): string {
+  positive('width', width);
+  positive('height', height);
+  positive('panelSize', panelSize);
+  const p = paint('dark');
+  const faint: Paint = { ...p, line: p.field, quiet: p.field, accent: p.field, label: p.field };
+  const rows: readonly PanelUnits[] = [2, 1, 4, 1];
+  const unit = unitFor(panelSize);
+  const gap = 8;
+  let body = `<rect width="100%" height="100%" fill="${p.ground}"/>`;
+  for (let i = 0, y = 0; y < height; i++) {
+    const units = rows[i % rows.length] ?? 1;
+    // Each row starts further left than the one above, so the joints never line up.
+    for (let x = -(((i % 3) * panelSize) / 6); x < width; x += panelSize + gap)
+      body += `<g transform="translate(${n(x)} ${n(y)})">${panel(panelSize, units, faint)}</g>`;
+    y += units * unit;
+  }
+  return svg(width, height, body + plain(clear, p.ground));
 }
 
 // ---------- 4. dimension and leader marks ----------
@@ -305,4 +360,89 @@ export function readout({ width, rows, paint: p, size = 30 }: ReadoutOptions): s
     body += line(0, bottom, width, bottom, p.quiet, 1.5);
   });
   return svg(width, rows.length * rowHeight + 1, body);
+}
+
+// ---------- 6. block diagram ----------
+
+export interface DiagramNode {
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  label: string;
+  /** Drawn with an accent outline. */
+  accent?: boolean;
+}
+
+export interface DiagramLink {
+  from: string;
+  to: string;
+  /** `shared`: one link that everything below it has to share, drawn heavy. `accent`: the path being explained. */
+  kind?: 'shared' | 'accent';
+}
+
+export interface BlockDiagramOptions {
+  width: number;
+  height: number;
+  nodes: readonly DiagramNode[];
+  /** Top to bottom: each link leaves the bottom of `from` and enters the top of `to`. */
+  links: readonly DiagramLink[];
+  paint: Paint;
+  size?: number;
+}
+
+/**
+ * Boxes joined point to point, for lanes, channels and storage paths. A tree: each box takes one link from above.
+ * Links from one box leave from separate points and turn at separate heights, so they never read as a shared bus.
+ */
+export function blockDiagram({ width, height, nodes, links, paint: p, size = 30 }: BlockDiagramOptions): string {
+  positive('width', width);
+  positive('height', height);
+  positive('size', size);
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  if (byId.size !== nodes.length) throw new RangeError('node ids must be unique');
+  const find = (id: string): DiagramNode => {
+    const node = byId.get(id);
+    if (!node) throw new RangeError(`no node "${id}"`);
+    return node;
+  };
+  const centre = (node: DiagramNode): number => node.x + node.width / 2;
+
+  const fed = new Set<string>();
+  for (const link of links) {
+    const a = find(link.from);
+    const b = find(link.to);
+    if (b.y <= a.y + a.height) throw new RangeError(`"${b.id}" must sit below "${a.id}"`);
+    if (fed.has(b.id)) throw new RangeError(`"${b.id}" already has a link from above`);
+    fed.add(b.id);
+  }
+
+  let body = '';
+  for (const source of nodes) {
+    const out = links.filter((link) => link.from === source.id).sort((a, b) => centre(find(a.to)) - centre(find(b.to)));
+    if (out.length === 0) continue;
+    const bottom = source.y + source.height;
+    const step = (Math.min(...out.map((link) => find(link.to).y)) - bottom) / (out.length + 1);
+    const ports = out.map((_, i) => source.x + (source.width * (i + 1)) / (out.length + 1));
+    // The outermost link on each side turns first, nearest the box, so no two links cross or overlap.
+    const goesLeft = out.map((link, i) => centre(find(link.to)) < (ports[i] ?? 0));
+    out.forEach((link, i) => {
+      const target = find(link.to);
+      const port = ports[i] ?? 0;
+      const side = goesLeft.map((left, j) => ({ left, j })).filter((o) => o.left === goesLeft[i]);
+      const order = side.findIndex((o) => o.j === i);
+      const rank = goesLeft[i] ? order : side.length - 1 - order;
+      const turn = bottom + step * (rank + 1);
+      const stroke = link.kind === 'shared' ? 16 : link.kind === 'accent' ? 4 : 3;
+      const colour = link.kind ? p.accent : p.line;
+      body += `<path d="M${n(port)} ${n(bottom)}V${n(turn)}H${n(centre(target))}V${n(target.y)}" fill="none" stroke="${colour}" stroke-width="${stroke}"/>`;
+    });
+  }
+  for (const node of nodes) {
+    if (node.label.length * size * ADVANCE > node.width - 16) throw new RangeError(`label "${node.label}" does not fit its box`);
+    body += rect(node.x, node.y, node.width, node.height, node.accent ? p.accent : p.line, node.accent ? 3 : 2.5, p.ground, 4);
+    body += text(centre(node), node.y + node.height / 2 + size / 3, p.line, node.label, size, 'middle');
+  }
+  return svg(width, height, body);
 }
