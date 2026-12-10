@@ -31,6 +31,18 @@ The elements come from one idea: HexaData builds 19-inch rack hardware, and draw
 
 No new colours: every colour is a palette value reached through a semantic role.
 
+## Motion
+
+Pass `motion: true` to a builder and add `MOTION_CSS` (or wrap a drawing in `animated()`).
+
+| Motion        | Builder                               | What happens                                               |
+| ------------- | ------------------------------------- | ---------------------------------------------------------- |
+| Rack seating  | `rackStack`                           | Panels slide in from the right, bottom first, 120 ms apart |
+| Status lights | `rackStack`                           | Each panel's lights come on once it is seated              |
+| Line draw-on  | `dimension`, `leader`, `blockDiagram` | Lines draw themselves; diagram levels one after another    |
+
+Proposed timings: seat 480 ms, stagger 120 ms, draw 960 ms; the light fade is the approved 320 ms. Each plays once and ends within 5 seconds. With reduced motion or in print the still drawing shows. The only opacity anywhere is the lights fading in; they end solid.
+
 ## Rules
 
 - Never beside, behind or over the logo inside its clear space; the logo itself is never redrawn or animated.

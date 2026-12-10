@@ -1,8 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_PALETTE, FORBIDDEN_PAIRS, contrastRatio } from '../src/core/index.ts';
+import { DEFAULT_PALETTE, FORBIDDEN_PAIRS, FOUNDATIONS, contrastRatio } from '../src/core/index.ts';
 import {
+  MOTION,
+  MOTION_CSS,
   RACK,
+  animated,
   blockDiagram,
   dimension,
   faceplate,
@@ -142,4 +145,34 @@ test('diagrams refuse a second feed, an upward link, an unknown box and a label 
   assert.throws(draw({ links: [{ from: 'sw', to: 'cpu' }] }), /must sit below/);
   assert.throws(draw({ links: [{ from: 'cpu', to: 'nic' }] }), /no node/);
   assert.throws(draw({ nodes: diagram.nodes.map((node) => ({ ...node, width: 40 })) }), /does not fit/);
+});
+
+test('motion is opt-in: the still drawing carries no animation hooks', () => {
+  for (const mode of modes) for (const out of everything(mode)) assert.doesNotMatch(out, /hd-gfx-|<style|class=/);
+});
+
+test('rack seating: the bottom panel goes in first and lights follow their own panel', () => {
+  const out = rackStack({ width: 540, units: [4, 1, 2], paint: paint('dark'), motion: true });
+  assert.deepEqual(
+    [...out.matchAll(/hd-gfx-seat hd-gfx-d(\d+)/g)].map((m) => Number(m[1])),
+    [2, 1, 0],
+  );
+  assert.match(out, /class="hd-gfx-light"/);
+});
+
+test('draw-on: diagram links draw level by level', () => {
+  const out = blockDiagram({ ...diagram, paint: paint('light'), motion: true });
+  const drawnSteps = [...out.matchAll(/hd-gfx-step(\d)/g)].map((m) => Number(m[1]));
+  assert.deepEqual(drawnSteps, [0, 1, 1, 1, 1]);
+  assert.match(dimension({ from: [0, 0], to: [10, 0], label: 'x', paint: paint('light'), motion: true }), /pathLength="1"/);
+});
+
+test('every motion plays once, ends within 5 seconds and stands still under reduced motion', () => {
+  assert.doesNotMatch(MOTION_CSS, /infinite|iteration/);
+  assert.ok(MOTION_CSS.startsWith('@media screen and (prefers-reduced-motion:no-preference){'));
+  const longestSeat = (MOTION.maxDelays - 1) * MOTION.stagger + MOTION.seat + Number.parseInt(FOUNDATIONS.duration.slow, 10);
+  const longestDraw = MOTION.maxSteps * MOTION.draw;
+  assert.ok(longestSeat <= 5000 && longestDraw <= 5000, `${longestSeat} ms, ${longestDraw} ms`);
+  assert.match(animated(faceplate({ width: 100, units: 1, paint: paint('dark') })), /^<svg [^>]*><style>/);
+  assert.throws(() => animated('<g/>'), RangeError);
 });
