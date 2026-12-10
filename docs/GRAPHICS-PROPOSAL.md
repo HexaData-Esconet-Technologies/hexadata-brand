@@ -36,6 +36,6 @@ No new colours: every colour is a palette value reached through a semantic role.
 ## Open before release
 
 1. A hardware engineer checks the faceplates.
-2. **Licence.** These files currently fall under the repository default (Apache-2.0) in `REUSE.toml`. The owner decides whether the designs are Brand Assets (`BRAND-LICENSE.md` and `REUSE.toml`) before anything is pushed.
+2. Licence: settled on 2026-12-11. The elements and the code that draws them are HexaData Brand Assets (`BRAND-LICENSE.md`, `REUSE.toml`), not open source. The Brand Kit PDF needs its licence pages rebuilt before release.
 3. The four-week trial on live posts confirms or changes the set.
 4. Then: package export, stylesheet, hosted channel, catalogue, Brand Kit page and a visual version.
