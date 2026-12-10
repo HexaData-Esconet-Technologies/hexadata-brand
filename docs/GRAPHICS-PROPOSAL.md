@@ -4,24 +4,30 @@
 
 The elements come from one idea: HexaData builds 19-inch rack hardware, and draws it to its real dimensions (EIA-310 / IEC 60297). Code: [`src/graphics/index.ts`](../src/graphics/index.ts). Tests: `test/graphics.test.ts`.
 
-## The five elements
+## The elements
 
-| Element    | Builder                  | Use                                                            |
-| ---------- | ------------------------ | -------------------------------------------------------------- |
-| Scale edge | `scaleEdge`              | A rack rail down one side. The mark that makes a layout ours   |
-| Faceplates | `faceplate`, `rackStack` | 1U, 2U and 4U front panels, stacked on whole units             |
-| Hole field | `holeField`              | A background that text can sit on, from the rail's hole rhythm |
-| Marks      | `dimension`, `leader`    | Point at the one fact that matters                             |
-| Readout    | `readout`                | Approved facts as name and value rows in JetBrains Mono        |
+| Element       | Builder                  | Use                                                                         |
+| ------------- | ------------------------ | --------------------------------------------------------------------------- |
+| Scale edge    | `scaleEdge`              | A rack rail down one side. The mark that makes a layout ours                |
+| Faceplates    | `faceplate`, `rackStack` | 1U, 2U and 4U front panels, stacked on whole units                          |
+| Hole field    | `holeField`              | A background that text can sit on, from the rail's hole rhythm              |
+| Marks         | `dimension`, `leader`    | Point at the one fact that matters                                          |
+| Readout       | `readout`                | Approved facts as name and value rows in JetBrains Mono                     |
+| Unit marks    | `unitMarks`              | The quietest background, for long copy                                      |
+| Rack wall     | `rackWall`               | Faint stacked servers for covers, on the dark ground only                   |
+| Block diagram | `blockDiagram`           | Lanes, channels and storage paths: point-to-point links, a heavy shared one |
 
 ## Proposed values (new; not tokens yet)
 
-| Value                     | Proposal                                          |
-| ------------------------- | ------------------------------------------------- |
-| Rack unit on social posts | 54 px; beside a drawing, `unitFor(drawing width)` |
-| Lines                     | detail 1.5 px, outlines 2.5 px, accent marks 3 px |
-| Text on a 1080 px canvas  | at least 30 px; margin 88 px                      |
-| Hole field mark           | 8 px (dark), 3 px (light) at a 54 px unit         |
+| Value                     | Proposal                                                     |
+| ------------------------- | ------------------------------------------------------------ |
+| Rack unit on social posts | 54 px; beside a drawing, `unitFor(drawing width)`            |
+| Lines                     | detail 1.5 px, outlines 2.5 px, accent marks 3 px            |
+| Text on a 1080 px canvas  | at least 30 px; margin 88 px                                 |
+| Hole field mark           | 8 px (dark), 3 px (light) at a 54 px unit                    |
+| Unit marks                | a 14 px cross every two units; 2.5 px (dark), 1.5 px (light) |
+| Rack wall panel           | 900 px across                                                |
+| Diagram links             | 3 px, 4 px accent, 16 px shared                              |
 
 No new colours: every colour is a palette value reached through a semantic role.
 

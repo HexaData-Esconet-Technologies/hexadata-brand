@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { DEFAULT_PALETTE, FORBIDDEN_PAIRS, contrastRatio } from '../src/core/index.ts';
 import {
   RACK,
+  blockDiagram,
   dimension,
   faceplate,
   holeField,
@@ -10,10 +11,23 @@ import {
   paint,
   panelHeight,
   rackStack,
+  rackWall,
   readout,
   scaleEdge,
   unitFor,
+  unitMarks,
 } from '../src/graphics/index.ts';
+
+const diagram = {
+  width: 900,
+  height: 340,
+  nodes: [
+    { id: 'cpu', x: 320, y: 0, width: 260, height: 70, label: 'Processor' },
+    { id: 'sw', x: 320, y: 120, width: 260, height: 70, label: 'PCIe switch', accent: true },
+    ...[0, 1, 2, 3].map((i) => ({ id: `gpu${i}`, x: i * 246, y: 250, width: 160, height: 80, label: 'GPU' })),
+  ],
+  links: [{ from: 'cpu', to: 'sw', kind: 'shared' as const }, ...[0, 1, 2, 3].map((i) => ({ from: 'sw', to: `gpu${i}` }))],
+};
 
 /** The graphic elements stay true to scale, inside the palette, and reproducible. */
 const modes = ['light', 'dark'] as const;
@@ -28,6 +42,9 @@ const everything = (mode: (typeof modes)[number]): string[] => {
     faceplate({ width: 700, units: 4, paint: p }),
     rackStack({ width: 540, units: [4, 1, 2, 1], paint: p }),
     holeField({ width: 1080, height: 1350, mode, clear: [48, 40, 380, 170] }),
+    unitMarks({ width: 1080, height: 1350, mode }),
+    rackWall({ width: 1080, height: 1080 }),
+    blockDiagram({ ...diagram, paint: p }),
     dimension({ from: [0, 0], to: [200, 0], label: '19 in', paint: p }),
     leader({ at: [0, 0], elbow: [40, 40], run: 100, label: 'Drive bay', paint: p }),
     readout({ width: 700, rows: [['Test', '100% burn-in and stress']], paint: p }),
@@ -97,4 +114,32 @@ test('labels are escaped and impossible inputs are refused', () => {
   assert.throws(() => dimension({ from: [0, 0], to: [5, 5], label: 'x', paint: p }), RangeError);
   assert.throws(() => rackStack({ width: 500, units: [], paint: p }), RangeError);
   assert.throws(() => scaleEdge({ height: 100, unit: 0, paint: p }), RangeError);
+});
+
+test('unit marks and the rack wall stay quiet enough for text', () => {
+  for (const mode of modes) assert.ok(contrastRatio(paint(mode).line, paint(mode).field) >= 7);
+  const wall = rackWall({ width: 800, height: 600 });
+  const used = new Set([...wall.matchAll(/#[0-9a-fA-F]{6}\b/g)].map(([hex]) => hex));
+  assert.deepEqual([...used].sort(), [DEFAULT_PALETTE.midnight, DEFAULT_PALETTE.obsidian].sort());
+  assert.match(unitMarks({ width: 100, height: 100, mode: 'light', clear: [1, 2, 3, 4] }), /<rect x="1" y="2" width="3" height="4"/);
+});
+
+test('diagram links are point to point: separate ports, and separate turns on the same side', () => {
+  const out = blockDiagram({ ...diagram, paint: paint('dark') });
+  const paths = [...out.matchAll(/M([\d.]+) ([\d.]+)V([\d.]+)H([\d.]+)V/g)].map((m) => m.slice(1).map(Number));
+  const fromSwitch = paths.filter(([, bottom]) => bottom === 190);
+  assert.equal(fromSwitch.length, 4);
+  assert.equal(new Set(fromSwitch.map(([port]) => port)).size, 4);
+  const left = fromSwitch.filter(([port, , , end]) => (end ?? 0) < (port ?? 0));
+  assert.equal(new Set(left.map(([, , turn]) => turn)).size, left.length);
+  assert.match(out, /stroke-width="16"/);
+});
+
+test('diagrams refuse a second feed, an upward link, an unknown box and a label that does not fit', () => {
+  const p = paint('light');
+  const draw = (change: Partial<typeof diagram>) => () => blockDiagram({ ...diagram, ...change, paint: p });
+  assert.throws(draw({ links: [...diagram.links, { from: 'cpu', to: 'gpu0' }] }), /already has a link/);
+  assert.throws(draw({ links: [{ from: 'sw', to: 'cpu' }] }), /must sit below/);
+  assert.throws(draw({ links: [{ from: 'cpu', to: 'nic' }] }), /no node/);
+  assert.throws(draw({ nodes: diagram.nodes.map((node) => ({ ...node, width: 40 })) }), /does not fit/);
 });
