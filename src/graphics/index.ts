@@ -1,0 +1,306 @@
+/**
+ * "Drawn to scale": graphic elements built from the EIA-310 / IEC 60297 19-inch rack.
+ *
+ * NOT YET PUBLIC: this module is not exported by the package, so none of these names is frozen. See
+ * docs/GRAPHICS-PROPOSAL.md.
+ *
+ * Every builder is pure and returns an SVG string: same input, same output. Colours come from the brand tokens through
+ * a `Paint`; nothing here uses a raw colour, a gradient, opacity, an image or a font file.
+ */
+import { DEFAULT_PALETTE, FONTS, SEMANTIC, type ThemeMode } from '../core/tokens.ts';
+
+/** Rack constants in millimetres. */
+export const RACK = Object.freeze({
+  unit: 44.45,
+  panelWidth: 482.6,
+  openingWidth: 450,
+  bodyWidth: 440,
+  holeSize: 9.5,
+  /** Hole centres inside one unit, from the unit boundary. */
+  holeOffsets: Object.freeze([6.35, 22.225, 38.1] as const),
+  /** A panel is shorter than its slot by this much. */
+  clearance: 0.79,
+});
+
+export interface Paint {
+  ground: string;
+  /** Outlines and text. */
+  line: string;
+  /** Hairlines and internal detail. Never text on a light ground. */
+  quiet: string;
+  /** The one accent: lights, dimension marks. */
+  accent: string;
+  /** Small labels: grey on dark, obsidian on light (grey text on white is a forbidden pair). */
+  label: string;
+  /** Background texture, quiet enough for text to sit on. */
+  field: string;
+}
+
+export function paint(mode: ThemeMode): Paint {
+  const roles = SEMANTIC[mode];
+  const dark = mode === 'dark';
+  return {
+    ground: DEFAULT_PALETTE[roles.bg],
+    line: DEFAULT_PALETTE[roles.fg],
+    quiet: DEFAULT_PALETTE[roles.borderSubtle],
+    accent: DEFAULT_PALETTE[roles.accent],
+    label: DEFAULT_PALETTE[roles.fgMuted],
+    // Dark: the secondary surface (midnight, 1.08:1 on obsidian). Light: sparse grey marks.
+    field: DEFAULT_PALETTE[dark ? roles.bgAlt : roles.borderSubtle],
+  };
+}
+
+const MONO = FONTS.mono.stack.join(', ').replaceAll('"', "'");
+const n = (v: number): number => Math.round(v * 100) / 100;
+const escape = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function positive(name: string, value: number): void {
+  if (!Number.isFinite(value) || value <= 0) throw new RangeError(`${name} must be a positive number, got ${value}`);
+}
+
+const rect = (x: number, y: number, w: number, h: number, stroke: string, sw: number, fill = 'none', rx = 0): string =>
+  `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+const line = (x1: number, y1: number, x2: number, y2: number, stroke: string, sw: number): string =>
+  `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${stroke}" stroke-width="${sw}"/>`;
+const circle = (cx: number, cy: number, r: number, stroke: string, sw: number, fill = 'none'): string =>
+  `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+const text = (x: number, y: number, fill: string, value: string, size: number, anchor: 'start' | 'middle' | 'end' = 'start'): string =>
+  `<text x="${n(x)}" y="${n(y)}" fill="${fill}" font-family="${MONO}" font-size="${size}" text-anchor="${anchor}">${escape(value)}</text>`;
+const svg = (width: number, height: number, body: string): string =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${n(width)}" height="${n(height)}" viewBox="0 0 ${n(width)} ${n(height)}" aria-hidden="true">${body}</svg>`;
+
+/** Pixels per rack unit for a front panel drawn `width` pixels wide. Give the scale edge the same unit. */
+export const unitFor = (width: number): number => (RACK.unit * width) / RACK.panelWidth;
+
+// ---------- 1. scale edge ----------
+
+export interface ScaleEdgeOptions {
+  height: number;
+  /** Pixels per rack unit. */
+  unit: number;
+  paint: Paint;
+  /** Unit numbers, counted from the bottom as on a real rack. */
+  numbers?: boolean;
+}
+
+/** One rack rail with its square holes and a tick at every unit boundary. */
+export function scaleEdge({ height, unit, paint: p, numbers = false }: ScaleEdgeOptions): string {
+  positive('height', height);
+  positive('unit', unit);
+  const k = unit / RACK.unit;
+  const flange = ((RACK.panelWidth - RACK.openingWidth) / 2) * k;
+  const hole = RACK.holeSize * k * 0.82; // drawn slightly under size so three holes do not read as one chain
+  const tick = 14;
+  let body = line(flange, 0, flange, height, p.quiet, 1.5) + line(1, 0, 1, height, p.quiet, 1.5);
+  for (let i = 0, y = height; y > -0.5; i++, y -= unit) {
+    body += line(0, y, flange + tick, y, p.quiet, 3);
+    if (y - unit < -0.5) break;
+    for (const mm of RACK.holeOffsets) body += rect((flange - hole) / 2, y - mm * k - hole / 2, hole, hole, p.quiet, 1.5);
+    if (numbers) body += text(flange + 20, y - unit / 2 + 5, p.label, String(i + 1).padStart(2, '0'), 13);
+  }
+  return svg(flange + (numbers ? 44 : tick + 1), height, body);
+}
+
+// ---------- 2. faceplates ----------
+
+export type PanelUnits = 1 | 2 | 4;
+
+/** Panel height in pixels: the slot minus the EIA-310 clearance. */
+export const panelHeight = (width: number, units: PanelUnits): number => ((units * RACK.unit - RACK.clearance) * width) / RACK.panelWidth;
+
+/** Generic front panel at the origin. 1U: small-drive bays. 2U: large-drive bays. 4U: drive row over a vent grille. */
+function panel(width: number, units: PanelUnits, p: Paint): string {
+  const k = width / RACK.panelWidth;
+  const mm = (v: number): number => v * k;
+  const hmm = units * RACK.unit - RACK.clearance;
+  const ear = (RACK.panelWidth - RACK.bodyWidth) / 2;
+  const height = mm(hmm);
+  let body = rect(0, 0, width, height, p.line, 2.5, p.ground, 3);
+  body += line(mm(ear), 0, mm(ear), height, p.line, 1.5) + line(width - mm(ear), 0, width - mm(ear), height, p.line, 1.5);
+  for (let u = 0; u < units; u++)
+    for (const offset of [RACK.holeOffsets[0], RACK.holeOffsets[2]])
+      for (const x of [mm(ear) / 2, width - mm(ear) / 2])
+        body += rect(x - mm(3.4), mm(u * RACK.unit + offset) - mm(3.4), mm(6.8), mm(6.8), p.quiet, 1.5);
+
+  const x0 = ear + 8;
+  const inner = RACK.bodyWidth - 16;
+  const light = (x: number, y: number): string => circle(mm(x), mm(y), mm(2), p.accent, 2, p.accent);
+  const bay = (x: number, y: number, w: number, h: number): string => {
+    let out = rect(mm(x), mm(y), mm(w), mm(h), p.line, 1.5, 'none', 2);
+    for (let i = 1; i < 5; i++) out += line(mm(x + 6), mm(y + (h * i) / 5), mm(x + w - 22), mm(y + (h * i) / 5), p.quiet, 1.5);
+    return out + light(x + w - 10, y + h / 2);
+  };
+  const bays = (cols: number, rows: number, y: number, h: number): string => {
+    let out = '';
+    for (let r = 0; r < rows; r++)
+      for (let c = 0; c < cols; c++) out += bay(x0 + (c * inner) / cols + 1.5, y + (r * h) / rows + 1.5, inner / cols - 3, h / rows - 3);
+    return out;
+  };
+
+  if (units === 1) {
+    for (let i = 0; i < 10; i++) {
+      const x = x0 + i * 36;
+      body += rect(mm(x), mm(6), mm(33), mm(hmm - 12), p.line, 1.5, 'none', 2);
+      body += line(mm(x + 8), mm(11), mm(x + 8), mm(hmm - 11), p.quiet, 1.5) + light(x + 25, hmm - 12);
+    }
+    body += circle(mm(x0 + 380), mm(hmm / 2), mm(5), p.line, 1.5) + light(x0 + 400, hmm / 2);
+  } else if (units === 2) {
+    body += bays(4, 3, 3, hmm - 6);
+  } else {
+    // Fan walls sit behind the drive cage, so a 4U front shows a grille, not fans.
+    body += bays(4, 1, 4, 40);
+    body += rect(mm(x0), mm(50), mm(inner), mm(hmm - 56), p.line, 1.5, 'none', 3);
+    for (let row = 0, y = 60; y < hmm - 12; row++, y += 11)
+      for (let x = x0 + 12 + (row % 2) * 7; x < x0 + inner - 8; x += 14) body += circle(mm(x), mm(y), mm(3.6), p.quiet, 1.5);
+  }
+  return body;
+}
+
+export interface FaceplateOptions {
+  width: number;
+  units: PanelUnits;
+  paint: Paint;
+}
+
+export function faceplate({ width, units, paint: p }: FaceplateOptions): string {
+  positive('width', width);
+  if (units !== 1 && units !== 2 && units !== 4) throw new RangeError(`units must be 1, 2 or 4, got ${String(units)}`);
+  return svg(width, panelHeight(width, units), panel(width, units, p));
+}
+
+export interface RackStackOptions {
+  width: number;
+  /** Top to bottom. */
+  units: readonly PanelUnits[];
+  paint: Paint;
+}
+
+/** Panels on whole rack units, so a scale edge with `unit: unitFor(width)` reads true beside them. */
+export function rackStack({ width, units, paint: p }: RackStackOptions): string {
+  positive('width', width);
+  if (units.length === 0) throw new RangeError('units must name at least one panel');
+  const unit = unitFor(width);
+  let used = 0;
+  let body = '';
+  for (const u of units) {
+    if (u !== 1 && u !== 2 && u !== 4) throw new RangeError(`units must be 1, 2 or 4, got ${String(u)}`);
+    body += `<g transform="translate(0 ${n(used * unit)})">${panel(width, u, p)}</g>`;
+    used += u;
+  }
+  return svg(width, used * unit, body);
+}
+
+// ---------- 3. hole field ----------
+
+export interface HoleFieldOptions {
+  width: number;
+  height: number;
+  mode: ThemeMode;
+  /** Pixels per rack unit; the tile is one unit square. */
+  unit?: number;
+  /** Left plain, for the logo and its clear space: x, y, width, height. */
+  clear?: readonly [number, number, number, number];
+}
+
+/** The rail's three-holes-per-unit rhythm as a background that text can sit on. */
+export function holeField({ width, height, mode, unit = 54, clear }: HoleFieldOptions): string {
+  positive('width', width);
+  positive('height', height);
+  positive('unit', unit);
+  const p = paint(mode);
+  const size = (unit / 54) * (mode === 'dark' ? 8 : 3);
+  const id = `hd-holes-${mode}-${String(n(unit)).replace('.', '-')}`;
+  const holes = RACK.holeOffsets
+    .map(
+      (mm) =>
+        `<rect x="${n((unit - size) / 2)}" y="${n(unit - (mm / RACK.unit) * unit - size / 2)}" width="${n(size)}" height="${n(size)}" fill="${p.field}"/>`,
+    )
+    .join('');
+  return svg(
+    width,
+    height,
+    `<defs><pattern id="${id}" width="${n(unit)}" height="${n(unit)}" patternUnits="userSpaceOnUse">${holes}</pattern></defs>` +
+      `<rect width="100%" height="100%" fill="${p.ground}"/><rect width="100%" height="100%" fill="url(#${id})"/>` +
+      (clear ? `<rect x="${clear[0]}" y="${clear[1]}" width="${clear[2]}" height="${clear[3]}" fill="${p.ground}"/>` : ''),
+  );
+}
+
+// ---------- 4. dimension and leader marks ----------
+// These return a group to place inside a drawing, not a whole <svg>.
+
+export interface DimensionOptions {
+  from: readonly [number, number];
+  /** Same x (vertical mark) or same y (horizontal mark) as `from`. */
+  to: readonly [number, number];
+  label: string;
+  paint: Paint;
+  size?: number;
+}
+
+/** A measured line with end ticks. The label must name what the line actually spans. */
+export function dimension({ from, to, label, paint: p, size = 30 }: DimensionOptions): string {
+  const [x1, y1] = from;
+  const [x2, y2] = to;
+  const vertical = x1 === x2;
+  if (!vertical && y1 !== y2) throw new RangeError('a dimension is horizontal or vertical');
+  const a = 12;
+  let body = line(x1, y1, x2, y2, p.accent, 3);
+  for (const [x, y] of [from, to]) body += vertical ? line(x - a, y, x + a, y, p.accent, 3) : line(x, y - a, x, y + a, p.accent, 3);
+  body += vertical
+    ? text(x1 + 22, (y1 + y2) / 2 + size / 3, p.accent, label, size)
+    : text((x1 + x2) / 2, y1 + size + 22, p.accent, label, size, 'middle');
+  return `<g>${body}</g>`;
+}
+
+export interface LeaderOptions {
+  /** The thing pointed at. */
+  at: readonly [number, number];
+  /** Where the line turns level. */
+  elbow: readonly [number, number];
+  /** Length of the level run; negative runs left. */
+  run: number;
+  label: string;
+  paint: Paint;
+  size?: number;
+}
+
+/** A dot on the thing, a line, and its name. */
+export function leader({ at, elbow, run, label, paint: p, size = 30 }: LeaderOptions): string {
+  const end = elbow[0] + run;
+  return (
+    `<g><path d="M${n(at[0])} ${n(at[1])}L${n(elbow[0])} ${n(elbow[1])}H${n(end)}" fill="none" stroke="${p.accent}" stroke-width="3"/>` +
+    circle(at[0], at[1], 7, p.accent, 2, p.accent) +
+    text(end, elbow[1] + size + 10, p.line, label, size, run < 0 ? 'start' : 'end') +
+    '</g>'
+  );
+}
+
+// ---------- 5. specification readout ----------
+
+export interface ReadoutOptions {
+  width: number;
+  /** Name and value, one line each. Facts must already be approved. */
+  rows: readonly (readonly [string, string])[];
+  paint: Paint;
+  size?: number;
+}
+
+/** JetBrains Mono advances 0.6 em per character, so the layout is exact without measuring. */
+const ADVANCE = 0.6;
+
+export function readout({ width, rows, paint: p, size = 30 }: ReadoutOptions): string {
+  positive('width', width);
+  positive('size', size);
+  if (rows.length === 0) throw new RangeError('a readout needs at least one row');
+  const nameWidth = Math.max(...rows.map(([name]) => name.length)) * size * ADVANCE + 32;
+  const rowHeight = size * 2.6;
+  let body = line(0, 1, width, 1, p.line, 2);
+  rows.forEach(([name, value], i) => {
+    if (nameWidth + value.length * size * ADVANCE > width) throw new RangeError(`row "${name}" does not fit in ${width} px`);
+    const base = i * rowHeight + rowHeight / 2 + size / 3;
+    const bottom = (i + 1) * rowHeight;
+    body += text(0, base, p.line, name, size) + text(nameWidth, base, p.line, value, size);
+    body += line(0, bottom, width, bottom, p.quiet, 1.5);
+  });
+  return svg(width, rows.length * rowHeight + 1, body);
+}

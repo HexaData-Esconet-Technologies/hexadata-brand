@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Proposed graphic elements, "drawn to scale" (scale edge, rack faceplates, hole field, dimension and leader marks, specification readout) in `src/graphics/`, with tests and `docs/GRAPHICS-PROPOSAL.md`. Not exported by the package and not part of the Brand Kit.
+
 ## 2.1.9 (2026-12-09)
 
 Chore release: no change to any brand value, colour, shape or component style.
