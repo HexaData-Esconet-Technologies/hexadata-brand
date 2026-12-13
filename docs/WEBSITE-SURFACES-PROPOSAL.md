@@ -1,69 +1,68 @@
 # Website surfaces and scripts: proposal
 
-**Status:** proposal from the HexaData website QA of 2026-12-13. **Nothing here is implemented in the package**, in `brand/`, in the stylesheet or in the tokens. The Brand Kit v2.1 and `docs/FOUNDATIONS-PROPOSAL.md` do not cover it, so it is not approved: the owner decides each item. It uses the palette as it is; no new colour is proposed.
+**Status:** proposal from the HexaData website QA of 2026-12-13 and 14, updated after the website implemented it. **Nothing here is implemented in the package**, in `brand/`, in the stylesheet or in the tokens. The Brand Kit v2.1 and `docs/FOUNDATIONS-PROPOSAL.md` do not cover it, so it is not approved: the owner decides each item. It uses the palette as it is; no new colour is proposed.
 
 ## Why
 
 The website follows the brand exactly and still reads as flat in light mode and inconsistent in Hindi.
 
 1. In light mode `--hd-bg-alt` is `--hd-white`, the same value as `--hd-bg` (`brand/tokens/semantic.tokens.json`). `.hd-surface-alt` therefore shows only its two hairlines. In dark mode it is midnight on obsidian, so dark has a rhythm of surfaces and light has none.
-2. There is no approved way to put a dark or accent band on a light page, so the only colour on a light page is a button.
+2. There is no approved way to put a colour band on a light page, so the only colour on a light page is a button.
 3. Devanagari text in the mono stack, and in the body stack when Inter Tight is unavailable, falls through to whatever the operating system picks.
 
-## A. Ink band and accent band (proposed component rules)
+## A. Light-mode band (proposed component rule)
 
-A band re-declares the semantic roles for everything inside it, so every existing component (`.hd-btn`, `.hd-card`, `.hd-link`) works unchanged and follows the page theme without a second set of rules. The values are the roles dark mode already uses, so every pair below is already an allowed pair.
+A band re-declares the semantic roles for everything inside it, so every existing component (`.hd-btn`, `.hd-card`, `.hd-link`) works unchanged. In **light mode** the band is the brand **deep blue** (`#046AA7`) with white text, the approved deep-blue pair. **Dark mode needs nothing**: `.hd-surface-alt` is already midnight on obsidian. Use it with the surface class: `<section class="hd-surface-alt hd-band">`.
+
+Considered and rejected on the website trial: a navy (midnight) band in light mode, which reads as a dark-mode panel dropped into a light page and breaks every fixed overlay (rail labels, the chat launcher) that uses the light roles; and a cyan band (`#009BB6` with obsidian text, 5.03:1), which works with one role set but is noticeably brighter and flatter, and was less on-brand than deep blue next to the deep-blue primary buttons.
 
 ```css
-/* Ink band: midnight ground, in both themes. */
-.hd-band-ink {
-  --hd-bg: var(--hd-midnight);
-  --hd-bg-alt: var(--hd-obsidian);
+/* light theme only */
+.hd-band {
+  --hd-bg: var(--hd-deep-blue);
+  --hd-bg-alt: var(--hd-midnight); /* a panel on the band: 3.10:1 against it, with a white border */
   --hd-fg: var(--hd-white);
   --hd-fg-strong: var(--hd-white);
-  --hd-fg-muted: var(--hd-grey);
+  --hd-fg-muted: var(--hd-white); /* grey on deep blue is 2.67:1 */
   --hd-fg-on-alt: var(--hd-white);
-  --hd-accent: var(--hd-vivid-cerulean);
-  --hd-accent-fill: var(--hd-vivid-cerulean);
-  --hd-on-accent-fill: var(--hd-obsidian);
-  --hd-accent-fill-hover: var(--hd-cyan);
-  --hd-indicator: var(--hd-vivid-cerulean);
-  --hd-border-subtle: var(--hd-grey);
-  --hd-border-strong: var(--hd-grey);
+  --hd-accent: var(--hd-white);
+  --hd-accent-fill: var(--hd-white); /* primary button: white with deep blue text */
+  --hd-on-accent-fill: var(--hd-deep-blue);
+  --hd-accent-fill-hover: var(--hd-midnight);
+  --hd-indicator: var(--hd-white);
+  --hd-border-subtle: var(--hd-cyan); /* hairlines and card edges (decorative, 1.76:1) */
+  --hd-border-strong: var(--hd-white);
   /* the matching -rgb roles are re-declared the same way */
-  background: var(--hd-bg);
-  color: var(--hd-fg);
+  background-color: var(--hd-deep-blue);
+  color: var(--hd-white);
 }
-
-/* Accent band: the accent fill as the ground (deep blue in light, cerulean in dark). */
-.hd-band-accent {
-  background: var(--hd-accent-fill);
-  color: var(--hd-on-accent-fill);
+/* the primary button's hover keeps the on-fill text colour (deep blue on midnight, 3.10:1), so on a band it is stated: */
+.hd-band .hd-btn:hover {
+  background-color: var(--hd-midnight);
+  border-color: var(--hd-midnight);
+  color: var(--hd-white);
 }
-.hd-band-accent a,
-.hd-band-accent :focus-visible {
-  color: var(--hd-on-accent-fill);
-  outline-color: var(--hd-on-accent-fill);
+.hd-band .hd-btn--secondary:hover {
+  background-color: var(--hd-white);
+  border-color: var(--hd-white);
+  color: var(--hd-deep-blue);
 }
 ```
 
+A call-to-action band (`.hd-band-cta`) is the same deep blue in light mode and the brand cerulean (the dark primary fill, with obsidian text, 5.83:1) in dark mode.
+
 Contrast (from `docs/contrast-matrix.md`; text needs 4.5, borders and focus rings 3):
 
-| Where                                    | Pair                       | Ratio |
-| ---------------------------------------- | -------------------------- | ----- |
-| Ink band text                            | white on midnight          | 17.16 |
-| Ink band muted text and hairlines        | grey on midnight           | 8.26  |
-| Ink band accent text, links, focus ring  | vivid cerulean on midnight | 6.30  |
-| Ink band panel on the band (`bg-alt`)    | white on obsidian          | 15.87 |
-| Ink band primary button                  | obsidian on vivid cerulean | 5.83  |
-| Ink band primary button, hover           | obsidian on cyan           | 5.03  |
-| Accent band, light theme                 | white on deep blue         | 5.54  |
-| Accent band, dark theme                  | obsidian on vivid cerulean | 5.83  |
-| Hover edge (indicator) on a light ground | cyan on white              | 3.15  |
+| Where                             | Pair                       | Ratio |
+| --------------------------------- | -------------------------- | ----- |
+| Band text, links, headings        | white on deep blue         | 5.54  |
+| Primary button                    | deep blue on white         | 5.54  |
+| Primary button, hover             | white on midnight          | 17.16 |
+| Outlined button, hover            | deep blue on white         | 5.54  |
+| Panel on the band                 | white on midnight          | 17.16 |
+| Closing call to action, dark mode | obsidian on vivid cerulean | 5.83  |
 
-Do not use: deep blue on midnight (3.10, large text only), so the light theme's accent text and fill must not appear inside an ink band (the band re-declares them for that reason); grey as a surface (brand rule); vivid cerulean as text on white (2.72).
-
-Proposed use: at most one accent band per page, ink bands for proof, product and footer sections, plain ground for reading sections. Keep the logo on the ground it is approved for (`brand/logo`, clear space unchanged).
+Do not use on a band: grey text (2.67), midnight text (3.10), cyan text (1.76). Keep at most one band-coloured section in a row and let reading sections sit on the plain ground. Fixed elements that float over the page (rail labels, a chat launcher) must carry their own ground (a plate or a ring), because they cannot know which band is under them.
 
 If approved, the classes go into `src/css/components.css` as new names (additive, so a minor version), with the contract snapshot, golden file, CHANGELOG, Brand Kit PDF and site catalogue updated as `AGENTS.md` describes.
 
@@ -71,7 +70,7 @@ If approved, the classes go into `src/css/components.css` as new names (additive
 
 Light mode has no secondary surface (`bgAlt` is white). Options:
 
-1. **Keep none** and band with the ink band above. No new colour. Recommended: it adds depth without a new brand value, and it keeps dark and light in step because the band looks the same in both.
+1. **Keep none** and band with the deep-blue band above. No new colour. Recommended: it adds depth without a new brand value, and dark mode already has its midnight band.
 2. **Add a light tint token** (a new colour). Only the owner can choose it, and it would need its own allowed pairs; this document proposes no value.
 
 ☐ Option 1 · ☐ Option 2 · ☐ Neither
@@ -112,6 +111,20 @@ These are written into `docs/GRAPHICS-PROPOSAL.md` as proposed rules; they are l
 - A status light shows state. It is off by default and lit when the panel is hovered, focused or selected; a light that is always on and identical on every panel means nothing.
 - A background plate sits in the gutter and never under text or cards.
 
-## Not verified
+## E. Other learnings from the website trial (2026-12-13 and 14)
 
-The ratios above come from the generated matrix, not from rendered pages. The ink and accent bands have been designed against the tokens but not built into the stylesheet; a page prototype in the website repo would be the first check.
+Found by an automated sweep of every page in light and dark, English and Hindi, at seven widths, then a human-style review of the screenshots. Each is a proposal for the owner.
+
+1. **Pictures with a white background need a plate.** Product photos and partner logos come with white backgrounds and read as white boxes on obsidian and midnight. The website frames them identically in both themes: the white file on a tile with a 1 px grey hairline and a 4 px white inset, hard-edged, radius `md`. Proposed as a brand element (`.hd-plate`) so every product uses the same one. No new colour.
+2. **Fixed overlays carry their own ground.** Anything that floats over the page (a rail label, a chat launcher) cannot know whether a white page, a deep-blue band or a midnight band is under it. The label sits on a plate in the page ground; the launcher is midnight in light mode and white in dark mode with a ring in the page ground. A floating mark that depends on the ground behind it will fail on some section.
+3. **Logo files should share one width.** At the header size (40 px high) the light file is 144 px wide and the dark file 140 px, so the whole header navigation moved 4 px when the theme changed. The website fixes it by giving the logo box the wider width. Better fixed at the source: export the light and dark logo files at the same artboard width.
+4. **The icon PNGs are not transparent.** `icon-on-light-1024.png` has an opaque pure-white background (`#FFFFFF`, not the brand white) and `icon-on-dark-1024.png` an opaque `#001C2E` (not a brand token). Both are described as "for light/dark backgrounds" and show a square edge on their tile. Re-export both with a transparent background.
+5. **Hero call-to-action buttons: a website-only exception.** The owner chose a deliberate rule break on the two home page hero buttons: obsidian fill with the status green `#10B981` as text (6.55:1) and a cyan fill with white text on hover; the second button is outlined cyan, outlined obsidian on hover. In dark mode it mirrors: green fill with obsidian text, cyan fill with obsidian text on hover (5.03:1); outlined cyan, outlined white on hover. It breaks two brand rules (white text never on cyan; green is for status only), so it is kept compliant by setting the two buttons large and bold (19 px, weight 700), which WCAG treats as large text with a 3:1 threshold; cyan on white and white on cyan are both 3.15:1. It is a signature moment, not a pattern: it should stay on those two buttons. Listed here so the brand owner decides whether it stays a website-only exception, becomes a documented "signature button", or is removed.
+6. **Chat-widget text colours.** The chat widget (a separate product) used grey `#A3B1C6` as text colour on one badge and `opacity: .4` on disabled controls. Grey is for hairlines and no opacity tints are allowed; disabled controls are now outlined with muted text. The widget's own stylesheet should follow the same two rules.
+7. **Closing call-to-action band.** Deep blue in light mode, vivid cerulean (the dark primary fill, obsidian text, 5.83:1) in dark mode. In dark mode it is the only light-filled band; the owner kept it. Documented here so it is a decision, not an accident.
+
+## Verified on the website, not yet in the package
+
+- **Bands and plates:** implemented in the website stylesheet and checked by the automated sweep: text contrast on composite backgrounds, palette conformance (no off-palette colour except the documented exception above), overflow, overlaps, tap targets, light/dark layout parity of the header, fixed overlays over every band at every scroll position, keyboard focus and hover states. The final sweeps found no hard failures; what remains is decorative (a red "×" at 3.39:1 on the brand page) or content (small uploaded images).
+- **Devanagari pairing:** measured in a browser (section C2), applied on the website as a 110% size adjustment and weight 500 headings.
+- **Not verified:** real devices, Safari and Firefox (only Edge was available), a Hindi-native read of the new Hindi strings, and the chat launcher's behaviour with a screen reader.
