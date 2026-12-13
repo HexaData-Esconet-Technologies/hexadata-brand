@@ -242,7 +242,8 @@ function field(options: FieldOptions): { unit: number; p: Paint } {
 /** The rail's three-holes-per-unit rhythm as a background that text can sit on. */
 export function holeField(options: FieldOptions): string {
   const { unit, p } = field(options);
-  const size = (unit / 54) * (options.mode === 'dark' ? 8 : 3);
+  // One mark size in both themes: the website trial found 3 px on white barely visible, and two sizes read as two grids.
+  const size = (unit / 54) * 8;
   const holes = RACK.holeOffsets
     .map(
       (mm) =>

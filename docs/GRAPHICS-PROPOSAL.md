@@ -24,7 +24,7 @@ The elements come from one idea: HexaData builds 19-inch rack hardware, and draw
 | Rack unit on social posts | 54 px; beside a drawing, `unitFor(drawing width)`            |
 | Lines                     | detail 1.5 px, outlines 2.5 px, accent marks 3 px            |
 | Text on a 1080 px canvas  | at least 30 px; margin 88 px                                 |
-| Hole field mark           | 8 px (dark), 3 px (light) at a 54 px unit                    |
+| Hole field mark           | 8 px in both themes at a 54 px unit                          |
 | Unit marks                | a 14 px cross every two units; 2.5 px (dark), 1.5 px (light) |
 | Rack wall panel           | 900 px across                                                |
 | Diagram links             | 3 px, 4 px accent, 16 px shared                              |
@@ -52,6 +52,16 @@ MP4 for social channels: `npm run build:logos && npm run build:motion` writes `m
 - On the dark ground the hole field is midnight on obsidian; on light, sparse grey. It is made for those two grounds only, not for photographs.
 - The drawings are generic. Never present one as a particular product, and mark it illustrative where that could be assumed. No base-platform names or model numbers.
 - A dimension label must name what its line spans. Figures about HexaData come from approved claims.
+
+## Learnings from the website trial
+
+Trial on the HexaData website (rails, plates, rack-mounted panels), reviewed 2026-12-13. Proposed rules; the owner decides (see `WEBSITE-SURFACES-PROPOSAL.md`).
+
+- One hole-field mark size in both themes (8 px at a 54 px unit). The 3 px light mark was barely visible on white, and two sizes read as two different grids.
+- Number units from the bottom, as `scaleEdge` does. Do not run a counter from the top of a long ruler: it reached U70 on a long page.
+- A dimension label names what its line spans. Draw the span; a bare figure beside a band does not say what it measures.
+- A status light shows state: off by default, lit when the panel is hovered, focused or selected. Always on and identical on every panel, it means nothing.
+- A plate sits in the gutter and never under text or cards. Rails, plates and rulers share one hole size and one grid.
 
 ## Open before release
 
