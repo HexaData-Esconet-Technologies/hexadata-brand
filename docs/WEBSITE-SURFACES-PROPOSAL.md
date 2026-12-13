@@ -87,6 +87,21 @@ Proposed (not applied):
 
 Open: the package ships no Noto Sans Devanagari file (`brand/fonts/ttf` has Inter Tight, JetBrains Mono and Space Grotesk). The website self-hosts SIL OFL copies. The owner decides whether the brand should bundle them (licence page in `brand/fonts/licenses`) or only name them. A token change also needs `revision` in `brand/content.json`, the golden file and the Figma and Adobe re-sync.
 
+### C2. How Noto Sans Devanagari pairs with the English fonts (measured on the website, 2026-12-13)
+
+Noto Sans Devanagari is a sound structural match: like Inter Tight and Space Grotesk it is a neutral, low-contrast sans with open counters and no stroke modulation, so the two scripts read as one voice. Two measurable mismatches need correcting wherever Hindi is set; both were measured in canvas at 48 px.
+
+| Measure                                           | Latin                                            | Noto Sans Devanagari |
+| ------------------------------------------------- | ------------------------------------------------ | -------------------- |
+| Cap height (Latin) against head line (Devanagari) | 0.708 em (Space Grotesk), 0.729 em (Inter Tight) | 0.625 em             |
+| Ink coverage at 700 against Space Grotesk 700     | 0.278                                            | 0.387 (39% more)     |
+| Ink coverage at 400 against Inter Tight 400       | 0.225                                            | 0.275 (22% more)     |
+| Ink coverage at 500 (matches Space Grotesk 700)   | 0.278                                            | 0.304                |
+
+So at the same font size Devanagari stands about 14% shorter than the English beside it and, at the same numeric weight, is noticeably darker. Proposed rules, applied on the website: scale Devanagari by 110% (`size-adjust` on the @font-face), set Hindi headings at 500 where English headings are 700, and keep body text at 400 because thin matras need the weight to stay legible.
+
+Where it does not pair: Space Grotesk is a geometric display face with some character; Noto is deliberately plain, so Hindi headlines are calmer than English ones. A geometric Devanagari (for example Poppins or Hind) would be closer in spirit, but neither is approved or shipped and the brand body stack already names Noto; this is the owner's call. JetBrains Mono has no Devanagari, so Devanagari in mono roles is proportional Noto, never monospaced.
+
 ## D. Rules from the website trial of the graphic elements
 
 These are written into `docs/GRAPHICS-PROPOSAL.md` as proposed rules; they are listed here so the owner reviews them together.
