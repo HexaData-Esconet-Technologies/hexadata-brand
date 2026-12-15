@@ -9,7 +9,9 @@ export function emit(t: Tokens, { write, HEADER, kebab, jsStack, paletteKeys }: 
   // Line height paired with each type size in the namespaced preset: body sizes normal, mid sizes snug, display sizes
   // tight. The pairing the HexaData website uses (proposed; the tokens themselves are approved).
   const pairing: Record<string, string> = { xs: 'normal', sm: 'normal', base: 'normal', lg: 'snug', xl: 'snug', '2xl': 'snug' };
-  const leading = JSON.stringify(Object.fromEntries(Object.keys(F.fontSize).map((k) => [k, `var(--hd-line-height-${pairing[k] ?? 'tight'})`])));
+  const leading = JSON.stringify(
+    Object.fromEntries(Object.keys(F.fontSize).map((k) => [k, `var(--hd-line-height-${pairing[k] ?? 'tight'})`])),
+  );
   const foundationTheme = `{
   borderRadius: ${vars('radius', F.radius)},
   boxShadow: ${vars('shadow', F.shadow, { '1': 'sm', '2': 'md', '3': 'lg' })},
