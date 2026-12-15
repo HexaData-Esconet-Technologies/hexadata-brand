@@ -35,7 +35,12 @@ const rack = () => {
   const units = [4, 1, 2, 1];
   const unit = g.unitFor(width);
   const height = units.reduce((sum, u) => sum + u, 0) * unit;
-  return '<div class="row">' + g.scaleEdge({ height, unit, paint: p }) + g.rackStack({ width, units, paint: p, motion: true, lit: true }) + '</div>';
+  return (
+    '<div class="row">' +
+    g.scaleEdge({ height, unit, paint: p }) +
+    g.rackStack({ width, units, paint: p, motion: true, lit: true }) +
+    '</div>'
+  );
 };
 
 // Illustrative topology, not a particular product.
