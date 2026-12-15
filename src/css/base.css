@@ -66,6 +66,14 @@
     font-size: var(--hd-font-size-base);
     font-weight: var(--hd-font-weight-semibold);
   }
+  /* Devanagari (Hindi, Marathi; 2.2.0 candidate, docs/WEBSITE-SURFACES-PROPOSAL.md C2). At the same weight Noto Sans
+     Devanagari puts about 39% more ink on the page than Space Grotesk 700; at 500 it matches, so headings are medium.
+     Body text stays 400: thin matras need the weight. Keyed on the language (<html lang="hi-IN"> matches :lang(hi)). */
+  :is(h1, h2, h3, h4, h5, h6):is(:lang(hi), :lang(mr)) {
+    font-weight: var(--hd-font-weight-medium);
+    letter-spacing: normal;
+    text-transform: none;
+  }
 
   p {
     margin: 0 0 var(--hd-space-4);
