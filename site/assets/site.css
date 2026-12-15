@@ -58,6 +58,14 @@
   inline-size: 8rem;
   block-size: 2.5rem;
 }
+.site-demo-band {
+  padding: var(--hd-space-6);
+  margin-block-end: var(--hd-space-4);
+}
+.site-demo-plate {
+  inline-size: 8rem;
+  block-size: 5rem;
+}
 .hd-muted-on-alt {
   margin: var(--hd-space-2) 0 0;
 }

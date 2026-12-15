@@ -57,6 +57,9 @@ Contrast is symmetric, but *use* is directional: see the rules below.
 | grey on obsidian | 7.64 | 3 | Non-text UI (borders), dark mode |
 | grey on midnight | 8.26 | 3 | Non-text UI (borders), dark mode |
 | deepBlue on midnight | 3.10 | 3 | Non-text UI on secondary dark background |
+| white on deepBlue | 5.54 | 3 | Non-text UI on the deep-blue band (hairlines, card edges, focus ring), light mode |
+| midnight on deepBlue | 3.10 | 3 | Panel on the deep-blue band, edged with a white border, light mode |
+| obsidian on vividCerulean | 5.83 | 3 | Non-text UI on the cerulean call-to-action band (borders, focus ring), dark mode |
 
 ## Forbidden pairs (documented, and asserted to be below their threshold)
 

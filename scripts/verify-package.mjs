@@ -74,11 +74,14 @@ if (strict) {
   const woff = existsSync(join(root, 'dist/css/fonts'))
     ? readdirSync(join(root, 'dist/css/fonts')).filter((f) => f.endsWith('.woff2'))
     : [];
-  if (woff.length !== 6) fail(`expected 6 woff2 files, found ${woff.length}`);
-  for (const slug of ['space-grotesk', 'inter-tight', 'jetbrains-mono'])
+  if (woff.length !== 7) fail(`expected 7 woff2 files (3 brand faces x latin/latin-ext + Devanagari), found ${woff.length}`);
+  for (const slug of ['space-grotesk', 'inter-tight', 'jetbrains-mono', 'noto-sans-devanagari'])
     if (!existsSync(join(root, `dist/licenses/${slug}-OFL.txt`))) fail(`missing OFL licence for ${slug}`);
   const css = existsSync(join(root, 'dist/css/fonts.css')) ? readFileSync(join(root, 'dist/css/fonts.css'), 'utf8') : '';
-  if ((css.match(/@font-face/g) ?? []).length !== 6) fail('fonts.css should declare 6 @font-face rules');
+  if ((css.match(/@font-face/g) ?? []).length !== 10)
+    fail(
+      'fonts.css should declare 10 @font-face rules (6 brand, plus Noto Sans Devanagari under its own name and joined to the 3 brand families)',
+    );
   const ttf = existsSync(join(root, 'dist/fonts/ttf')) ? readdirSync(join(root, 'dist/fonts/ttf')).filter((f) => f.endsWith('.ttf')) : [];
   if (ttf.length !== 12) fail(`expected 12 static ttf files, found ${ttf.length}`);
   for (const f of [

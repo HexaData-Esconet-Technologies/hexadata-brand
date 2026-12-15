@@ -69,7 +69,7 @@
 
 - **The software** (generators, CSS, React, React Native, web components, tests) is **Apache-2.0**. Anyone may use it, including to build a design system for **their own** brand: see [docs/USE-FOR-YOUR-OWN-BRAND.md](docs/USE-FOR-YOUR-OWN-BRAND.md).
 - **The HexaData brand assets** (name, logos, taglines, Brand Kit, the HexaData brand pack) are **trademarks and proprietary material of Esconet Technologies Limited**, not open source. Allowed and forbidden uses are in [BRAND-LICENSE.md](BRAND-LICENSE.md).
-- **The fonts** (Space Grotesk, Inter Tight, JetBrains Mono) are under the SIL Open Font License 1.1.
+- **The fonts** (Space Grotesk, Inter Tight, JetBrains Mono, and Noto Sans Devanagari for Devanagari text on the web) are under the SIL Open Font License 1.1.
 
 ## Install
 
@@ -136,6 +136,8 @@ and can be forced with `<html data-theme="light|dark">`. **Style with roles, not
 <button class="hd-btn">Get started</button>
 <div class="hd-alert hd-alert--success" role="status">Saved.</div>
 ```
+
+Surfaces (2.2.0 candidate, pending owner sign-off; [docs/WEBSITE-SURFACES-PROPOSAL.md](docs/WEBSITE-SURFACES-PROPOSAL.md)): `<section class="hd-surface-alt hd-band">` is a deep-blue band in light mode and the midnight alternate surface in dark, `.hd-band-cta` a closing call to action (deep blue / vivid cerulean), `.hd-plate` frames pictures that come on a white background, `.hd-table-scroll` adds a scroll cue to a wide table. Hindi and Marathi (`<html lang="hi">`): `fonts.css` draws Devanagari with the bundled Noto Sans Devanagari at 110%, headings are set at 500 and the eyebrow and badge drop their tracking and capitals.
 
 Use `base.css` / `components.css` separately if you prefer. Spacing, radius, elevation, motion and the type scale were approved by the brand owner on 2026-11-15 ([docs/FOUNDATIONS-PROPOSAL.md](docs/FOUNDATIONS-PROPOSAL.md)).
 

@@ -156,6 +156,9 @@ export const ALLOWED_PAIRS: readonly ColorPair[] = [
   { fg: 'grey', bg: 'obsidian', min: 3, use: "Non-text UI (borders), dark mode" },
   { fg: 'grey', bg: 'midnight', min: 3, use: "Non-text UI (borders), dark mode" },
   { fg: 'deepBlue', bg: 'midnight', min: 3, use: "Non-text UI on secondary dark background" },
+  { fg: 'white', bg: 'deepBlue', min: 3, use: "Non-text UI on the deep-blue band (hairlines, card edges, focus ring), light mode" },
+  { fg: 'midnight', bg: 'deepBlue', min: 3, use: "Panel on the deep-blue band, edged with a white border, light mode" },
+  { fg: 'obsidian', bg: 'vividCerulean', min: 3, use: "Non-text UI on the cerulean call-to-action band (borders, focus ring), dark mode" },
 ];
 
 /** Palette pairs that must never be used (for the stated purpose). */
