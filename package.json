@@ -50,6 +50,9 @@
       ],
       "graphics": [
         "dist/types/graphics/index.d.ts"
+      ],
+      "tailwind/layers": [
+        "dist/tailwind/layers.d.cts"
       ]
     }
   },
@@ -108,6 +111,10 @@
     "./tailwind": {
       "types": "./dist/tailwind/preset.d.cts",
       "default": "./dist/tailwind/preset.cjs"
+    },
+    "./tailwind/layers": {
+      "types": "./dist/tailwind/layers.d.cts",
+      "default": "./dist/tailwind/layers.cjs"
     },
     "./tailwind/theme.css": "./dist/tailwind/theme.css",
     "./css": "./dist/css/hexadata.css",

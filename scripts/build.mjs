@@ -88,6 +88,8 @@ writeFileSync(
 cpSync(join(root, 'src/tailwind/preset.cjs'), join(dist, 'tailwind/preset.cjs'));
 cpSync(join(root, 'src/tailwind/preset.d.cts'), join(dist, 'tailwind/preset.d.cts'));
 cpSync(join(root, 'src/tailwind/theme.css'), join(dist, 'tailwind/theme.css'));
+cpSync(join(root, 'src/tailwind/layers.cjs'), join(dist, 'tailwind/layers.cjs'));
+cpSync(join(root, 'src/tailwind/layers.d.cts'), join(dist, 'tailwind/layers.d.cts'));
 
 // Shims for resolvers that ignore package.json "exports" (old Metro < 0.79, TS node10).
 const shim = (dir, main, module, types) =>
