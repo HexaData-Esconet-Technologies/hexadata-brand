@@ -108,10 +108,15 @@ The theme toggle element fires a `hexa-theme-change` event when the theme change
 | `ButtonSize` | type |  |
 | `ButtonVariant` | type |  |
 | `Button` | function |  |
+| `CardCta` | function | The call to action at the foot of a LinkCard: accent text and an arrow, pushed to the bottom of the card (`.hd-card-cta`). |
 | `CardProps` | interface |  |
 | `Card` | function |  |
 | `Cluster` | function |  |
 | `Container` | function |  |
+| `CtaBandProps` | interface |  |
+| `CtaBand` | function | A centred call-to-action band to close a page: heading, optional lead, a row of buttons (`.hd-band-cta .hd-cta-band`). |
+| `DialogProps` | interface |  |
+| `Dialog` | function | Modal dialog on the native &lt;dialog> (`.hd-dialog`): the browser supplies the focus trap, Esc, the inert background, the backdrop and focus return to the opener. |
 | `Grid` | function |  |
 | `HexaIssue` | type |  |
 | `HexaLogoProps` | interface |  |
@@ -121,13 +126,41 @@ The theme toggle element fires a `hexa-theme-change` event when the theme change
 | `HexaProvider` | function | Client component. |
 | `HexaTaglineProps` | interface |  |
 | `HexaTagline` | function | Renders a brand tagline as plain text (React-escaped). |
+| `ICON_NAMES` | constant | Every glyph name in the UI icon set, sorted. |
+| `IconName` | type | Name of a glyph in the HexaData UI icon set. |
+| `IconProps` | interface |  |
+| `Icon` | function | One glyph of the HexaData UI icon set as an inline SVG in `currentColor`. |
+| `LinkCardProps` | interface |  |
+| `LinkCard` | function | A card that is one link as a whole, pulled out on hover and focus (`.hd-card .hd-card--interactive .hd-link-card`). |
+| `LinkComponent` | type | A link component such as Next.js `Link` (anything that renders an &lt;a> from anchor props). |
+| `LoadingStatusProps` | interface |  |
+| `LoadingStatus` | function | Screen-reader announcement for a region that is loading (role="status", visually hidden). |
 | `LogoSize` | type |  |
+| `PageHeroProps` | interface |  |
+| `PageHero` | function | Page hero on the alternate surface band: eyebrow, h1, lead, actions and chips, optionally beside an aside (`.hd-page-hero`). |
 | `PaletteKey` | type |  |
 | `RemoteManifestOptions` | interface |  |
-| `Spinner` | function | Announces progress to assistive tech; `label` is required so it is never silent. |
+| `SectionHeadProps` | interface |  |
+| `SectionHead` | function | A section's heading block: eyebrow, h2 and lead (`.hd-section-head`). |
+| `SeeAllLinkProps` | interface |  |
+| `SeeAllLink` | function | A standalone "see all" link with an arrow, under or beside a list of cards (`.hd-link .hd-see-all`, 44 px target). |
+| `SelectFieldProps` | interface |  |
+| `SelectField` | function | Label + native select + help + error (`.hd-select`), wired like TextField. |
+| `SkeletonTextProps` | interface |  |
+| `SkeletonText` | function | `lines` text-height bars; the last one is shorter, like a paragraph (`.hd-skeleton-text`). |
+| `Skeleton` | function | A loading placeholder (`.hd-skeleton`: alt surface, hairline, a calm pulse that stops under reduced motion). |
+| `SpinnerProps` | interface |  |
+| `Spinner` | function | Announces progress to assistive tech when `label` is set; without it the spinner is decorative (aria-hidden). |
 | `Stack` | function |  |
+| `TabItem` | interface |  |
+| `TabsProps` | interface |  |
+| `Tabs` | function | WAI-ARIA tabs (`.hd-tabs` + `.hd-tab-panel`): automatic activation with Left/Right arrows (wrapping), Home and End; one tab stop. |
+| `TextAreaFieldProps` | interface |  |
+| `TextAreaField` | function | Label + textarea + help + error (`.hd-textarea`), wired like TextField. |
 | `TextFieldProps` | interface |  |
 | `TextField` | function | Label + input + help + error, wired for assistive tech. |
+| `ThemeName` | type |  |
+| `ThemeToggleProps` | interface |  |
 | `ThemeToggle` | function | Switches &lt;html data-theme> between light and dark. |
 | `TrustedKey` | interface | Optional runtime brand updates. |
 | `useHexaBrand` | function | Returns the active manifest. |
