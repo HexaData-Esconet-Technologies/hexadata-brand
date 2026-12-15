@@ -5,7 +5,20 @@ export const SUBSETS = {
     'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
   'latin-ext':
     'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
+  devanagari: 'U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A',
 };
+
+/**
+ * Script fonts: web-only faces for scripts the brand fonts do not draw (2.2.0 candidate). Each covers only its own
+ * script (unicode-range), so Latin text keeps the brand faces and pages without that script never download it. Noto
+ * Sans Devanagari is drawn about 14% shorter than Latin at the same size (head line 0.625 em against a 0.71 to 0.73 em
+ * cap height in Space Grotesk and Inter Tight), so it is scaled by 110% to sit level with the English beside it
+ * (docs/WEBSITE-SURFACES-PROPOSAL.md C2). It is declared under its own name and, for the same Devanagari range only,
+ * under each brand family name (scriptFacesCss), so every brand stack draws Devanagari with it while Latin is untouched.
+ */
+export const SCRIPT_FONTS = [
+  { family: 'Noto Sans Devanagari', slug: 'noto-sans-devanagari', weights: '400 700', subsets: ['devanagari'], sizeAdjust: '110%' },
+];
 
 /** Brand fonts: family name, fontsource slug, and the weight range the Brand Kit uses (400-700). */
 export const BRAND_FONTS = [
@@ -20,8 +33,8 @@ export const FALLBACK_BASES = {
   courierNew: { label: 'Courier New', locals: ['Courier New', 'Liberation Mono', 'Cousine'] },
 };
 
-export const fontFaceCss = ({ family, weights, file, subset }) =>
-  `@font-face {\n  font-family: "${family}";\n  font-style: normal;\n  font-weight: ${weights};\n  font-display: swap;\n  src: url("./fonts/${file}") format("woff2");\n  unicode-range: ${SUBSETS[subset]};\n}\n`;
+export const fontFaceCss = ({ family, weights, file, subset, sizeAdjust }) =>
+  `@font-face {\n  font-family: "${family}";\n  font-style: normal;\n  font-weight: ${weights};\n  font-display: swap;\n  src: url("./fonts/${file}") format("woff2");\n  unicode-range: ${SUBSETS[subset]};\n${sizeAdjust ? `  size-adjust: ${sizeAdjust};\n` : ''}}\n`;
 
 const pct = (n) => `${(n * 100).toFixed(2)}%`;
 
@@ -52,3 +65,12 @@ export function shapeError(font, candidate) {
 
 export const fallbackFaceCss = ({ family, locals, overrides }) =>
   `@font-face {\n  font-family: "${family} Fallback";\n  src: ${locals.map((l) => `local("${l}")`).join(', ')};\n  size-adjust: ${pct(overrides.sizeAdjust)};\n  ascent-override: ${pct(overrides.ascent)};\n  descent-override: ${pct(overrides.descent)};\n  line-gap-override: ${pct(overrides.lineGap)};\n}\n`;
+
+/**
+ * Every @font-face of one script font: its own family name, then the same file joined to each brand family for its
+ * unicode-range only (the descriptors match the brand faces, so the browser treats them as one composite family).
+ */
+export const scriptFacesCss = (font, file, subset) =>
+  [font.family, ...BRAND_FONTS.map((b) => b.family)]
+    .map((family) => fontFaceCss({ family, weights: font.weights, file, subset, sizeAdjust: font.sizeAdjust }))
+    .join('\n');
