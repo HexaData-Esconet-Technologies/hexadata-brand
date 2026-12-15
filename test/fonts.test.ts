@@ -1,18 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-// @ts-expect-error plain .mjs helper without declarations
-import {
-  BRAND_FONTS,
-  SCRIPT_FONTS,
-  SUBSETS,
-  computeOverrides,
-  fallbackFaceCss,
-  fontFaceCss,
-  scriptFacesCss,
-  shapeError,
-} from '../scripts/lib/fonts.mjs';
 import { existsSync } from 'node:fs';
+// @ts-expect-error plain .mjs helper without declarations
+import * as fontsLib from '../scripts/lib/fonts.mjs';
 import { FONTS } from '../src/core/index.ts';
+
+const { BRAND_FONTS, SCRIPT_FONTS, SUBSETS, computeOverrides, fallbackFaceCss, fontFaceCss, scriptFacesCss, shapeError } = fontsLib;
 
 test('brand font list agrees with tokens (family names and 400-700 range)', () => {
   const byKey = Object.fromEntries((BRAND_FONTS as { key: string; family: string; weights: string }[]).map((f) => [f.key, f]));

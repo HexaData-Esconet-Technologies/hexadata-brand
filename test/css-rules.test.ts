@@ -102,7 +102,7 @@ test('bands: every role pair holds on the deep-blue band (light) and the cerulea
       ['--hd-fg', '--hd-bg-alt'],
       ['--hd-on-accent-fill', '--hd-accent-fill'],
       ['--hd-bg', '--hd-fg'],
-    ])
+    ] as const)
       assert.ok(r(fg, bg) >= 4.5, `${name}: ${fg} on ${bg} is ${r(fg, bg).toFixed(2)}:1`);
     assert.ok(ratio('white', set.get('--hd-accent-fill-hover')!) >= 4.5, `${name}: white on the hover fill`);
     // Non-text (3:1): hairlines, card edges, the focus ring and the selected-tab indicator, on the band and on a panel.
@@ -112,7 +112,7 @@ test('bands: every role pair holds on the deep-blue band (light) and the cerulea
       ['--hd-border-strong', '--hd-bg-alt'],
       ['--hd-indicator', '--hd-bg'],
       ['--hd-accent-fill', '--hd-bg'],
-    ])
+    ] as const)
       assert.ok(r(fg, bg) >= 3, `${name}: ${fg} on ${bg} is ${r(fg, bg).toFixed(2)}:1`);
     // The forbidden pairs of the brand stay forbidden on a band.
     for (const fg of ['--hd-fg', '--hd-fg-muted', '--hd-accent', '--hd-fg-on-alt'])
