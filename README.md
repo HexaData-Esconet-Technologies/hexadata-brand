@@ -167,6 +167,16 @@ export default function Layout({ children }) {
 
 The `react` entry ships with `"use client"` as its first statement (verified in CI).
 
+UI primitives (thin wrappers over the `.hd-*` classes in `components.css`; no framework imports, so links, labels and translated text are props):
+
+```tsx
+import { SectionHead, LinkCard, CardCta, SeeAllLink, PageHero, CtaBand, Tabs, Dialog, Icon } from '@hexadata/brand/react';
+<LinkCard href="/ai" as={Link}><h3>AI training</h3><CardCta>Explore</CardCta></LinkCard> {/* as: any router link component */}
+<ThemeToggle appearance="icon" label={t('theme')} onThemeChange={(theme) => remember(theme)} /> {/* the package stores nothing */}
+```
+
+Also `Skeleton`, `SkeletonText`, `LoadingStatus`, `TextAreaField`, `SelectField` and the `ICON_NAMES` glyph set. See [docs/API.md](docs/API.md) and the Components page of the website.
+
 ### Tailwind
 
 **v4** (`app.css`):
