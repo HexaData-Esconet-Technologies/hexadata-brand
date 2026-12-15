@@ -1,10 +1,18 @@
 # Changelog
 
-## Unreleased
+## 2.2.0 (2026-12-16)
 
-- Proposed graphic elements, "drawn to scale" (scale edge, rack faceplates, hole field, dimension and leader marks, specification readout, unit marks, rack wall, block diagram) and three motions (rack seating, status lights, line draw-on, with MP4 export through `npm run build:motion`) in `src/graphics/`, with tests and `docs/GRAPHICS-PROPOSAL.md`. Not exported by the package and not part of the Brand Kit.
-- Proposal (documents only, nothing implemented): `docs/WEBSITE-SURFACES-PROPOSAL.md` for light-mode bands, a light alternate surface decision and Devanagari font stacks, a "Learnings from the website trial" section in `docs/GRAPHICS-PROPOSAL.md`, and a section of further website findings (plates for white-background pictures, fixed overlays, logo file widths, non-transparent icon PNGs, a documented hero button exception). `holeField` now uses one mark size (8 px at a 54 px unit) in both themes.
+Visual release. Adds what the HexaData website had built for itself, so every product uses one copy. No existing colour, font, token value or public name changes. Prepared as a release candidate: the owner signs off the new looks and the licence change before it is merged and tagged.
+
+- Surfaces: `.hd-band` (deep blue in light mode, the midnight surface in dark) and `.hd-band-cta` (deep blue in light, cerulean in dark) re-declare the semantic roles for everything inside them. `.hd-plate` frames pictures that come on a white background. `.hd-table-scroll` marks a table that scrolls sideways.
+- Devanagari: Noto Sans Devanagari (SIL OFL 1.1) ships with the web fonts, scaled to 110% and limited to the Devanagari range, so Hindi draws with it in every brand stack and Latin text is unchanged. Headings in Hindi and Marathi are weight 500. Token values are unchanged.
+- React: `SectionHead`, `LinkCard`, `CardCta`, `SeeAllLink`, `Dialog`, `Tabs`, skeleton components, `CtaBand`, `PageHero`, a typed `Icon` set, `TextAreaField` and `SelectField`, each a thin wrapper over new `.hd-*` classes.
+- React: `ThemeToggle` renders the same on the server and the client, takes `onThemeChange` and dispatches `hexa-theme-change`; `Spinner` without a label is decorative.
+- Graphics: new entry point `@hexadata/brand/graphics` with the "drawn to scale" elements (scale edge, rack faceplates, hole field, dimension and leader marks, readout, unit marks, rack wall, block diagram) and three motions.
+- Tooling: `createPreset({ prefix })` in `@hexadata/brand/tailwind`, the `@hexadata/brand/tailwind/layers` plugin, the `@hexadata/brand/eslint` brand rules and the `hexadata-brand-check-css` command.
+- Docs: the graphics and website-surfaces proposals record what is in this release and what stays open (a light alternate surface, the Devanagari token change).
 - Licence: the graphic elements and `src/graphics/**` are HexaData Brand Assets, not open source (brand licence policy 1.2).
+- Brand Kit v2.2 (revision 3).
 
 ## 2.1.9 (2026-12-09)
 

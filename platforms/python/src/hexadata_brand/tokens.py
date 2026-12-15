@@ -2,8 +2,8 @@
 """HexaData brand tokens as plain Python data (no dependencies). Source of truth: brand/ in the repository."""
 
 BRAND_SOURCE = "HexaData Brand Kit v1.0"
-BRAND_REVISION = 2
-VERSION = "2.1.9"
+BRAND_REVISION = 3
+VERSION = "2.2.0"
 ORIGIN = "https://hexadata-esconet-technologies.github.io/hexadata-brand"
 DESCRIPTOR = "servers and workstations"
 

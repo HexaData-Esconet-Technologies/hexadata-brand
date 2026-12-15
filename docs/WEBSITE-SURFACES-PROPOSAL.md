@@ -1,6 +1,6 @@
 # Website surfaces and scripts: proposal
 
-**Status:** proposal from the HexaData website QA of 2026-12-13 and 14, updated after the website implemented it. **Implemented in the 2.2.0 candidate, not approved:** A (`.hd-band`, `.hd-band-cta`), E1 (`.hd-plate`), E7 (the call-to-action band), C (a bundled Noto Sans Devanagari, see below) and the C2 type rules are in `src/css/components.css`, `src/css/base.css` and `fonts.css`, with three passing pairs documenting the band uses in `brand/contrast.json`. Owner sign-off is still required before this is merged or released. B, D and the rest of E stay proposals. The Brand Kit v2.1 and `docs/FOUNDATIONS-PROPOSAL.md` do not cover any of it. It uses the palette as it is; no new colour is proposed.
+**Status:** proposal from the HexaData website QA of 2026-12-13 and 14, updated after the website implemented it. **Implemented in the 2.2.0 candidate, not approved:** A (`.hd-band`, `.hd-band-cta`), E1 (`.hd-plate`), E7 (the call-to-action band), C (a bundled Noto Sans Devanagari, see below) and the C2 type rules are in `src/css/components.css`, `src/css/base.css` and `fonts.css`, with three passing pairs documenting the band uses in `brand/contrast.json`. Owner sign-off is still required before this is merged or released. B, D and the rest of E stay proposals. The Brand Kit v2.2 and `docs/FOUNDATIONS-PROPOSAL.md` do not cover any of it. It uses the palette as it is; no new colour is proposed.
 
 ## Why
 
