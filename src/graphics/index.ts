@@ -3,34 +3,57 @@
  *
  * HexaData Brand Asset: not open source. All rights reserved by Esconet Technologies Limited (see BRAND-LICENSE.md).
  *
- * NOT YET PUBLIC: this module is not exported by the package, so none of these names is frozen. See
- * docs/GRAPHICS-PROPOSAL.md.
+ * Public entry point `@hexadata/brand/graphics` (2.2.0 candidate). The names are frozen within the major version; the
+ * look is a proposal until the owner signs it off (docs/GRAPHICS-PROPOSAL.md).
  *
  * Every builder is pure and returns an SVG string: same input, same output. Colours come from the brand tokens through
- * a `Paint`; nothing here uses a raw colour, a gradient, opacity, an image or a font file.
+ * a `Paint`; nothing here uses a raw colour, a gradient, opacity (apart from lit status lights fading in under
+ * `MOTION_CSS`), an image or a font file.
  */
-import { DEFAULT_PALETTE, FONTS, FOUNDATIONS, SEMANTIC, type ThemeMode } from '../core/tokens.ts';
+import { DEFAULT_PALETTE, FONTS, FOUNDATIONS, SEMANTIC, type ThemeMode } from '../core/tokens.js';
 
-/** Rack constants in millimetres. */
+export type { ThemeMode };
+
+/** EIA-310 / IEC 60297 rack dimensions in millimetres. */
 export const RACK = Object.freeze({
+  /** One rack unit (1U = 1.75 in). */
   unit: 44.45,
+  /** Overall front-panel width (19 in), rail outer edge to rail outer edge. */
   panelWidth: 482.6,
+  /** Minimum clear opening between the rails. */
   openingWidth: 450,
+  /** Width of one rail flange: `(panelWidth - openingWidth) / 2`. */
+  railWidth: 16.3,
+  /** Centre to centre of the two hole columns (18.312 in). */
+  holeSpan: 465.1,
+  /** Chassis body width between the rack ears. */
   bodyWidth: 440,
+  /** Square cage-nut hole. */
   holeSize: 9.5,
-  /** Hole centres inside one unit, from the unit boundary. */
+  /** Hole centres inside one unit, from the unit boundary. Symmetric: 15.875, 15.875 and 12.7 mm apart. */
   holeOffsets: Object.freeze([6.35, 22.225, 38.1] as const),
-  /** A panel is shorter than its slot by this much. */
+  /** A panel is shorter than its slot by this much (1/32 in). */
   clearance: 0.79,
 });
 
+/** Pixels per rack unit on a 1080 px social canvas, and the default unit of the backgrounds. */
+export const UNIT_PX = 54;
+
+/**
+ * The hole mark as a fraction of a unit: 8 px at a 54 px unit. Rails, fields and plates share it, so they read as one
+ * grid (website trial, 2026-12-13).
+ */
+const HOLE_MARK = 8 / 54;
+
+/** The colours a drawing uses, each one a brand role. */
 export interface Paint {
+  /** The ground the drawing sits on. */
   ground: string;
   /** Outlines and text. */
   line: string;
   /** Hairlines and internal detail. Never text on a light ground. */
   quiet: string;
-  /** The one accent: lights, dimension marks. */
+  /** The one accent: lit status lights, dimension marks. */
   accent: string;
   /** Small labels: grey on dark, obsidian on light (grey text on white is a forbidden pair). */
   label: string;
@@ -38,7 +61,19 @@ export interface Paint {
   field: string;
 }
 
-export function paint(mode: ThemeMode): Paint {
+/** `light` and `dark` paint with the brand colours; `current` draws everything in `currentColor` on no ground. */
+export type PaintMode = ThemeMode | 'current';
+
+/**
+ * The paint for a theme. `current` is one colour: inline, the drawing takes the surrounding text colour; used as a CSS
+ * `mask-image`, the page colours it with `background-color`, so one file serves both themes.
+ */
+export function paint(mode: PaintMode): Paint {
+  if (mode === 'current') {
+    const c = 'currentColor';
+    return { ground: 'none', line: c, quiet: c, accent: c, label: c, field: c };
+  }
+  if (mode !== 'light' && mode !== 'dark') throw new RangeError(`mode must be light, dark or current, got ${String(mode)}`);
   const roles = SEMANTIC[mode];
   const dark = mode === 'dark';
   return {
@@ -59,6 +94,9 @@ const escape = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&l
 function positive(name: string, value: number): void {
   if (!Number.isFinite(value) || value <= 0) throw new RangeError(`${name} must be a positive number, got ${value}`);
 }
+function whole(name: string, value: number): void {
+  if (!Number.isInteger(value) || value <= 0) throw new RangeError(`${name} must be a whole number of units, got ${value}`);
+}
 
 const rect = (x: number, y: number, w: number, h: number, stroke: string, sw: number, fill = 'none', rx = 0): string =>
   `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
@@ -72,10 +110,47 @@ const svg = (width: number, height: number, body: string): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${n(width)}" height="${n(height)}" viewBox="0 0 ${n(width)} ${n(height)}" aria-hidden="true">${body}</svg>`;
 
 /** Pixels per rack unit for a front panel drawn `width` pixels wide. Give the scale edge the same unit. */
-export const unitFor = (width: number): number => (RACK.unit * width) / RACK.panelWidth;
+export function unitFor(width: number): number {
+  positive('width', width);
+  return (RACK.unit * width) / RACK.panelWidth;
+}
+
+// ---------- units: numbered from the bottom, as on a real rack ----------
+
+/** Where one entry of a top-to-bottom list sits in the rack: unit numbers, U1 at the bottom. */
+export interface UnitSpan {
+  bottom: number;
+  top: number;
+}
+
+/** Unit numbers for panels listed top to bottom (as `rackStack` takes them); the last entry sits in U1. */
+export function unitSpans(units: readonly number[]): UnitSpan[] {
+  units.forEach((u) => whole('units', u));
+  let cursor = units.reduce((sum, u) => sum + u, 0);
+  return units.map((u) => {
+    const top = cursor;
+    cursor -= u;
+    return { bottom: cursor + 1, top };
+  });
+}
+
+/** `U3` for one unit, `U1–U4` for a span. */
+export function unitRange({ bottom, top }: UnitSpan): string {
+  whole('bottom', bottom);
+  whole('top', top);
+  if (top < bottom) throw new RangeError(`top (${top}) is below bottom (${bottom})`);
+  return top > bottom ? `U${bottom}–U${top}` : `U${bottom}`;
+}
+
+/** The label for a dimension drawn over exactly `units` rack units, such as `2U = 88.9 mm`. */
+export function spanLabel(units: number): string {
+  whole('units', units);
+  return `${units}U = ${n(units * RACK.unit)} mm`;
+}
 
 // ---------- 1. scale edge ----------
 
+/** Options for `scaleEdge`. */
 export interface ScaleEdgeOptions {
   height: number;
   /** Pixels per rack unit. */
@@ -85,13 +160,16 @@ export interface ScaleEdgeOptions {
   numbers?: boolean;
 }
 
-/** One rack rail with its square holes and a tick at every unit boundary. */
+/**
+ * One rack rail with its square holes and a tick at every unit boundary. With `height` equal to `unit` it is a seamless
+ * tile for a repeating background.
+ */
 export function scaleEdge({ height, unit, paint: p, numbers = false }: ScaleEdgeOptions): string {
   positive('height', height);
   positive('unit', unit);
   const k = unit / RACK.unit;
-  const flange = ((RACK.panelWidth - RACK.openingWidth) / 2) * k;
-  const hole = RACK.holeSize * k * 0.82; // drawn slightly under size so three holes do not read as one chain
+  const flange = RACK.railWidth * k;
+  const hole = unit * HOLE_MARK;
   const tick = 14;
   let body = line(flange, 0, flange, height, p.quiet, 1.5) + line(1, 0, 1, height, p.quiet, 1.5);
   for (let i = 0, y = height; y > -0.5; i++, y -= unit) {
@@ -105,13 +183,23 @@ export function scaleEdge({ height, unit, paint: p, numbers = false }: ScaleEdge
 
 // ---------- 2. faceplates ----------
 
+/** The faceplates drawn: 1U small-drive bays, 2U large-drive bays, 4U a drive row over a vent grille. */
 export type PanelUnits = 1 | 2 | 4;
 
-/** Panel height in pixels: the slot minus the EIA-310 clearance. */
-export const panelHeight = (width: number, units: PanelUnits): number => ((units * RACK.unit - RACK.clearance) * width) / RACK.panelWidth;
+/**
+ * Panel height in pixels for a panel `width` pixels wide: the slot minus the EIA-310 clearance. With
+ * `width = RACK.panelWidth` the result is in millimetres.
+ */
+export function panelHeight(width: number, units: number): number {
+  positive('width', width);
+  whole('units', units);
+  return ((units * RACK.unit - RACK.clearance) * width) / RACK.panelWidth;
+}
 
-/** Generic front panel at the origin. 1U: small-drive bays. 2U: large-drive bays. 4U: drive row over a vent grille. */
-function panel(width: number, units: PanelUnits, p: Paint, motion = false): string {
+const isPanel = (u: unknown): u is PanelUnits => u === 1 || u === 2 || u === 4;
+
+/** Generic front panel at the origin. A status light is off unless `lit`: it shows state, so it is never always on. */
+function panel(width: number, units: PanelUnits, p: Paint, lit: boolean, motion = false): string {
   const k = width / RACK.panelWidth;
   const mm = (v: number): number => v * k;
   const hmm = units * RACK.unit - RACK.clearance;
@@ -127,6 +215,7 @@ function panel(width: number, units: PanelUnits, p: Paint, motion = false): stri
   const x0 = ear + 8;
   const inner = RACK.bodyWidth - 16;
   const light = (x: number, y: number): string => {
+    if (!lit) return circle(mm(x), mm(y), mm(2), p.quiet, 1.5, p.ground);
     const dot = circle(mm(x), mm(y), mm(2), p.accent, 2, p.accent);
     return motion ? dot.replace('<circle ', '<circle class="hd-gfx-light" ') : dot;
   };
@@ -161,38 +250,49 @@ function panel(width: number, units: PanelUnits, p: Paint, motion = false): stri
   return body;
 }
 
+/** Options for `faceplate`. */
 export interface FaceplateOptions {
   width: number;
   units: PanelUnits;
   paint: Paint;
+  /** Status lights on, for a panel that is hovered, focused or selected. Off by default. */
+  lit?: boolean;
 }
 
-export function faceplate({ width, units, paint: p }: FaceplateOptions): string {
+/** One generic front panel. Illustrative: never present it as a particular product. */
+export function faceplate({ width, units, paint: p, lit = false }: FaceplateOptions): string {
   positive('width', width);
-  if (units !== 1 && units !== 2 && units !== 4) throw new RangeError(`units must be 1, 2 or 4, got ${String(units)}`);
-  return svg(width, panelHeight(width, units), panel(width, units, p));
+  if (!isPanel(units)) throw new RangeError(`units must be 1, 2 or 4, got ${String(units)}`);
+  return svg(width, panelHeight(width, units), panel(width, units, p, lit));
 }
 
+/** Options for `rackStack`. */
 export interface RackStackOptions {
   width: number;
   /** Top to bottom. */
   units: readonly PanelUnits[];
   paint: Paint;
-  /** Adds the classes `MOTION_CSS` animates: panels slide onto the rack from the right, bottom first, then light up. */
+  /** Panels whose status lights are on: `true` for all, or their indexes in `units`. Off by default. */
+  lit?: boolean | readonly number[];
+  /** Adds the classes `MOTION_CSS` animates: panels slide onto the rack from the right, bottom first, then lit ones light up. */
   motion?: boolean;
 }
 
 /** Panels on whole rack units, so a scale edge with `unit: unitFor(width)` reads true beside them. */
-export function rackStack({ width, units, paint: p, motion = false }: RackStackOptions): string {
+export function rackStack({ width, units, paint: p, lit = false, motion = false }: RackStackOptions): string {
   positive('width', width);
   if (units.length === 0) throw new RangeError('units must name at least one panel');
+  const litList: readonly number[] | undefined = typeof lit === 'boolean' ? undefined : lit;
+  if (litList)
+    for (const i of litList) if (!Number.isInteger(i) || i < 0 || i >= units.length) throw new RangeError(`lit names no panel ${i}`);
+  const isLit = (i: number): boolean => (litList ? litList.includes(i) : lit === true);
   const unit = unitFor(width);
   let used = 0;
   let body = '';
   for (const [i, u] of units.entries()) {
-    if (u !== 1 && u !== 2 && u !== 4) throw new RangeError(`units must be 1, 2 or 4, got ${String(u)}`);
+    if (!isPanel(u)) throw new RangeError(`units must be 1, 2 or 4, got ${String(u)}`);
     // The outer group places the panel; the inner one moves, so the animation never overrides the position.
-    const front = panel(width, u, p, motion);
+    const front = panel(width, u, p, isLit(i), motion);
     const order = Math.min(units.length - 1 - i, MOTION.maxDelays - 1);
     body += `<g transform="translate(0 ${n(used * unit)})">${motion ? `<g class="hd-gfx-seat hd-gfx-d${order}">${front}</g>` : front}</g>`;
     used += u;
@@ -202,40 +302,50 @@ export function rackStack({ width, units, paint: p, motion = false }: RackStackO
 
 // ---------- 3. backgrounds ----------
 
+/** An area left plain, for the logo and its clear space: x, y, width and height in pixels. */
+export type ClearBox = readonly [number, number, number, number];
+
+/** Options for `holeField` and `unitMarks`. */
 export interface FieldOptions {
   width: number;
   height: number;
-  mode: ThemeMode;
-  /** Pixels per rack unit. */
+  /** `current` makes a one-colour tile for a CSS mask. */
+  mode: PaintMode;
+  /** Pixels per rack unit. Default `UNIT_PX`. */
   unit?: number;
-  /** Left plain, for the logo and its clear space: x, y, width, height. */
-  clear?: Box;
+  clear?: ClearBox;
 }
 
-export type Box = readonly [number, number, number, number];
-
-const plain = (box: Box | undefined, fill: string): string =>
-  box ? `<rect x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" fill="${fill}"/>` : '';
+function checkClear(clear: ClearBox | undefined): void {
+  if (!clear) return;
+  const [x, y, w, h] = clear;
+  if (!Number.isFinite(x) || !Number.isFinite(y)) throw new RangeError('clear must start at a finite x and y');
+  positive('clear width', w);
+  positive('clear height', h);
+}
 
 /** A seamless square tile over the ground. The id carries every value that changes the tile, so two never clash. */
-function tiled(name: string, options: FieldOptions, tile: number, marks: string): string {
+function tiled(name: string, options: FieldOptions, p: Paint, tile: number, marks: string): string {
   const { width, height, mode, clear } = options;
-  const p = paint(mode);
   const id = `hd-${name}-${mode}-${String(n(tile)).replace('.', '-')}`;
+  // The clear box is cut out of the pattern (even-odd), so it stays empty in a mask as well as on a ground.
+  const cut = clear ? `M${n(clear[0])} ${n(clear[1])}h${n(clear[2])}v${n(clear[3])}h${n(-clear[2])}Z` : '';
+  const ground = p.ground === 'none' ? '' : `<rect width="100%" height="100%" fill="${p.ground}"/>`;
   return svg(
     width,
     height,
     `<defs><pattern id="${id}" width="${n(tile)}" height="${n(tile)}" patternUnits="userSpaceOnUse">${marks}</pattern></defs>` +
-      `<rect width="100%" height="100%" fill="${p.ground}"/><rect width="100%" height="100%" fill="url(#${id})"/>` +
-      plain(clear, p.ground),
+      ground +
+      `<path d="M0 0H${n(width)}V${n(height)}H0Z${cut}" fill="url(#${id})" fill-rule="evenodd"/>`,
   );
 }
 
 function field(options: FieldOptions): { unit: number; p: Paint } {
-  const { width, height, mode, unit = 54 } = options;
+  const { width, height, mode, unit = UNIT_PX, clear } = options;
   positive('width', width);
   positive('height', height);
   positive('unit', unit);
+  checkClear(clear);
   return { unit, p: paint(mode) };
 }
 
@@ -243,61 +353,79 @@ function field(options: FieldOptions): { unit: number; p: Paint } {
 export function holeField(options: FieldOptions): string {
   const { unit, p } = field(options);
   // One mark size in both themes: the website trial found 3 px on white barely visible, and two sizes read as two grids.
-  const size = (unit / 54) * 8;
+  const size = unit * HOLE_MARK;
   const holes = RACK.holeOffsets
     .map(
       (mm) =>
         `<rect x="${n((unit - size) / 2)}" y="${n(unit - (mm / RACK.unit) * unit - size / 2)}" width="${n(size)}" height="${n(size)}" fill="${p.field}"/>`,
     )
     .join('');
-  return tiled('holes', options, unit, holes);
+  return tiled('holes', options, p, unit, holes);
 }
 
 /** Small crosses every two rack units: the quietest background, for long copy. */
 export function unitMarks(options: FieldOptions): string {
   const { unit, p } = field(options);
-  const stroke = (unit / 54) * (options.mode === 'dark' ? 2.5 : 1.5);
-  const arm = (unit / 54) * 7;
+  const stroke = (unit / UNIT_PX) * (options.mode === 'dark' ? 2.5 : 1.5);
+  const arm = (unit / UNIT_PX) * 7;
   const marks = line(unit - arm, unit, unit + arm, unit, p.field, n(stroke)) + line(unit, unit - arm, unit, unit + arm, p.field, n(stroke));
-  return tiled('marks', options, unit * 2, marks);
+  return tiled('marks', options, p, unit * 2, marks);
 }
 
+/** Options for `rackWall`. */
 export interface RackWallOptions {
-  width: number;
-  height: number;
+  /** Default: one seamless tile, `panelSize + 8` wide. */
+  width?: number;
+  /** Default: one seamless tile, 24 units tall. */
+  height?: number;
   /** Pixels across one front panel. */
   panelSize?: number;
-  clear?: Box;
+  /** `dark` (default) or `current` for a one-colour mask tile. */
+  mode?: 'dark' | 'current';
+  clear?: ClearBox;
 }
 
-/** Stacked servers drawn large and faint, for covers and section openers. Dark ground only. */
-export function rackWall({ width, height, panelSize = 900, clear }: RackWallOptions): string {
-  positive('width', width);
-  positive('height', height);
+const WALL_ROWS: readonly PanelUnits[] = [2, 1, 4, 1];
+const WALL_GAP = 8;
+
+/**
+ * Stacked servers drawn large and faint, for covers and section openers, on the dark ground only. Without `width` and
+ * `height` it returns one tile that repeats without a seam.
+ */
+export function rackWall({ width, height, panelSize = 900, mode = 'dark', clear }: RackWallOptions = {}): string {
   positive('panelSize', panelSize);
-  const p = paint('dark');
-  const faint: Paint = { ...p, line: p.field, quiet: p.field, accent: p.field, label: p.field };
-  const rows: readonly PanelUnits[] = [2, 1, 4, 1];
+  if (mode !== 'dark' && mode !== 'current') throw new RangeError(`mode must be dark or current, got ${String(mode)}`);
+  checkClear(clear);
   const unit = unitFor(panelSize);
-  const gap = 8;
-  let body = `<rect width="100%" height="100%" fill="${p.ground}"/>`;
-  for (let i = 0, y = 0; y < height; i++) {
-    const units = rows[i % rows.length] ?? 1;
+  // Row heights repeat every 4 rows and row offsets every 3, so 12 rows (24 units) is the vertical period.
+  const w = width ?? panelSize + WALL_GAP;
+  const h = height ?? 3 * WALL_ROWS.reduce((sum, u) => sum + u, 0) * unit;
+  positive('width', w);
+  positive('height', h);
+  const p = paint(mode);
+  const faint: Paint = { ...p, line: p.field, quiet: p.field, accent: p.field, label: p.field };
+  let body = p.ground === 'none' ? '' : `<rect width="100%" height="100%" fill="${p.ground}"/>`;
+  for (let i = 0, y = 0; y < h - 0.01; i++) {
+    const units = WALL_ROWS[i % WALL_ROWS.length] ?? 1;
     // Each row starts further left than the one above, so the joints never line up.
-    for (let x = -(((i % 3) * panelSize) / 6); x < width; x += panelSize + gap)
-      body += `<g transform="translate(${n(x)} ${n(y)})">${panel(panelSize, units, faint)}</g>`;
+    for (let x = -(((i % 3) * panelSize) / 6); x < w; x += panelSize + WALL_GAP)
+      body += `<g transform="translate(${n(x)} ${n(y)})">${panel(panelSize, units, faint, false)}</g>`;
     y += units * unit;
   }
-  return svg(width, height, body + plain(clear, p.ground));
+  if (clear && p.ground !== 'none')
+    body += `<rect x="${n(clear[0])}" y="${n(clear[1])}" width="${n(clear[2])}" height="${n(clear[3])}" fill="${p.ground}"/>`;
+  return svg(w, h, body);
 }
 
 // ---------- 4. dimension and leader marks ----------
 // These return a group to place inside a drawing, not a whole <svg>.
 
+/** Options for `dimension`. */
 export interface DimensionOptions {
   from: readonly [number, number];
   /** Same x (vertical mark) or same y (horizontal mark) as `from`. */
   to: readonly [number, number];
+  /** What the line spans, such as `spanLabel(2)`. Never a bare figure. */
   label: string;
   paint: Paint;
   size?: number;
@@ -305,12 +433,13 @@ export interface DimensionOptions {
   motion?: boolean;
 }
 
-/** A measured line with end ticks. The label must name what the line actually spans. */
+/** A measured line with end ticks, as an SVG group. The label must name what the line actually spans. */
 export function dimension({ from, to, label, paint: p, size = 30, motion = false }: DimensionOptions): string {
   const [x1, y1] = from;
   const [x2, y2] = to;
   const vertical = x1 === x2;
   if (!vertical && y1 !== y2) throw new RangeError('a dimension is horizontal or vertical');
+  if (!label.trim()) throw new RangeError('a dimension needs a label naming what it spans');
   const a = 12;
   const measured = line(x1, y1, x2, y2, p.accent, 3);
   let body = motion ? measured.replace('<line ', '<line class="hd-gfx-draw" pathLength="1" ') : measured;
@@ -321,6 +450,7 @@ export function dimension({ from, to, label, paint: p, size = 30, motion = false
   return `<g>${body}</g>`;
 }
 
+/** Options for `leader`. */
 export interface LeaderOptions {
   /** The thing pointed at. */
   at: readonly [number, number];
@@ -335,7 +465,7 @@ export interface LeaderOptions {
   motion?: boolean;
 }
 
-/** A dot on the thing, a line, and its name. */
+/** A dot on the thing, a line, and its name, as an SVG group. */
 export function leader({ at, elbow, run, label, paint: p, size = 30, motion = false }: LeaderOptions): string {
   const end = elbow[0] + run;
   return (
@@ -348,6 +478,7 @@ export function leader({ at, elbow, run, label, paint: p, size = 30, motion = fa
 
 // ---------- 5. specification readout ----------
 
+/** Options for `readout`. */
 export interface ReadoutOptions {
   width: number;
   /** Name and value, one line each. Facts must already be approved. */
@@ -359,6 +490,7 @@ export interface ReadoutOptions {
 /** JetBrains Mono advances 0.6 em per character, so the layout is exact without measuring. */
 const ADVANCE = 0.6;
 
+/** Approved facts as name and value rows in JetBrains Mono, between hairlines. */
 export function readout({ width, rows, paint: p, size = 30 }: ReadoutOptions): string {
   positive('width', width);
   positive('size', size);
@@ -378,6 +510,7 @@ export function readout({ width, rows, paint: p, size = 30 }: ReadoutOptions): s
 
 // ---------- 6. block diagram ----------
 
+/** One box of a block diagram, in pixels. */
 export interface DiagramNode {
   id: string;
   x: number;
@@ -389,6 +522,7 @@ export interface DiagramNode {
   accent?: boolean;
 }
 
+/** One link of a block diagram, from the bottom of `from` to the top of `to`. */
 export interface DiagramLink {
   from: string;
   to: string;
@@ -396,6 +530,7 @@ export interface DiagramLink {
   kind?: 'shared' | 'accent';
 }
 
+/** Options for `blockDiagram`. */
 export interface BlockDiagramOptions {
   width: number;
   height: number;
@@ -472,7 +607,7 @@ export function blockDiagram({ width, height, nodes, links, paint: p, size = 30,
 
 // ---------- motion ----------
 
-/** Milliseconds. Easing and the light's fade come from the motion tokens; the others are proposed. */
+/** Motion timings in milliseconds. Easing and the light's fade come from the motion tokens; the others are proposed. */
 export const MOTION = Object.freeze({
   seat: 480,
   stagger: 120,

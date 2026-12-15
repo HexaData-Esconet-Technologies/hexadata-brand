@@ -5,6 +5,7 @@ import {
   MOTION,
   MOTION_CSS,
   RACK,
+  UNIT_PX,
   animated,
   blockDiagram,
   dimension,
@@ -17,8 +18,11 @@ import {
   rackWall,
   readout,
   scaleEdge,
+  spanLabel,
   unitFor,
   unitMarks,
+  unitRange,
+  unitSpans,
 } from '../src/graphics/index.ts';
 
 const diagram = {
@@ -107,7 +111,10 @@ test('the hole field stays quiet enough for text, with the clear space left plai
   assert.ok(contrastRatio(dark.field, dark.ground) < 1.2);
   assert.ok(contrastRatio(dark.line, dark.field) >= 7);
   assert.ok(contrastRatio(paint('light').line, paint('light').field) >= 7);
-  assert.match(holeField({ width: 100, height: 100, mode: 'dark', clear: [1, 2, 3, 4] }), /<rect x="1" y="2" width="3" height="4"/);
+  assert.match(
+    holeField({ width: 100, height: 100, mode: 'dark', clear: [1, 2, 3, 4] }),
+    /M1 2h3v4h-3Z" fill="url\(#hd-holes-dark-54\)" fill-rule="evenodd"/,
+  );
 });
 
 test('labels are escaped and impossible inputs are refused', () => {
@@ -124,7 +131,7 @@ test('unit marks and the rack wall stay quiet enough for text', () => {
   const wall = rackWall({ width: 800, height: 600 });
   const used = new Set([...wall.matchAll(/#[0-9a-fA-F]{6}\b/g)].map(([hex]) => hex));
   assert.deepEqual([...used].sort(), [DEFAULT_PALETTE.midnight, DEFAULT_PALETTE.obsidian].sort());
-  assert.match(unitMarks({ width: 100, height: 100, mode: 'light', clear: [1, 2, 3, 4] }), /<rect x="1" y="2" width="3" height="4"/);
+  assert.match(unitMarks({ width: 100, height: 100, mode: 'light', clear: [1, 2, 3, 4] }), /M1 2h3v4h-3Z"/);
 });
 
 test('diagram links are point to point: separate ports, and separate turns on the same side', () => {
@@ -152,7 +159,7 @@ test('motion is opt-in: the still drawing carries no animation hooks', () => {
 });
 
 test('rack seating: the bottom panel goes in first and lights follow their own panel', () => {
-  const out = rackStack({ width: 540, units: [4, 1, 2], paint: paint('dark'), motion: true });
+  const out = rackStack({ width: 540, units: [4, 1, 2], paint: paint('dark'), motion: true, lit: true });
   assert.deepEqual(
     [...out.matchAll(/hd-gfx-seat hd-gfx-d(\d+)/g)].map((m) => Number(m[1])),
     [2, 1, 0],
@@ -175,4 +182,77 @@ test('every motion plays once, ends within 5 seconds and stands still under redu
   assert.ok(longestSeat <= 5000 && longestDraw <= 5000, `${longestSeat} ms, ${longestDraw} ms`);
   assert.match(animated(faceplate({ width: 100, units: 1, paint: paint('dark') })), /^<svg [^>]*><style>/);
   assert.throws(() => animated('<g/>'), RangeError);
+});
+
+test('rack constants the website needs: rail width, hole span, and millimetres through panelHeight', () => {
+  assert.ok(Math.abs(RACK.railWidth - (RACK.panelWidth - RACK.openingWidth) / 2) < 1e-9);
+  assert.ok(Math.abs(RACK.holeSpan - 18.312 * 25.4) < 0.05);
+  assert.ok(Math.abs(panelHeight(RACK.panelWidth, 5) - (5 * RACK.unit - RACK.clearance)) < 1e-9);
+  assert.ok(Math.abs(unitFor(RACK.panelWidth) - RACK.unit) < 1e-9);
+  assert.throws(() => panelHeight(100, 1.5), RangeError);
+});
+
+test('units are numbered from the bottom: the last panel listed sits in U1', () => {
+  assert.deepEqual(unitSpans([4, 1, 2, 1]), [
+    { bottom: 5, top: 8 },
+    { bottom: 4, top: 4 },
+    { bottom: 2, top: 3 },
+    { bottom: 1, top: 1 },
+  ]);
+  assert.deepEqual(unitSpans([4, 1, 2, 1]).map(unitRange), ['U5–U8', 'U4', 'U2–U3', 'U1']);
+  assert.throws(() => unitSpans([0]), RangeError);
+  assert.throws(() => unitRange({ bottom: 3, top: 2 }), RangeError);
+});
+
+test('a span label names what it measures', () => {
+  assert.equal(spanLabel(1), '1U = 44.45 mm');
+  assert.equal(spanLabel(4), '4U = 177.8 mm');
+  assert.throws(() => spanLabel(0), RangeError);
+  assert.throws(() => dimension({ from: [0, 0], to: [10, 0], label: ' ', paint: paint('dark') }), RangeError);
+});
+
+test('status lights are off by default and lit only where asked', () => {
+  const p = paint('dark');
+  const accentDots = (out: string): number => out.split(`fill="${p.accent}" stroke="${p.accent}"`).length - 1;
+  assert.equal(accentDots(faceplate({ width: 700, units: 2, paint: p })), 0);
+  assert.equal(accentDots(faceplate({ width: 700, units: 2, paint: p, lit: true })), 12);
+  const one = rackStack({ width: 540, units: [1, 2], paint: p, lit: [1] });
+  assert.equal(accentDots(one), 12);
+  assert.equal(accentDots(rackStack({ width: 540, units: [1, 2], paint: p, lit: true })), 23);
+  assert.throws(() => rackStack({ width: 540, units: [1], paint: p, lit: [3] }), RangeError);
+  assert.doesNotMatch(rackStack({ width: 540, units: [4, 1], paint: p, motion: true }), /hd-gfx-light/);
+});
+
+test('rails and fields share one hole mark: 8 px at the 54 px unit', () => {
+  assert.equal(UNIT_PX, 54);
+  const rail = scaleEdge({ height: 54, unit: 54, paint: paint('light') });
+  const holes = [...rail.matchAll(/<rect [^>]*width="([\d.]+)" height="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(holes, [
+    [8, 8],
+    [8, 8],
+    [8, 8],
+  ]);
+  const field = holeField({ width: 54, height: 54, mode: 'light' });
+  assert.equal([...field.matchAll(/width="8" height="8"/g)].length, 3);
+});
+
+test('the current paint makes one-colour mask tiles with no ground', () => {
+  const p = paint('current');
+  assert.deepEqual(new Set(Object.values(p)), new Set(['none', 'currentColor']));
+  for (const out of [
+    holeField({ width: 54, height: 54, mode: 'current' }),
+    unitMarks({ width: 108, height: 108, mode: 'current' }),
+    scaleEdge({ height: 54, unit: 54, paint: p }),
+    rackWall({ panelSize: 608, mode: 'current' }),
+  ]) {
+    assert.doesNotMatch(out, /#[0-9a-fA-F]{3,6}\b(?!-)/);
+    assert.doesNotMatch(out, /<rect width="100%" height="100%"/);
+  }
+  assert.throws(() => paint('sepia' as never), RangeError);
+});
+
+test('the rack wall without a size is one seamless tile: panel + 8 px wide, 24 units tall', () => {
+  const tile = rackWall({ panelSize: 608, mode: 'current' });
+  assert.match(tile, /^<svg [^>]*width="616" height="1344"/);
+  assert.match(rackWall(), /^<svg [^>]*width="908" height="1989.47"/);
 });
