@@ -33,3 +33,4 @@ export {
   type ThemeName,
   type ThemeToggleProps,
 } from './components.js';
+export { ICON_NAMES, Icon, type IconName, type IconProps } from './icons.js';
