@@ -79,7 +79,7 @@ test('every .hd-* class the React components emit is defined by the brand CSS', 
 
 test('UI primitives: motion stops under reduced motion and the pull shadow uses the brand midnight only', () => {
   const css = strip(handwritten['components.css']);
-  const reduced = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n  \}/g)].map((m) => m[1]).join('\n');
+  const reduced = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n {2}\}/g)].map((m) => m[1]).join('\n');
   assert.match(reduced, /\.hd-link-card \{\s*transition: none;/);
   assert.match(reduced, /\.hd-link-card:is\(:hover, :focus-visible\) \{\s*transform: none;/);
   assert.match(css, /\.hd-link-card:is\(:hover, :focus-visible\) \{[^}]*box-shadow: 0 4px 5px rgb\(var\(--hd-midnight-rgb\) \/ 0\.11\)/);

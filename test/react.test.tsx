@@ -136,7 +136,9 @@ test('UI primitives emit their .hd-* classes and ARIA wiring (SSR)', async () =>
   );
   assert.match(card, /<span class="hd-card-cta">More<svg width="16" height="16" viewBox="0 0 24 24"[^>]*aria-hidden="true"/);
   // A router's link component can render the link; it receives the anchor props.
-  const RouterLink = ({ href, ...p }: { href: string } & Record<string, unknown>) => <a data-router="" href={`/en${href}`} {...p} />;
+  const RouterLink = ({ href, ...p }: import('react').AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
+    <a data-router="" href={`/en${href}`} {...p} />
+  );
   assert.match(
     renderToString(
       <SeeAllLink as={RouterLink} href="/all">
