@@ -60,7 +60,14 @@
     "ThemeToggle",
     "useHexaBrand"
   ],
-  "export:native": ["HexaNativeProvider", "NATIVE_FONTS", "resolveNativeTheme", "toNumber", "useHexaNativeManifest", "useHexaNativeTheme"],
+  "export:native": [
+    "HexaNativeProvider",
+    "NATIVE_FONTS",
+    "resolveNativeTheme",
+    "toNumber",
+    "useHexaNativeManifest",
+    "useHexaNativeTheme"
+  ],
   "css-variables": [
     "--hd-accent",
     "--hd-accent-fill",
@@ -308,5 +315,35 @@
     "hd-text-display",
     "hd-textarea",
     "hd-tooltip"
+  ],
+  "export:graphics": [
+    "MOTION",
+    "MOTION_CSS",
+    "RACK",
+    "UNIT_PX",
+    "animated",
+    "blockDiagram",
+    "dimension",
+    "faceplate",
+    "holeField",
+    "leader",
+    "paint",
+    "panelHeight",
+    "rackStack",
+    "rackWall",
+    "readout",
+    "scaleEdge",
+    "spanLabel",
+    "unitFor",
+    "unitMarks",
+    "unitRange",
+    "unitSpans"
+  ],
+  "tooling": [
+    "bin:hexadata-brand-check-css",
+    "eslint:flat",
+    "eslint:rules",
+    "eslint:selectors",
+    "tailwind/layers:createLayers"
   ]
 }
