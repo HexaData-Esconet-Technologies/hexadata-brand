@@ -57,6 +57,24 @@ export const CATALOGUE = [
 <Card alt interactive>…</Card>`,
   },
   {
+    id: 'band',
+    name: 'Bands and plate (2.2.0 candidate)',
+    description:
+      'A band re-declares the roles so every component works on it: deep blue with white text in light mode, the midnight alternate surface in dark. The call-to-action band is deep blue in light and vivid cerulean with obsidian text in dark. The plate frames pictures that come on a white background, the same in both themes. Proposed, pending owner sign-off.',
+    a11y: 'White on deep blue is 5.54:1 and obsidian on cerulean 5.83:1. Never grey, midnight or cyan text on a band. Keep one band in a row and let reading sections sit on the plain ground.',
+    html: `<section class="hd-surface-alt hd-band site-demo-band">
+  <h3>Engineered in India</h3>
+  <p>Hairlines and card edges are white on the band.</p>
+  <div class="hd-cluster"><a class="hd-btn" href="#">Talk to us</a><a class="hd-btn hd-btn--secondary" href="#">Specs</a></div>
+</section>
+<section class="hd-band-cta site-demo-band">
+  <h3>Ready when you are</h3>
+  <div class="hd-cluster"><a class="hd-btn" href="#">Get a quote</a><a class="hd-btn hd-btn--secondary" href="#">Call us</a></div>
+</section>
+<div class="hd-plate site-demo-plate"><span class="hd-sr-only">A product photo on a white background goes here.</span></div>`,
+    react: null,
+  },
+  {
     id: 'alert',
     name: 'Alert',
     description: 'Status uses solid fills with Obsidian text, the only way every status colour keeps 4.5:1 in both themes.',
