@@ -56,6 +56,19 @@ await build({
   logLevel: 'warning',
 });
 
+// Command-line tools (package.json "bin"): Node only, CommonJS, no dependencies.
+await build({
+  entryPoints: [join(root, 'src/bin/hexadata-brand-check-css.ts')],
+  outfile: join(dist, 'bin/hexadata-brand-check-css.cjs'),
+  bundle: true,
+  format: 'cjs',
+  platform: 'node',
+  target: 'node20',
+  banner: { js: '#!/usr/bin/env node' },
+  legalComments: 'none',
+  logLevel: 'warning',
+});
+
 // Declarations (ESM flavour) via tsc.
 const tscBin = require.resolve('typescript/bin/tsc');
 execFileSync(process.execPath, [tscBin, '-p', join(root, tsconfig)], { stdio: 'inherit', cwd: root });
@@ -90,6 +103,9 @@ cpSync(join(root, 'src/tailwind/preset.d.cts'), join(dist, 'tailwind/preset.d.ct
 cpSync(join(root, 'src/tailwind/theme.css'), join(dist, 'tailwind/theme.css'));
 cpSync(join(root, 'src/tailwind/layers.cjs'), join(dist, 'tailwind/layers.cjs'));
 cpSync(join(root, 'src/tailwind/layers.d.cts'), join(dist, 'tailwind/layers.d.cts'));
+mkdirSync(join(dist, 'eslint'), { recursive: true });
+cpSync(join(root, 'src/eslint/index.cjs'), join(dist, 'eslint/index.cjs'));
+cpSync(join(root, 'src/eslint/index.d.cts'), join(dist, 'eslint/index.d.cts'));
 
 // Shims for resolvers that ignore package.json "exports" (old Metro < 0.79, TS node10).
 const shim = (dir, main, module, types) =>

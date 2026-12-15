@@ -34,6 +34,9 @@
   "main": "./dist/core/index.cjs",
   "module": "./dist/core/index.js",
   "types": "./dist/types/core/index.d.ts",
+  "bin": {
+    "hexadata-brand-check-css": "dist/bin/hexadata-brand-check-css.cjs"
+  },
   "typesVersions": {
     "*": {
       "react": [
@@ -53,6 +56,9 @@
       ],
       "tailwind/layers": [
         "dist/tailwind/layers.d.cts"
+      ],
+      "eslint": [
+        "dist/eslint/index.d.cts"
       ]
     }
   },
@@ -117,6 +123,10 @@
       "default": "./dist/tailwind/layers.cjs"
     },
     "./tailwind/theme.css": "./dist/tailwind/theme.css",
+    "./eslint": {
+      "types": "./dist/eslint/index.d.cts",
+      "default": "./dist/eslint/index.cjs"
+    },
     "./css": "./dist/css/hexadata.css",
     "./base.css": "./dist/css/base.css",
     "./components.css": "./dist/css/components.css",

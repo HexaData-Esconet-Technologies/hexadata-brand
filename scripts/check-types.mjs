@@ -38,7 +38,7 @@ const m: HexaManifest | undefined = r.ok ? r.manifest : undefined;
 const bad: PaletteKey = 'teal';
 ${hasReactTypes ? 'void HexaProvider; void HexaTagline; void useHexaBrand; void HexaNativeProvider; void resolveNativeTheme;' : ''}
 void ratio; void k; void m; void bad;
-${kind === 'cjs' ? "import preset = require('@hexadata/brand/tailwind');\nconst built: unknown = preset.createPreset({ extend: true }).theme.extend;\nconst named: unknown = preset.createPreset({ prefix: 'hd' }).theme.extend;\nimport layers = require('@hexadata/brand/tailwind/layers');\nconst scoped: layers.HexaLayersPlugin = layers.createLayers({ scope: 'hd-scope' });\nvoid built; void named; void scoped;" : "import preset from '@hexadata/brand/tailwind';\nconst strict: unknown = preset.theme.colors;\nvoid strict;"}
+${kind === 'cjs' ? "import preset = require('@hexadata/brand/tailwind');\nconst built: unknown = preset.createPreset({ extend: true }).theme.extend;\nconst named: unknown = preset.createPreset({ prefix: 'hd' }).theme.extend;\nimport layers = require('@hexadata/brand/tailwind/layers');\nimport brandLint = require('@hexadata/brand/eslint');\nconst lintFlat: readonly unknown[] = brandLint.flat;\nvoid lintFlat;\nconst scoped: layers.HexaLayersPlugin = layers.createLayers({ scope: 'hd-scope' });\nvoid built; void named; void scoped;" : "import preset from '@hexadata/brand/tailwind';\nconst strict: unknown = preset.theme.colors;\nvoid strict;"}
 export {};
 `;
 writeFileSync(join(tmp, 'esm.mts'), body('esm'));

@@ -24,6 +24,10 @@ const preset = createRequire(import.meta.url)(resolve(root, 'src/tailwind/preset
   theme: { colors: { hd: Record<string, string> } };
 };
 
+const tooling = createRequire(import.meta.url);
+const own = (m: object): string[] => Object.getOwnPropertyNames(m).filter((k) => !['length', 'name', 'prototype'].includes(k));
+const pkgJson = JSON.parse(read('package.json')) as { bin?: Record<string, string> };
+
 const current: Record<string, string[]> = {
   'export:core': Object.keys(core).sort(),
   'export:react': Object.keys(react).sort(),
@@ -39,6 +43,11 @@ const current: Record<string, string[]> = {
   ].sort(),
   'tailwind-v4-theme': [...new Set(matches(read('src/tailwind/theme.css'), /(--(?:color|font)-[a-z0-9-*]+)\s*:/g))].sort(),
   'tailwind-v3-colors': Object.keys(preset.theme.colors.hd).sort(),
+  tooling: [
+    ...own(tooling(resolve(root, 'src/tailwind/layers.cjs')) as object).map((k) => `tailwind/layers:${k}`),
+    ...own(tooling(resolve(root, 'src/eslint/index.cjs')) as object).map((k) => `eslint:${k}`),
+    ...Object.keys(pkgJson.bin ?? {}).map((k) => `bin:${k}`),
+  ].sort(),
 };
 
 test('public API names are never removed or renamed within a major version', () => {
