@@ -738,3 +738,186 @@
     border: 0;
   }
 }
+
+/* ==========================================================================================================================
+ * UI primitives (React wrappers in @hexadata/brand/react: SectionHead, LinkCard, CardCta, SeeAllLink, Tabs, SkeletonText,
+ * CtaBand, PageHero, ThemeToggle). Moved from the HexaData website: every value reproduces the website's computed style with
+ * the brand's own tokens (sizes are the Tailwind 3 values the website used). Layout and motion only, no new colours.
+ * ======================================================================================================================== */
+@layer hd-components {
+  /* Lead paragraph: the large intro text under a heading, at a readable measure. */
+  .hd-lead {
+    max-inline-size: 36rem;
+    font-size: var(--hd-font-size-lg);
+    line-height: var(--hd-line-height-snug);
+  }
+
+  /* ---------- Section head: eyebrow + h2 + lead ---------- */
+  .hd-section-head {
+    max-inline-size: 48rem;
+  }
+  .hd-section-head--center {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .hd-section-head--center > .hd-lead {
+    margin-inline: auto;
+  }
+
+  /* ---------- Link card: a whole-card link, pulled out on hover and focus (half the rack unit's pull: scale and shadow) ---------- */
+  .hd-link-card {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    text-decoration-line: none;
+    transition:
+      border-color var(--hd-duration-base) var(--hd-ease-standard),
+      transform var(--hd-duration-base) var(--hd-ease-standard),
+      box-shadow var(--hd-duration-base) var(--hd-ease-standard);
+  }
+  .hd-link-card--horizontal {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--hd-space-3);
+    padding: var(--hd-space-4);
+  }
+  .hd-link-card:is(:hover, :focus-visible) {
+    position: relative;
+    z-index: 2;
+    transform: scale(1.015);
+    box-shadow: 0 4px 5px rgb(var(--hd-midnight-rgb) / 0.11);
+  }
+  /* The hover edge stays cyan in dark mode too (the indicator role is vivid cerulean there). */
+  :root[data-theme='dark'] .hd-link-card:hover {
+    border-color: var(--hd-cyan);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .hd-link-card:hover {
+      border-color: var(--hd-cyan);
+    }
+  }
+  .hd-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hd-space-2);
+    margin-block-start: auto;
+    padding-block-start: var(--hd-space-5);
+    color: var(--hd-accent);
+    font-size: var(--hd-font-size-sm);
+    font-weight: var(--hd-font-weight-semibold);
+    line-height: var(--hd-line-height-normal);
+    text-decoration-line: underline;
+  }
+  /* "See all" link with an arrow: a 44 px target. Use with .hd-link. */
+  .hd-see-all {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hd-space-2);
+    min-block-size: 2.75rem;
+    font-weight: var(--hd-font-weight-semibold);
+  }
+
+  /* ---------- Tab panel (pairs with .hd-tabs) ---------- */
+  .hd-tab-panel {
+    padding-block-start: var(--hd-space-6);
+  }
+
+  /* ---------- Skeleton text: text-height bars, the last one shorter ---------- */
+  .hd-skeleton-text {
+    display: grid;
+    gap: var(--hd-space-2);
+  }
+  .hd-skeleton-text > .hd-skeleton {
+    inline-size: 100%;
+    block-size: 1rem;
+  }
+  .hd-skeleton-text > .hd-skeleton:last-child:not(:first-child) {
+    inline-size: 60%;
+  }
+
+  /* ---------- CTA band: centred closing call to action (with .hd-section .hd-surface-alt .hd-band-cta) ---------- */
+  .hd-cta-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hd-cta-band__title {
+    max-inline-size: 48rem;
+    margin-inline: auto;
+  }
+  .hd-cta-band__lead {
+    max-inline-size: 42rem;
+    margin-inline: auto;
+  }
+  .hd-cta-band__actions {
+    justify-content: center;
+    margin-block-start: var(--hd-space-6);
+  }
+
+  /* ---------- Page hero (with .hd-surface-alt .hd-band .hd-section) ---------- */
+  .hd-page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hd-page-hero__title {
+    max-inline-size: 44rem;
+  }
+  .hd-page-hero__split {
+    display: grid;
+    align-items: center;
+    gap: var(--hd-space-10);
+  }
+  .hd-page-hero__copy > .hd-lead {
+    max-inline-size: none;
+  }
+  .hd-page-hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hd-space-4);
+  }
+  .hd-page-hero__chips {
+    margin: var(--hd-space-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 40rem) {
+    .hd-page-hero__actions {
+      flex-direction: row;
+    }
+  }
+  @media (min-width: 64rem) {
+    .hd-page-hero__split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- Theme toggle icon: the moon in light mode, the sun in dark mode, chosen by CSS so it never flashes ---------- */
+  .hd-theme-toggle__sun {
+    display: none;
+  }
+  :root[data-theme='dark'] .hd-theme-toggle__moon {
+    display: none;
+  }
+  :root[data-theme='dark'] .hd-theme-toggle__sun {
+    display: inline;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .hd-theme-toggle__moon {
+      display: none;
+    }
+    :root:not([data-theme='light']) .hd-theme-toggle__sun {
+      display: inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hd-link-card {
+      transition: none;
+    }
+    .hd-link-card:is(:hover, :focus-visible) {
+      transform: none;
+    }
+  }
+}
