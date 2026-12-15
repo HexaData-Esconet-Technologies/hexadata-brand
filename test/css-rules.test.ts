@@ -61,3 +61,27 @@ test('foundations: spacing matches the Tailwind 0.25rem base; durations are vali
   assert.match(tokensCss, /prefers-reduced-motion: reduce[\s\S]*--hd-duration-base: 0ms/);
   assert.ok(Object.keys(FOUNDATIONS.shadow).length >= 3);
 });
+
+test('every .hd-* class the React components emit is defined by the brand CSS', () => {
+  const react = ['components.tsx', 'ui.tsx', 'icons.tsx', 'HexaLogo.tsx']
+    .map((f) => readFileSync(new URL(`../src/react/${f}`, import.meta.url), 'utf8'))
+    .join('\n');
+  const used = new Set<string>();
+  for (const m of react.matchAll(/['"`]([^'"`]*\bhd-[a-z0-9_-]+[^'"`]*)['"`]/g))
+    for (const c of m[1]!.matchAll(/\b(hd-[a-z0-9_-]+)(\$\{)?/g)) if (!c[2]) used.add(c[1]!); // skips template stems such as hd-logo--${size}
+  const css = Object.values(handwritten).join('\n');
+  // Defined by the website-surfaces work (docs/WEBSITE-SURFACES-PROPOSAL.md) that lands in the same release.
+  const surfaces = new Set(['hd-band', 'hd-band-cta']);
+  const missing = [...used].filter((c) => !new RegExp(`\\.${c}(?![a-z0-9_-])`).test(css) && !surfaces.has(c));
+  assert.deepEqual(missing, []);
+  assert.ok(used.has('hd-link-card') && used.has('hd-page-hero__split') && used.has('hd-theme-toggle__sun'));
+});
+
+test('UI primitives: motion stops under reduced motion and the pull shadow uses the brand midnight only', () => {
+  const css = strip(handwritten['components.css']);
+  const reduced = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n  \}/g)].map((m) => m[1]).join('\n');
+  assert.match(reduced, /\.hd-link-card \{\s*transition: none;/);
+  assert.match(reduced, /\.hd-link-card:is\(:hover, :focus-visible\) \{\s*transform: none;/);
+  assert.match(css, /\.hd-link-card:is\(:hover, :focus-visible\) \{[^}]*box-shadow: 0 4px 5px rgb\(var\(--hd-midnight-rgb\) \/ 0\.11\)/);
+  assert.match(css, /\.hd-theme-toggle__sun \{\s*display: none;/);
+});

@@ -214,7 +214,7 @@ export function ThemeToggle({
     <Button
       variant={icon ? 'ghost' : 'secondary'}
       size={icon ? undefined : 'sm'}
-      className={cx('hd-theme-toggle', icon && 'hd-btn--icon', className)}
+      className={cx(icon && 'hd-btn--icon', className)}
       aria-pressed={dark}
       aria-label={icon ? label : undefined}
       {...rest}
