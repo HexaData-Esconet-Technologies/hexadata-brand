@@ -11,6 +11,7 @@ const ENTRIES = [
   ['@hexadata/brand/react', 'src/react/index.ts'],
   ['@hexadata/brand/native', 'src/native/index.tsx'],
   ['@hexadata/brand/elements', 'src/elements/index.ts'],
+  ['@hexadata/brand/graphics', 'src/graphics/index.ts'],
 ] as const;
 
 const kindOf = (symbol: ts.Symbol): string => {

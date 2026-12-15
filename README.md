@@ -98,6 +98,7 @@ Peer dependencies are optional: `react` (for `/react`, `/native`), `react-native
 | `@hexadata/brand/native`             | React Native theme and provider                                                         |
 | `@hexadata/brand/elements`           | `<hexa-*>` web components: call `defineHexaElements()` yourself                         |
 | `@hexadata/brand/elements/auto`      | Registers the elements on import and starts the live update unless `data-hd-live="off"` |
+| `@hexadata/brand/graphics`           | "Drawn to scale" rack graphics as SVG strings (proposed; brand asset licence)           |
 | `@hexadata/brand/tailwind`           | Tailwind v3 preset                                                                      |
 | `@hexadata/brand/tailwind/theme.css` | Tailwind v4 theme                                                                       |
 | `@hexadata/brand/css`                | Colour variables and semantic roles                                                     |

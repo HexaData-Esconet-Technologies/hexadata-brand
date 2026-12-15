@@ -46,6 +46,15 @@ test('native: loads in both formats without importing react-native', async () =>
   assert.ok(!/from ["']react-native/.test(readFileSync(dist('native/index.js'), 'utf8')));
 });
 
+test('graphics: ESM and CJS builds expose the same API and draw the same SVG', async () => {
+  const esm = await import(dist('graphics/index.js'));
+  const cjs = require(distPath('graphics/index.cjs'));
+  assert.deepEqual(Object.keys(esm).sort(), Object.keys(cjs).sort());
+  const draw = (g) => g.rackStack({ width: 540, units: [2, 1], paint: g.paint('dark') });
+  assert.equal(draw(esm), draw(cjs));
+  assert.match(draw(esm), /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+});
+
 test('tailwind preset loads via require and exposes a theme', () => {
   const preset = require(distPath('tailwind/preset.cjs'));
   assert.ok(preset.theme.colors.hd.cyan.includes('<alpha-value>'));
@@ -68,7 +77,7 @@ test('CJS declarations never reference .js specifiers', () => {
 });
 
 test('self-reference shims point at real files', () => {
-  for (const d of ['react', 'native', 'tailwind']) {
+  for (const d of ['react', 'native', 'tailwind', 'graphics']) {
     const p = JSON.parse(readFileSync(new URL(`../${d}/package.json`, import.meta.url), 'utf8'));
     assert.ok(existsSync(new URL(`../${d}/${p.main}`, import.meta.url)), `${d}: ${p.main}`);
     assert.ok(existsSync(new URL(`../${d}/${p.types}`, import.meta.url)), `${d}: ${p.types}`);

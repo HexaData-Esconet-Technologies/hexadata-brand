@@ -24,6 +24,11 @@ if (hasReactTypes)
 
 const body = (kind) => `
 import { parseManifest, contrastRatio, DEFAULT_PALETTE, type HexaManifest, type PaletteKey } from '@hexadata/brand';
+import { rackStack, paint, unitSpans, type Paint, type UnitSpan } from '@hexadata/brand/graphics';
+const drawn: string = rackStack({ width: 540, units: [2, 1], paint: paint('dark'), lit: [0] });
+const ink: Paint = paint('current');
+const spans: UnitSpan[] = unitSpans([2, 1]);
+void drawn; void ink; void spans;
 ${hasReactTypes ? "import { HexaProvider, HexaTagline, useHexaBrand } from '@hexadata/brand/react';\nimport { HexaNativeProvider, resolveNativeTheme } from '@hexadata/brand/native';" : ''}
 const r = parseManifest({});
 const ratio: number = contrastRatio(DEFAULT_PALETTE.white, DEFAULT_PALETTE.obsidian);

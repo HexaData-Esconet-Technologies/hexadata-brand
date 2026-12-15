@@ -22,6 +22,7 @@ const entries = {
   react: { in: 'src/react/index.ts', banner: '"use client";' },
   native: { in: 'src/native/index.tsx', banner: undefined },
   elements: { in: 'src/elements/index.ts', banner: undefined },
+  graphics: { in: 'src/graphics/index.ts', banner: undefined },
 };
 
 for (const [name, entry] of Object.entries(entries)) {
@@ -99,5 +100,7 @@ shim('native', '../dist/native/index.cjs', '../dist/native/index.js', '../dist/t
 mkdirSync(join(root, 'elements'), { recursive: true });
 shim('elements', '../dist/elements/index.cjs', '../dist/elements/index.js', '../dist/types/elements/index.d.ts');
 shim('tailwind', '../dist/tailwind/preset.cjs', undefined, '../dist/tailwind/preset.d.cts');
+mkdirSync(join(root, 'graphics'), { recursive: true });
+shim('graphics', '../dist/graphics/index.cjs', '../dist/graphics/index.js', '../dist/types/graphics/index.d.ts');
 
 console.log('build: ok');

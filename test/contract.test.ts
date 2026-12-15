@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import * as core from '../src/core/index.ts';
 import * as react from '../src/react/index.ts';
 import * as native from '../src/native/index.tsx';
+import * as graphics from '../src/graphics/index.ts';
 
 /**
  * Names are the API; values are data. This snapshot only ever GROWS within a major version:
@@ -27,6 +28,7 @@ const current: Record<string, string[]> = {
   'export:core': Object.keys(core).sort(),
   'export:react': Object.keys(react).sort(),
   'export:native': Object.keys(native).sort(),
+  'export:graphics': Object.keys(graphics).sort(),
   'css-variables': [...new Set(matches(read('src/css/hexadata.css'), /(--hd-[a-z0-9-]+)\s*:/g))].sort(),
   'css-classes': [
     ...new Set(

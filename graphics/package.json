@@ -1,0 +1,7 @@
+{
+  "name": "@hexadata/brand/graphics",
+  "private": true,
+  "main": "../dist/graphics/index.cjs",
+  "module": "../dist/graphics/index.js",
+  "types": "../dist/types/graphics/index.d.ts"
+}
