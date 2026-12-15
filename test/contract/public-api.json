@@ -60,7 +60,14 @@
     "ThemeToggle",
     "useHexaBrand"
   ],
-  "export:native": ["HexaNativeProvider", "NATIVE_FONTS", "resolveNativeTheme", "toNumber", "useHexaNativeManifest", "useHexaNativeTheme"],
+  "export:native": [
+    "HexaNativeProvider",
+    "NATIVE_FONTS",
+    "resolveNativeTheme",
+    "toNumber",
+    "useHexaNativeManifest",
+    "useHexaNativeTheme"
+  ],
   "css-variables": [
     "--hd-accent",
     "--hd-accent-fill",
@@ -252,6 +259,8 @@
     "hd-badge--danger",
     "hd-badge--success",
     "hd-badge--warning",
+    "hd-band",
+    "hd-band-cta",
     "hd-breadcrumb",
     "hd-btn",
     "hd-btn--block",
@@ -290,6 +299,7 @@
     "hd-muted",
     "hd-nav",
     "hd-pagination",
+    "hd-plate",
     "hd-section",
     "hd-select",
     "hd-skeleton",
@@ -301,6 +311,7 @@
     "hd-surface-alt",
     "hd-switch",
     "hd-table",
+    "hd-table-scroll",
     "hd-table-wrap",
     "hd-tabs",
     "hd-tagline",
