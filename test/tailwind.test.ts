@@ -89,3 +89,65 @@ test('v3 preset: font stacks end in a generic family and include metric fallback
   assert.ok(fontFamily.display.includes('"Space Grotesk Fallback"'));
   assert.ok(fontFamily.body.includes('"Noto Sans Devanagari"'));
 });
+
+test('v3 preset: createPreset({ prefix }) namespaces every group and pairs each size with a line height', () => {
+  const preset = require('../src/tailwind/preset.cjs');
+  const ext = preset.createPreset({ prefix: 'hd' }).theme.extend;
+  assert.deepEqual(Object.keys(ext), [
+    'colors',
+    'fontFamily',
+    'borderRadius',
+    'boxShadow',
+    'fontSize',
+    'transitionDuration',
+    'transitionTimingFunction',
+    'zIndex',
+  ]);
+  assert.deepEqual(Object.keys(ext.colors), ['hd']);
+  assert.equal(ext.colors.hd.bg, 'rgb(var(--hd-bg-rgb) / <alpha-value>)');
+  assert.deepEqual(Object.keys(ext.fontFamily), ['hd-display', 'hd-body', 'hd-mono']);
+  assert.deepEqual(ext.boxShadow, { 'hd-1': 'var(--hd-shadow-1)', 'hd-2': 'var(--hd-shadow-2)', 'hd-3': 'var(--hd-shadow-3)' });
+  assert.deepEqual(ext.fontSize['hd-base'], ['var(--hd-font-size-base)', { lineHeight: 'var(--hd-line-height-normal)' }]);
+  assert.deepEqual(ext.fontSize['hd-xl'], ['var(--hd-font-size-xl)', { lineHeight: 'var(--hd-line-height-snug)' }]);
+  assert.deepEqual(ext.fontSize['hd-6xl'], ['var(--hd-font-size-6xl)', { lineHeight: 'var(--hd-line-height-tight)' }]);
+  assert.equal(ext.zIndex['hd-modal'], 'var(--hd-z-modal)');
+  assert.equal(ext.transitionTimingFunction['hd-standard'], 'var(--hd-ease-standard)');
+  for (const group of Object.values<Record<string, unknown>>(ext))
+    for (const k of Object.keys(group)) assert.ok(k === 'hd' || k.startsWith('hd-'), k);
+  assert.equal(preset.createPreset({ prefix: 'x' }).theme.extend.colors.x.cyan, ext.colors.hd.cyan);
+  assert.throws(() => preset.createPreset({ prefix: 'Bad-Prefix' }), TypeError);
+});
+
+test('v3 layers plugin: brand CSS in Tailwind layers, base scoped, resets dropped, order kept', () => {
+  const layers = require('../src/tailwind/layers.cjs');
+  const grab = (plugin: (api: Record<string, (x: unknown[]) => void>) => void) => {
+    const out: Record<string, Record<string, unknown>[]> = {};
+    plugin({
+      addBase: (x) => (out.base = x as never),
+      addComponents: (x) => (out.components = x as never),
+      addUtilities: (x) => (out.utilities = x as never),
+    });
+    return out;
+  };
+  const { base = [], components = [], utilities = [] } = grab(layers);
+  const keys = (list: Record<string, unknown>[]) => list.flatMap((o) => Object.keys(o));
+  assert.ok(keys(components).includes('.hd-btn'));
+  assert.ok(keys(utilities).some((k) => k.startsWith('.hd-sr-only')));
+  const b = keys(base);
+  assert.ok(b.includes(':where(.hd-scope)'));
+  assert.ok(
+    b.every((k) => k.startsWith(':where(') || k.startsWith('@')),
+    b.join(' | '),
+  );
+  assert.ok(!b.some((k) => /^(\*|html)/.test(k)));
+  const scopeRule = base.find((o) => ':where(.hd-scope)' in o)?.[':where(.hd-scope)'] as Record<string, string>;
+  assert.equal(scopeRule.margin, undefined);
+  assert.equal(scopeRule['min-block-size'], undefined);
+  assert.equal(scopeRule['font-family'], 'var(--hd-font-body)');
+  // order kept: the custom elements come first in components.css, the reduced-motion block after the keyframes
+  const order = keys(components);
+  assert.ok(order.indexOf('@keyframes hd-spin') < order.lastIndexOf('@media (prefers-reduced-motion: reduce)'));
+  assert.ok(JSON.stringify(grab(layers.createLayers({ scope: 'legacy-free' })).base).includes(':where(.legacy-free)'));
+  assert.throws(() => layers.createLayers({ scope: 'not a class' }), TypeError);
+  assert.equal(Object.keys(layers).length, 0, 'createLayers is non-enumerable');
+});

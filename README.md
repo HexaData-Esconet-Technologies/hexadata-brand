@@ -98,7 +98,10 @@ Peer dependencies are optional: `react` (for `/react`, `/native`), `react-native
 | `@hexadata/brand/native`             | React Native theme and provider                                                         |
 | `@hexadata/brand/elements`           | `<hexa-*>` web components: call `defineHexaElements()` yourself                         |
 | `@hexadata/brand/elements/auto`      | Registers the elements on import and starts the live update unless `data-hd-live="off"` |
+| `@hexadata/brand/graphics`           | "Drawn to scale" rack graphics as SVG strings (proposed; brand asset licence)           |
 | `@hexadata/brand/tailwind`           | Tailwind v3 preset                                                                      |
+| `@hexadata/brand/tailwind/layers`    | Tailwind v3 plugin: the brand CSS inside Tailwind's layers, base styles scoped          |
+| `@hexadata/brand/eslint`             | Brand lint rules: an eslintrc fragment, plus `.flat` for flat config                    |
 | `@hexadata/brand/tailwind/theme.css` | Tailwind v4 theme                                                                       |
 | `@hexadata/brand/css`                | Colour variables and semantic roles                                                     |
 | `@hexadata/brand/base.css`           | Base element styles                                                                     |
@@ -194,9 +197,26 @@ Also `Skeleton`, `SkeletonText`, `LoadingStatus`, `TextAreaField`, `SelectField`
 ```js
 module.exports = { presets: [require('@hexadata/brand/tailwind')] }; // strict (replaces the palette)
 // or: presets: [require('@hexadata/brand/tailwind').createPreset({ extend: true })] // keeps Tailwind defaults
+// or, beside an existing design: createPreset({ prefix: 'hd' }) // bg-hd-bg, font-hd-display, text-hd-lg, rounded-hd-md, shadow-hd-2 only
 ```
 
+With Preflight (or another unlayered reset), add `plugins: [require('@hexadata/brand/tailwind/layers')]`: it puts the brand components and utilities into Tailwind's own layers so they are not beaten by the reset, and the base styles under `:where(.hd-scope)` (`createLayers({ scope })` for another class). No dependencies; Tailwind v4 does not need it.
+
 Utilities: `bg-hd-bg text-hd-fg border-hd-border-strong bg-hd-cyan/50 font-display font-body font-mono`.
+
+### Lint and check (ESLint, stylesheets)
+
+```js
+// eslint.config.js (flat)
+import brand from '@hexadata/brand/eslint';
+export default [...brand.flat];
+// .eslintrc.js: extends: [require.resolve('@hexadata/brand/eslint')]
+// your own no-restricted-syntax replaces this one: spread brand.selectors into it
+```
+
+The rules catch raw hex, `rgb()` and `hsl()` colours, Tailwind palette classes and Tailwind's default type, radius and shadow scale in strings: they fit a Tailwind set-up with `createPreset({ prefix: 'hd' })`.
+
+Stylesheets: `npx hexadata-brand-check-css src/styles` checks `.css` files (folders are searched, `node_modules` and `dist` skipped) for raw colours (hex, `rgb()`/`hsl()` not built on a `--hd-*-rgb` variable, named `black`/`white`), font sizes below or off the type scale, line heights other than the tokens (and 0 or 1), gradients and opacity tints. Allow one line with `/* hd-allow: reason */` on it or on the line above. Exit code 0 clean, 1 problems, 2 usage error. No dependencies, no network. Do not point it at the token file (`@hexadata/brand/css`), which defines the colours.
 
 ### React Native
 

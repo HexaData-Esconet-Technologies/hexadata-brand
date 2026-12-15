@@ -44,8 +44,15 @@ export default tseslint.config(
       'test/**/*.ts',
       'test/**/*.tsx',
       'src/tailwind/preset.cjs',
+      'src/tailwind/layers.cjs',
     ],
     languageOptions: { globals: { ...globals.node, module: 'writable', require: 'readonly' } },
+  },
+  {
+    // Hand-written CommonJS tooling shipped in the package (Tailwind layers plugin, ESLint config): plain require().
+    files: ['src/**/*.cjs'],
+    languageOptions: { globals: { ...globals.node, module: 'writable', require: 'readonly' } },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {
     // Code that runs in the browser: the site's script and the Playwright page.evaluate() callbacks inside e2e tests.

@@ -57,7 +57,8 @@ const scan = (dir) => {
       continue;
     }
     if (!/\.(js|cjs|css|d\.ts|d\.cts)$/.test(name)) continue;
-    const text = readFileSync(p, 'utf8').split(brandOrigin).join('<brand-origin>');
+    // The SVG namespace is an XML identifier the graphics write into their markup, never fetched.
+    const text = readFileSync(p, 'utf8').split(brandOrigin).join('<brand-origin>').split('http://www.w3.org/2000/svg').join('<svg-ns>');
     for (const [re, label] of BANNED) if (re.test(text)) fail(`${p.replace(root + '/', '')}: contains ${label} (${re.exec(text)[0]})`);
   }
 };
@@ -109,7 +110,7 @@ try {
     }),
   );
   const allowed =
-    /^(dist\/|react\/package\.json$|native\/package\.json$|elements\/package\.json$|tailwind\/package\.json$|package\.json$|README\.md$|LICENSE$|BRAND-LICENSE\.md$|NOTICE$|SECURITY\.md$|PRIVACY\.md$|ACCESSIBILITY\.md$|CHANGELOG\.md$)/;
+    /^(dist\/|react\/package\.json$|native\/package\.json$|elements\/package\.json$|graphics\/package\.json$|tailwind\/package\.json$|package\.json$|README\.md$|LICENSE$|BRAND-LICENSE\.md$|NOTICE$|SECURITY\.md$|PRIVACY\.md$|ACCESSIBILITY\.md$|CHANGELOG\.md$)/;
   for (const f of files) if (!allowed.test(f.path)) fail(`unexpected file in tarball: ${f.path}`);
   if (size > 5_000_000) fail(`tarball is ${size} bytes (> 5 MB)`);
   console.log(`  tarball: ${files.length} files, ${(size / 1024).toFixed(1)} KB packed`);

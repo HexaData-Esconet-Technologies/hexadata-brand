@@ -21,6 +21,7 @@
     "native",
     "elements",
     "tailwind",
+    "graphics",
     "LICENSE",
     "BRAND-LICENSE.md",
     "NOTICE",
@@ -33,6 +34,9 @@
   "main": "./dist/core/index.cjs",
   "module": "./dist/core/index.js",
   "types": "./dist/types/core/index.d.ts",
+  "bin": {
+    "hexadata-brand-check-css": "dist/bin/hexadata-brand-check-css.cjs"
+  },
   "typesVersions": {
     "*": {
       "react": [
@@ -46,6 +50,15 @@
       ],
       "elements": [
         "dist/types/elements/index.d.ts"
+      ],
+      "graphics": [
+        "dist/types/graphics/index.d.ts"
+      ],
+      "tailwind/layers": [
+        "dist/tailwind/layers.d.cts"
+      ],
+      "eslint": [
+        "dist/eslint/index.d.cts"
       ]
     }
   },
@@ -91,11 +104,29 @@
       }
     },
     "./elements/auto": "./dist/elements/auto.js",
+    "./graphics": {
+      "import": {
+        "types": "./dist/types/graphics/index.d.ts",
+        "default": "./dist/graphics/index.js"
+      },
+      "require": {
+        "types": "./dist/types-cjs/graphics/index.d.cts",
+        "default": "./dist/graphics/index.cjs"
+      }
+    },
     "./tailwind": {
       "types": "./dist/tailwind/preset.d.cts",
       "default": "./dist/tailwind/preset.cjs"
     },
+    "./tailwind/layers": {
+      "types": "./dist/tailwind/layers.d.cts",
+      "default": "./dist/tailwind/layers.cjs"
+    },
     "./tailwind/theme.css": "./dist/tailwind/theme.css",
+    "./eslint": {
+      "types": "./dist/eslint/index.d.cts",
+      "default": "./dist/eslint/index.cjs"
+    },
     "./css": "./dist/css/hexadata.css",
     "./base.css": "./dist/css/base.css",
     "./components.css": "./dist/css/components.css",

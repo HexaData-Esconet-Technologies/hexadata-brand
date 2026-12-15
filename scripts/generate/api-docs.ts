@@ -11,6 +11,7 @@ const ENTRIES = [
   ['@hexadata/brand/react', 'src/react/index.ts'],
   ['@hexadata/brand/native', 'src/native/index.tsx'],
   ['@hexadata/brand/elements', 'src/elements/index.ts'],
+  ['@hexadata/brand/graphics', 'src/graphics/index.ts'],
 ] as const;
 
 const kindOf = (symbol: ts.Symbol): string => {
@@ -75,6 +76,15 @@ ${elements.map((m) => `| \`<${m[1]}>\` | \`${m[2]}\` |`).join('\n')}
 
 The theme toggle element fires a \`hexa-theme-change\` event when the theme changes.
 
-${sections.join('\n')}`,
+${sections.join('\n')}
+## Tooling
+
+| Import or command | Kind | Notes |
+| --- | --- | --- |
+| \`@hexadata/brand/tailwind\` → \`createPreset({ extend?, prefix? })\` | function | Tailwind v3 preset; \`prefix: 'hd'\` puts every group under one prefix and pairs each type size with a line height. |
+| \`@hexadata/brand/tailwind/layers\` | Tailwind v3 plugin | The brand CSS in Tailwind's layers, base styles scoped under \`:where(.hd-scope)\`; \`.createLayers({ scope })\` for another class. |
+| \`@hexadata/brand/eslint\` | ESLint config | An eslintrc fragment (\`rules\`); \`.flat\` is the flat config and \`.selectors\` the \`no-restricted-syntax\` entries. |
+| \`hexadata-brand-check-css <files or folders>\` | command | Checks stylesheets for raw colours, off-scale font sizes and line heights, gradients and opacity; \`/* hd-allow: reason */\` allows a line. Exit 0, 1 or 2. |
+`,
   );
 }
