@@ -1,6 +1,6 @@
 # Website surfaces and scripts: proposal
 
-**Status:** proposal from the HexaData website QA of 2026-12-13 and 14, updated after the website implemented it. **Nothing here is implemented in the package**, in `brand/`, in the stylesheet or in the tokens. The Brand Kit v2.1 and `docs/FOUNDATIONS-PROPOSAL.md` do not cover it, so it is not approved: the owner decides each item. It uses the palette as it is; no new colour is proposed.
+**Status:** proposal from the HexaData website QA of 2026-12-13 and 14, updated after the website implemented it. **Implemented in the 2.2.0 candidate, not approved:** A (`.hd-band`, `.hd-band-cta`), E1 (`.hd-plate`), E7 (the call-to-action band), C (a bundled Noto Sans Devanagari, see below) and the C2 type rules are in `src/css/components.css`, `src/css/base.css` and `fonts.css`, with three passing pairs documenting the band uses in `brand/contrast.json`. Owner sign-off is still required before this is merged or released. B, D and the rest of E stay proposals. The Brand Kit v2.1 and `docs/FOUNDATIONS-PROPOSAL.md` do not cover any of it. It uses the palette as it is; no new colour is proposed.
 
 ## Why
 
@@ -30,7 +30,7 @@ Considered and rejected on the website trial: a navy (midnight) band in light mo
   --hd-on-accent-fill: var(--hd-deep-blue);
   --hd-accent-fill-hover: var(--hd-midnight);
   --hd-indicator: var(--hd-white);
-  --hd-border-subtle: var(--hd-cyan); /* hairlines and card edges (decorative, 1.76:1) */
+  --hd-border-subtle: var(--hd-white); /* hairlines and card edges: 5.54:1 (cyan was 1.76:1, under the 3:1 an edge needs) */
   --hd-border-strong: var(--hd-white);
   /* the matching -rgb roles are re-declared the same way */
   background-color: var(--hd-deep-blue);
@@ -51,6 +51,8 @@ Considered and rejected on the website trial: a navy (midnight) band in light mo
 
 A call-to-action band (`.hd-band-cta`) is the same deep blue in light mode and the brand cerulean (the dark primary fill, with obsidian text, 5.83:1) in dark mode.
 
+**As implemented (2.2.0 candidate):** the light role set is declared once, as the default, and dark uses the same `prefers-color-scheme` + `data-theme` pair as the tokens. In dark `.hd-band` inherits every role from the page and paints the alternate surface. The dark `.hd-band-cta` declares a complete role set: the website left `--hd-bg` (and `--hd-bg-alt`) obsidian under obsidian text, so a card, input or badge inside the dark call to action was invisible; in the package the band, its alternate surface and its fields are cerulean with obsidian text and obsidian borders. On a band the primary button hovers to the hover fill with white text, and the outlined button fills on hover (white with deep blue text in light, obsidian with white text on the dark call to action); ghost and danger buttons keep their usual hover.
+
 Contrast (from `docs/contrast-matrix.md`; text needs 4.5, borders and focus rings 3):
 
 | Where                             | Pair                       | Ratio |
@@ -60,6 +62,7 @@ Contrast (from `docs/contrast-matrix.md`; text needs 4.5, borders and focus ring
 | Primary button, hover             | white on midnight          | 17.16 |
 | Outlined button, hover            | deep blue on white         | 5.54  |
 | Panel on the band                 | white on midnight          | 17.16 |
+| Hairlines, card edges, focus ring | white on deep blue         | 5.54  |
 | Closing call to action, dark mode | obsidian on vivid cerulean | 5.83  |
 
 Do not use on a band: grey text (2.67), midnight text (3.10), cyan text (1.76). Keep at most one band-coloured section in a row and let reading sections sit on the plain ground. Fixed elements that float over the page (rail labels, a chat launcher) must carry their own ground (a plate or a ring), because they cannot know which band is under them.
@@ -84,7 +87,9 @@ Proposed (not applied):
 - Mono stack: insert `Noto Sans Devanagari`, `Nirmala UI`, `Kohinoor Devanagari` before `Courier New`.
 - Body stack: move the three Devanagari faces ahead of the generic `system-ui`, so Devanagari text does not depend on the platform default when Inter Tight has no glyph for it. Latin text is unchanged because Inter Tight stays first.
 
-Open: the package ships no Noto Sans Devanagari file (`brand/fonts/ttf` has Inter Tight, JetBrains Mono and Space Grotesk). The website self-hosts SIL OFL copies. The owner decides whether the brand should bundle them (licence page in `brand/fonts/licenses`) or only name them. A token change also needs `revision` in `brand/content.json`, the golden file and the Figma and Adobe re-sync.
+**As implemented (2.2.0 candidate):** the package bundles the Fontsource Noto Sans Devanagari variable file (Devanagari subset, SIL OFL, licence in `brand/fonts/licenses`). `fonts.css` declares it with `size-adjust: 110%` and the Devanagari `unicode-range`, under its own name and joined to each brand family (Space Grotesk, Inter Tight, JetBrains Mono), so Devanagari in every brand stack (display included) draws with it and Latin is unchanged. **The token stacks are not changed:** the e-mail template and the platform outputs use the body stack without web fonts, and Nirmala UI and Kohinoor Devanagari carry Latin glyphs, so moving them ahead of `system-ui` would switch Latin e-mail text on Windows from Segoe UI to Nirmala UI. The token change above therefore stays a proposal.
+
+Open (before 2.2.0): the package shipped no Noto Sans Devanagari file (`brand/fonts/ttf` has Inter Tight, JetBrains Mono and Space Grotesk). The website self-hosts SIL OFL copies. The owner decides whether the brand should bundle them (licence page in `brand/fonts/licenses`) or only name them. A token change also needs `revision` in `brand/content.json`, the golden file and the Figma and Adobe re-sync.
 
 ### C2. How Noto Sans Devanagari pairs with the English fonts (measured on the website, 2026-12-13)
 
@@ -97,7 +102,7 @@ Noto Sans Devanagari is a sound structural match: like Inter Tight and Space Gro
 | Ink coverage at 400 against Inter Tight 400       | 0.225                                            | 0.275 (22% more)     |
 | Ink coverage at 500 (matches Space Grotesk 700)   | 0.278                                            | 0.304                |
 
-So at the same font size Devanagari stands about 14% shorter than the English beside it and, at the same numeric weight, is noticeably darker. Proposed rules, applied on the website: scale Devanagari by 110% (`size-adjust` on the @font-face), set Hindi headings at 500 where English headings are 700, and keep body text at 400 because thin matras need the weight to stay legible.
+So at the same font size Devanagari stands about 14% shorter than the English beside it and, at the same numeric weight, is noticeably darker. Proposed rules, applied on the website and in the 2.2.0 candidate (`:lang(hi)`, `:lang(mr)`; headings at 500, no tracking or case transform on the eyebrow and badge): scale Devanagari by 110% (`size-adjust` on the @font-face), set Hindi headings at 500 where English headings are 700, and keep body text at 400 because thin matras need the weight to stay legible.
 
 Where it does not pair: Space Grotesk is a geometric display face with some character; Noto is deliberately plain, so Hindi headlines are calmer than English ones. A geometric Devanagari (for example Poppins or Hind) would be closer in spirit, but neither is approved or shipped and the brand body stack already names Noto; this is the owner's call. JetBrains Mono has no Devanagari, so Devanagari in mono roles is proportional Noto, never monospaced.
 
@@ -123,7 +128,7 @@ Found by an automated sweep of every page in light and dark, English and Hindi, 
 6. **Chat-widget text colours.** The chat widget (a separate product) used grey `#A3B1C6` as text colour on one badge and `opacity: .4` on disabled controls. Grey is for hairlines and no opacity tints are allowed; disabled controls are now outlined with muted text. The widget's own stylesheet should follow the same two rules.
 7. **Closing call-to-action band.** Deep blue in light mode, vivid cerulean (the dark primary fill, obsidian text, 5.83:1) in dark mode. In dark mode it is the only light-filled band; the owner kept it. Documented here so it is a decision, not an accident.
 
-## Verified on the website, not yet in the package
+## Verified on the website (the package's 2.2.0 candidate reproduces it)
 
 - **Bands and plates:** implemented in the website stylesheet and checked by the automated sweep: text contrast on composite backgrounds, palette conformance (no off-palette colour except the documented exception above), overflow, overlaps, tap targets, light/dark layout parity of the header, fixed overlays over every band at every scroll position, keyboard focus and hover states. The final sweeps found no hard failures; what remains is decorative (a red "×" at 3.39:1 on the brand page) or content (small uploaded images).
 - **Devanagari pairing:** measured in a browser (section C2), applied on the website as a 110% size adjustment and weight 500 headings.
