@@ -60,7 +60,7 @@ export const CATALOGUE = [
     id: 'band',
     name: 'Bands and plate (2.2.0 candidate)',
     description:
-      'A band re-declares the roles so every component works on it: deep blue with white text in light mode, the midnight alternate surface in dark. The call-to-action band is deep blue in light and vivid cerulean with obsidian text in dark. The plate frames pictures that come on a white background, the same in both themes. Proposed, pending owner sign-off.',
+      'A band re-declares the roles so every component works on it: deep blue with white text in light mode, the midnight alternate surface in dark. The call-to-action band is deep blue in light and vivid cerulean with obsidian text in dark. The plate frames pictures that come on a white background, the same in both themes.',
     a11y: 'White on deep blue is 5.54:1 and obsidian on cerulean 5.83:1. Never grey, midnight or cyan text on a band. Keep one band in a row and let reading sections sit on the plain ground.',
     html: `<section class="hd-surface-alt hd-band site-demo-band">
   <h3>Engineered in India</h3>
