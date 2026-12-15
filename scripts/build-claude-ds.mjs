@@ -230,6 +230,7 @@ const GROUP = {
   feedback: 'Feedback',
   identity: 'Identity',
   layout: 'Layout',
+  graphics: 'Graphics (proposed)',
 };
 const pascal = (id) => id.charAt(0).toUpperCase() + id.slice(1);
 for (const c of CATALOGUE) {

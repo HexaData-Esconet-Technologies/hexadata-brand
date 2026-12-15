@@ -1,5 +1,12 @@
 // One source for every component example: rendered live on the Components page AND shown as copyable code,
 // so the documentation can never drift from the markup. Strings are authored here (trusted); they are never user input.
+// The graphics example is drawn by the BUILT package (run `npm run build` first), in currentColor so it follows the theme.
+import { paint, rackStack, scaleEdge, spanLabel, unitFor } from '../dist/graphics/index.js';
+
+const ink = paint('current');
+const rackExample = `<div class="hd-cluster">${scaleEdge({ height: 4 * unitFor(360), unit: unitFor(360), paint: ink, numbers: true })}${rackStack({ width: 360, units: [2, 1, 1], paint: ink, lit: [1] })}</div>
+<p class="hd-help">${spanLabel(4)}</p>`;
+
 export const CATALOGUE = [
   {
     id: 'button',
@@ -173,5 +180,13 @@ export const CATALOGUE = [
   <div class="hd-grid"><div class="hd-card">One</div><div class="hd-card">Two</div><div class="hd-card">Three</div></div>
 </div>`,
     react: `<Container><Stack>…</Stack></Container>`,
+  },
+  {
+    id: 'graphics',
+    name: 'Graphics: drawn to scale (proposed)',
+    description:
+      'Rack rails, faceplates, backgrounds, dimension marks, readouts and block diagrams as SVG strings from @hexadata/brand/graphics, drawn to EIA-310 dimensions. In the 2.2.0 candidate; the look awaits owner sign-off. Example: scaleEdge beside rackStack with one panel lit, and spanLabel(4).',
+    a11y: 'The drawings are decorative (aria-hidden). Put the facts they show in text as well. Status lights are off unless a panel is hovered, focused or selected.',
+    html: rackExample,
   },
 ];
