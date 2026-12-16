@@ -1,0 +1,41 @@
+name: Notify website
+# After a release is published, tells the HexaData website to check for it, so its "Brand update PR" workflow opens the
+# update PR within minutes instead of waiting for its daily run.
+#
+# It listens for the Release workflow to finish: a release created with GITHUB_TOKEN does not fire `on: release`.
+# Needs the secret WEBSITE_DISPATCH_TOKEN: a fine-grained token for the website repository only, Contents: read and write.
+# To test it without releasing, run it by hand from the Actions tab. The website opens a PR only if it is behind.
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+permissions: {}
+concurrency: { group: notify-website, cancel-in-progress: false }
+
+jobs:
+  notify:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.path == '.github/workflows/release.yml' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send brand-release to the website
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The WEBSITE_DISPATCH_TOKEN secret is not set."
+            exit 1
+          fi
+          if ! gh api --silent repos/ekant-solutions/Hexadata-website/dispatches -f event_type=brand-release; then
+            echo "::error::The website did not accept the signal. Check that WEBSITE_DISPATCH_TOKEN is valid and has Contents: read and write on ekant-solutions/Hexadata-website."
+            exit 1
+          fi
+          echo "::notice::Told the website to check for a new brand release."
