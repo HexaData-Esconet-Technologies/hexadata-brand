@@ -12,6 +12,7 @@
   <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/downloads/">Brand Kit PDF</a> &nbsp;·&nbsp;
   <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/stacks/">Stacks</a> &nbsp;·&nbsp;
   <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/components/">Components</a> &nbsp;·&nbsp;
+  <a href="ARCHITECTURE.md">How it works</a> &nbsp;·&nbsp;
   <a href="docs/README.md">Docs</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">Changelog</a> &nbsp;·&nbsp;
   <a href="SECURITY.md">Security</a> &nbsp;·&nbsp;
@@ -333,7 +334,7 @@ allowed pairing drops below its WCAG minimum or if generated files drift.
 
 ## Documents
 
-[ACCESSIBILITY.md](ACCESSIBILITY.md) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [docs/COMPLIANCE.md](docs/COMPLIANCE.md) ·
+[ARCHITECTURE.md](ARCHITECTURE.md) (how the repository works) · [ACCESSIBILITY.md](ACCESSIBILITY.md) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [docs/COMPLIANCE.md](docs/COMPLIANCE.md) ·
 [docs/API.md](docs/API.md) (every export and element) · [docs/contrast-matrix.md](docs/contrast-matrix.md) · [docs/AMENDMENT-REQUEST.md](docs/AMENDMENT-REQUEST.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ## How it is verified

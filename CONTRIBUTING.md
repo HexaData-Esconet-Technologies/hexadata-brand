@@ -2,6 +2,8 @@
 
 Thanks for helping. This repository is the **single source of truth for the HexaData brand**, so a few rules protect it. Please read [AGENTS.md](AGENTS.md) (it applies to people as much as to AI agents) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
+New here? [ARCHITECTURE.md](ARCHITECTURE.md) explains how the repository fits together on one page.
+
 ## What can be contributed
 
 | Welcome                                                                                   | Needs the brand owner first                                                                                                    |
@@ -35,6 +37,10 @@ npm run test:dist && npm run test:e2e && npm run test:site && npm run verify:rel
 ```
 
 (`npx playwright install chromium` once for the browser tests.) See [AGENTS.md](AGENTS.md) for the repo map and recipes.
+
+### Optional: code maps
+
+To explore the code as a graph, build CodeGraph with `codegraph init .` or [Graphify](https://pypi.org/project/graphifyy/) with `graphify update .`. Both take seconds and stay on your machine; do not commit `.codegraph/` or `graphify-out/`.
 
 ## Rules that CI enforces
 

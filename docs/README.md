@@ -3,6 +3,7 @@
 | Document                                                                                                                       | What                                                                                        |
 | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
 | [../README.md](../README.md)                                                                                                   | Overview, install, use                                                                      |
+| [../ARCHITECTURE.md](../ARCHITECTURE.md)                                                                                       | How the repository works, on one page                                                       |
 | [FOUNDATIONS-PROPOSAL.md](FOUNDATIONS-PROPOSAL.md)                                                                             | Approved foundations, component rules and logo rules                                        |
 | [GRAPHICS-PROPOSAL.md](GRAPHICS-PROPOSAL.md)                                                                                   | Graphic elements: `@hexadata/brand/graphics` in the 2.2.0 candidate, look pending sign-off  |
 | [WEBSITE-SURFACES-PROPOSAL.md](WEBSITE-SURFACES-PROPOSAL.md)                                                                   | Bands, plate and Devanagari fonts: 2.2.0 candidate (sign-off pending); light surfaces: open |
