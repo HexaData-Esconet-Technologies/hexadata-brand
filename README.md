@@ -352,15 +352,16 @@ Every push runs (see [`.github/workflows`](.github/workflows)):
 <details>
 <summary><b>Every workflow</b></summary>
 
-| Workflow                                                           | When                       | What                                                         |
-| ------------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------ |
-| [`ci.yml`](.github/workflows/ci.yml)                               | push to main, PR, weekly   | Generated files, types, lint, tests, package, browser checks |
-| [`platforms.yml`](.github/workflows/platforms.yml)                 | pull request, push to main | Python, Flutter, Swift and Android builds                    |
-| [`codeql.yml`](.github/workflows/codeql.yml)                       | push, pull request, weekly | Code scanning                                                |
-| [`dependency-review.yml`](.github/workflows/dependency-review.yml) | pull request               | Blocks new dependencies with high-severity advisories        |
-| [`scorecard.yml`](.github/workflows/scorecard.yml)                 | push, weekly               | OpenSSF Scorecard                                            |
-| [`pages.yml`](.github/workflows/pages.yml)                         | push to `main`, monthly    | Builds, signs and deploys the website and hosted channel     |
-| [`release.yml`](.github/workflows/release.yml)                     | `v*` tag                   | Verifies, signs, attests and publishes a release             |
+| Workflow                                                           | When                        | What                                                         |
+| ------------------------------------------------------------------ | --------------------------- | ------------------------------------------------------------ |
+| [`ci.yml`](.github/workflows/ci.yml)                               | push to main, PR, weekly    | Generated files, types, lint, tests, package, browser checks |
+| [`platforms.yml`](.github/workflows/platforms.yml)                 | pull request, push to main  | Python, Flutter, Swift and Android builds                    |
+| [`codeql.yml`](.github/workflows/codeql.yml)                       | push, pull request, weekly  | Code scanning                                                |
+| [`dependency-review.yml`](.github/workflows/dependency-review.yml) | pull request                | Blocks new dependencies with high-severity advisories        |
+| [`scorecard.yml`](.github/workflows/scorecard.yml)                 | push, weekly                | OpenSSF Scorecard                                            |
+| [`pages.yml`](.github/workflows/pages.yml)                         | push to `main`, monthly     | Builds, signs and deploys the website and hosted channel     |
+| [`release.yml`](.github/workflows/release.yml)                     | `v*` tag                    | Verifies, signs, attests and publishes a release             |
+| [`notify-website.yml`](.github/workflows/notify-website.yml)       | after a release, or by hand | Tells the HexaData website to open its brand update PR       |
 
 </details>
 

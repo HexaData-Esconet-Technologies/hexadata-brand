@@ -96,18 +96,19 @@ Build, generation and release tools. Run them through the npm scripts in `packag
 | `build.mjs`           | `--tsconfig` (default `tsconfig.build.json`)                 |
 | `check-expiry.mjs`    | `--days` (default 60)                                        |
 
-| Name                   | Where                               | Meaning                                                 |
-| ---------------------- | ----------------------------------- | ------------------------------------------------------- |
-| `HEXA_SIGNING_JWK`     | secret of the `signing` environment | Private signing key; read only by the signing scripts   |
-| `PUBLISH_NPM`          | repository variable                 | `true` switches the npm job on (environment `release`)  |
-| `PUBLISH_PYPI`         | repository variable                 | `true` switches the PyPI job on (environment `pypi`)    |
-| `GH_TOKEN`             | Pages workflow                      | Lets `restore-pinned.mjs` download release archives     |
-| `BASE_REF`             | CI                                  | Base branch for the changelog check                     |
-| `PR_AUTHOR`            | CI                                  | Pull request author for the changelog check             |
-| `PLAYWRIGHT_MODULE`    | local, optional                     | Alternative Playwright module for the browser tests     |
-| `HEXA_ALLOW_PROTECTED` | local, owner request only           | Lets the guard hook accept one edit of a protected file |
-| `CLAUDE_PROJECT_DIR`   | set by Claude Code                  | Project root used by the guard hook                     |
-| `UPDATE_GOLDEN`        | local, brand owner changes          | `1` rewrites the golden brand snapshot                  |
-| `UPDATE_CONTRACT`      | local                               | `1` rewrites the public-API snapshot                    |
-| `FLUTTER_VERSION`      | Platforms workflow                  | Pinned Flutter tag                                      |
-| `FLUTTER_COMMIT`       | Platforms workflow                  | Commit that tag must resolve to                         |
+| Name                     | Where                               | Meaning                                                                        |
+| ------------------------ | ----------------------------------- | ------------------------------------------------------------------------------ |
+| `HEXA_SIGNING_JWK`       | secret of the `signing` environment | Private signing key; read only by the signing scripts                          |
+| `WEBSITE_DISPATCH_TOKEN` | repository secret                   | Token that lets `notify-website.yml` tell the HexaData website about a release |
+| `PUBLISH_NPM`            | repository variable                 | `true` switches the npm job on (environment `release`)                         |
+| `PUBLISH_PYPI`           | repository variable                 | `true` switches the PyPI job on (environment `pypi`)                           |
+| `GH_TOKEN`               | Pages workflow                      | Lets `restore-pinned.mjs` download release archives                            |
+| `BASE_REF`               | CI                                  | Base branch for the changelog check                                            |
+| `PR_AUTHOR`              | CI                                  | Pull request author for the changelog check                                    |
+| `PLAYWRIGHT_MODULE`      | local, optional                     | Alternative Playwright module for the browser tests                            |
+| `HEXA_ALLOW_PROTECTED`   | local, owner request only           | Lets the guard hook accept one edit of a protected file                        |
+| `CLAUDE_PROJECT_DIR`     | set by Claude Code                  | Project root used by the guard hook                                            |
+| `UPDATE_GOLDEN`          | local, brand owner changes          | `1` rewrites the golden brand snapshot                                         |
+| `UPDATE_CONTRACT`        | local                               | `1` rewrites the public-API snapshot                                           |
+| `FLUTTER_VERSION`        | Platforms workflow                  | Pinned Flutter tag                                                             |
+| `FLUTTER_COMMIT`         | Platforms workflow                  | Commit that tag must resolve to                                                |
