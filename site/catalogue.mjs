@@ -113,7 +113,7 @@ export const CATALOGUE = [
   },
   {
     id: 'band',
-    name: 'Bands and plate (2.2.0 candidate)',
+    name: 'Bands and plate',
     description:
       'A band re-declares the roles so every component works on it: deep blue with white text in light mode, the midnight alternate surface in dark. The call-to-action band is deep blue in light and vivid cerulean with obsidian text in dark. The plate frames pictures that come on a white background, the same in both themes.',
     a11y: 'White on deep blue is 5.54:1 and obsidian on cerulean 5.83:1. Never grey, midnight or cyan text on a band. Keep one band in a row and let reading sections sit on the plain ground.',
@@ -251,9 +251,9 @@ export const CATALOGUE = [
   },
   {
     id: 'graphics',
-    name: 'Graphics: drawn to scale (proposed)',
+    name: 'Graphics: drawn to scale',
     description:
-      'Rack rails, faceplates, backgrounds, dimension marks, readouts and block diagrams as SVG strings from @hexadata/brand/graphics, drawn to EIA-310 dimensions. In the 2.2.0 candidate; the look awaits owner sign-off. Example: scaleEdge beside rackStack with one panel lit, and spanLabel(4).',
+      'Rack rails, faceplates, backgrounds, dimension marks, readouts and block diagrams as SVG strings from @hexadata/brand/graphics, drawn to EIA-310 dimensions. Example: scaleEdge beside rackStack with one panel lit, and spanLabel(4).',
     a11y: 'The drawings are decorative (aria-hidden). Put the facts they show in text as well. Status lights are off unless a panel is hovered, focused or selected.',
     html: rackExample,
   },

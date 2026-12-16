@@ -116,7 +116,7 @@
     color: var(--hd-fg-on-alt);
   }
 
-  /* ---------- Bands (2.2.0 candidate, docs/WEBSITE-SURFACES-PROPOSAL.md A and E7; owner sign-off pending) ----------
+  /* ---------- Bands (since 2.2.0, docs/WEBSITE-SURFACES-PROPOSAL.md A and E7) ----------
      A band re-declares the semantic roles for everything inside it, so every component works unchanged on it.
      Light (default): the brand deep blue with white text (5.54:1); hairlines, card edges and the focus ring are white
      (5.54:1); a panel (bg-alt) is midnight with a white border; the primary button is white with deep blue text (5.54:1).
@@ -315,7 +315,7 @@
     --hd-border-strong-rgb: var(--hd-obsidian-rgb);
   }
 
-  /* ---------- Plate (2.2.0 candidate, docs/WEBSITE-SURFACES-PROPOSAL.md E1; owner sign-off pending) ----------
+  /* ---------- Plate (since 2.2.0, docs/WEBSITE-SURFACES-PROPOSAL.md E1) ----------
      Photos and logos supplied on a white background sit on the same framed tile in both themes: the brand white with a
      1 px hairline, a 4 px white inset and the md radius, hard-edged. <div class="hd-plate"><img …></div> */
   .hd-plate {
@@ -639,7 +639,7 @@
   .hd-table-wrap {
     overflow-x: auto;
   }
-  /* Opt-in scroll cue (2.2.0 candidate): where the browser supports scroll-driven animation, an accent edge on the
+  /* Opt-in scroll cue (since 2.2.0): where the browser supports scroll-driven animation, an accent edge on the
      inline end says "more this way" and goes once the end is reached; when the table fits, or without support, there is
      no edge. Colour only: no gradient, no JavaScript. <div class="hd-table-wrap hd-table-scroll"> */
   .hd-table-scroll {

@@ -9,7 +9,7 @@ export const SUBSETS = {
 };
 
 /**
- * Script fonts: web-only faces for scripts the brand fonts do not draw (2.2.0 candidate). Each covers only its own
+ * Script fonts: web-only faces for scripts the brand fonts do not draw (since 2.2.0). Each covers only its own
  * script (unicode-range), so Latin text keeps the brand faces and pages without that script never download it. Noto
  * Sans Devanagari is drawn about 14% shorter than Latin at the same size (head line 0.625 em against a 0.71 to 0.73 em
  * cap height in Space Grotesk and Inter Tight), so it is scaled by 110% to sit level with the English beside it

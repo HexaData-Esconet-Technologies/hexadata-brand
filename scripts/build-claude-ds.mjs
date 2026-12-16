@@ -234,7 +234,7 @@ const GROUP = {
   feedback: 'Feedback',
   identity: 'Identity',
   layout: 'Layout',
-  graphics: 'Graphics (proposed)',
+  graphics: 'Graphics',
 };
 const pascal = (id) => id.replace(/(^|-)([a-z])/g, (_m, _d, c) => c.toUpperCase());
 for (const c of CATALOGUE) {

@@ -46,7 +46,7 @@ Send them to the HexaData Marketing owner at **marketing@hexadata.in**, the only
 - **Severability.** If any term cannot be enforced, the rest of the policy is not affected.
 - **Governing law.** This policy is governed by the laws of India. The courts at New Delhi have non-exclusive jurisdiction.
 
-Version 1.2 of this policy, last updated 2026-12-11.
+Version 1.2 of this policy, last updated 2026-12-16.
 
 <!-- public-end -->
 
@@ -72,7 +72,7 @@ Nothing in the Apache License grants any right to HexaData's trade names, tradem
 | The taglines "Supercomputing, On-demand." and "Engineered in India. Built for the World."                                                                  | `brand/content.json`, generated outputs                                                                                                         |
 | The Brand Kit documents                                                                                                                                    | `brand/kit/**`, any generated Brand Kit PDF                                                                                                     |
 | The HexaData **brand pack**: the specific colour palette, semantic roles and type selection, as the identity of HexaData                                   | `brand/tokens/**`, `brand/contrast.json`, `brand/content.json`, and the files generated from them in the **official** `@hexadata/brand` package |
-| The HexaData **graphic elements**                                                                                                                          | `src/graphics/**`, and anything drawn with it                                                                                                   |
+| The HexaData **graphic elements**                                                                                                                          | `src/graphics/**`, `dist/graphics/**`, `@hexadata/brand/graphics`, and anything drawn with it                                                   |
 
 Apps, sites and documents **built by or for HexaData / Esconet** use the official package under their internal authority.
 

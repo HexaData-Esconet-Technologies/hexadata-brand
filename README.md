@@ -99,7 +99,7 @@ Peer dependencies are optional: `react` (for `/react`, `/native`), `react-native
 | `@hexadata/brand/native`             | React Native theme and provider                                                         |
 | `@hexadata/brand/elements`           | `<hexa-*>` web components: call `defineHexaElements()` yourself                         |
 | `@hexadata/brand/elements/auto`      | Registers the elements on import and starts the live update unless `data-hd-live="off"` |
-| `@hexadata/brand/graphics`           | "Drawn to scale" rack graphics as SVG strings (proposed; brand asset licence)           |
+| `@hexadata/brand/graphics`           | "Drawn to scale" rack graphics as SVG strings (brand asset licence)                     |
 | `@hexadata/brand/tailwind`           | Tailwind v3 preset                                                                      |
 | `@hexadata/brand/tailwind/layers`    | Tailwind v3 plugin: the brand CSS inside Tailwind's layers, base styles scoped          |
 | `@hexadata/brand/eslint`             | Brand lint rules: an eslintrc fragment, plus `.flat` for flat config                    |
@@ -141,7 +141,7 @@ and can be forced with `<html data-theme="light|dark">`. **Style with roles, not
 <div class="hd-alert hd-alert--success" role="status">Saved.</div>
 ```
 
-Surfaces (2.2.0 candidate, pending owner sign-off; [docs/WEBSITE-SURFACES-PROPOSAL.md](docs/WEBSITE-SURFACES-PROPOSAL.md)): `<section class="hd-surface-alt hd-band">` is a deep-blue band in light mode and the midnight alternate surface in dark, `.hd-band-cta` a closing call to action (deep blue / vivid cerulean), `.hd-plate` frames pictures that come on a white background, `.hd-table-scroll` adds a scroll cue to a wide table. Hindi and Marathi (`<html lang="hi">`): `fonts.css` draws Devanagari with the bundled Noto Sans Devanagari at 110%, headings are set at 500 and the eyebrow and badge drop their tracking and capitals.
+Surfaces (since 2.2.0; [docs/WEBSITE-SURFACES-PROPOSAL.md](docs/WEBSITE-SURFACES-PROPOSAL.md)): `<section class="hd-surface-alt hd-band">` is a deep-blue band in light mode and the midnight alternate surface in dark, `.hd-band-cta` a closing call to action (deep blue / vivid cerulean), `.hd-plate` frames pictures that come on a white background, `.hd-table-scroll` adds a scroll cue to a wide table. Hindi and Marathi (`<html lang="hi">`): `fonts.css` draws Devanagari with the bundled Noto Sans Devanagari at 110%, headings are set at 500 and the eyebrow and badge drop their tracking and capitals.
 
 Use `base.css` / `components.css` separately if you prefer. Spacing, radius, elevation, motion and the type scale were approved by the brand owner on 2026-11-15 ([docs/FOUNDATIONS-PROPOSAL.md](docs/FOUNDATIONS-PROPOSAL.md)).
 

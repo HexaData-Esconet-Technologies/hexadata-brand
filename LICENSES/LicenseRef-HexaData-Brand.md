@@ -48,4 +48,4 @@ Send them to the HexaData Marketing owner at **marketing@hexadata.in**, the only
 - **Severability.** If any term cannot be enforced, the rest of the policy is not affected.
 - **Governing law.** This policy is governed by the laws of India. The courts at New Delhi have non-exclusive jurisdiction.
 
-Version 1.2 of this policy, last updated 2026-12-11.
+Version 1.2 of this policy, last updated 2026-12-16.

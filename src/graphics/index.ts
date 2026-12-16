@@ -3,7 +3,7 @@
  *
  * HexaData Brand Asset: not open source. All rights reserved by Esconet Technologies Limited (see BRAND-LICENSE.md).
  *
- * Public entry point `@hexadata/brand/graphics` (2.2.0 candidate). The names are frozen within the major version; the
+ * Public entry point `@hexadata/brand/graphics` (since 2.2.0). The names are frozen within the major version; the
  * look is a proposal until the owner signs it off (docs/GRAPHICS-PROPOSAL.md).
  *
  * Every builder is pure and returns an SVG string: same input, same output. Colours come from the brand tokens through

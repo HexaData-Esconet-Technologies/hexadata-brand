@@ -1,6 +1,6 @@
 # Graphic elements: "drawn to scale"
 
-**Status:** look approved for a trial by HexaData Marketing on 2026-12-11. **Implemented in the 2.2.0 candidate as `@hexadata/brand/graphics`** (ESM, CommonJS, types; the API names are frozen within the major version from then on). **The owner has not signed off the release**: it needs that sign-off before it is merged, and it is not part of the Brand Kit. The Brand Kit does not cover graphic elements, so the look stays a proposal until the owner approves it.
+**Status:** look approved for a trial by HexaData Marketing on 2026-12-11 and **signed off by the owner for 2.2.0 on 2026-12-16**. Shipped as `@hexadata/brand/graphics` (ESM, CommonJS, types; the API names are frozen within the major version). The elements are not part of the Brand Kit. Items still open are listed at the end.
 
 The elements come from one idea: HexaData builds 19-inch rack hardware, and draws it to its real dimensions (EIA-310 / IEC 60297). Code: [`src/graphics/index.ts`](../src/graphics/index.ts). Tests: `test/graphics.test.ts`. Every export is listed in [API.md](API.md).
 
@@ -74,10 +74,9 @@ Trial on the HexaData website (rails, plates, rack-mounted panels), reviewed 202
 
 Applied in the package: lights are off unless `lit`; `unitSpans` and `unitRange` number units from the bottom; `spanLabel` writes the label of a span and `dimension` refuses an empty label; `scaleEdge` and `holeField` share the 8 px mark; `paint('current')` and the seamless `rackWall()` tile give one-colour mask tiles that serve both themes.
 
-## Open before release
+## Still open
 
-0. Owner sign-off of the 2.2.0 candidate, including the brand licence covering the built copies (`dist/graphics/**`) as well as `src/graphics/**`.
 1. A hardware engineer checks the faceplates.
-2. Licence: settled on 2026-12-11. The elements and the code that draws them are HexaData Brand Assets (`BRAND-LICENSE.md`, `REUSE.toml`), not open source. The Brand Kit PDF needs its licence pages rebuilt before release.
+2. Licence: settled on 2026-12-11. The elements and the code that draws them are HexaData Brand Assets (`BRAND-LICENSE.md`, `REUSE.toml`), not open source.
 3. The four-week trial on live posts confirms or changes the set.
-4. Done in the candidate: package export and catalogue. Still open: hosted channel, Brand Kit page and a visual version.
+4. Done in 2.2.0: package export and catalogue. Still open: hosted channel, Brand Kit page and a visual version.

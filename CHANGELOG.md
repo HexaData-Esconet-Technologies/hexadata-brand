@@ -2,7 +2,7 @@
 
 ## 2.2.0 (2026-12-16)
 
-Visual release. Adds what the HexaData website had built for itself, so every product uses one copy. No existing colour, font, token value or public name changes. Prepared as a release candidate: the owner signs off the new looks and the licence change before it is merged and tagged.
+Visual release. Adds what the HexaData website had built for itself, so every product uses one copy. No existing colour, font, token value or public name changes. The brand owner signed off the new looks and the licence change on 2026-12-16.
 
 - Surfaces: `.hd-band` (deep blue in light mode, the midnight surface in dark) and `.hd-band-cta` (deep blue in light, cerulean in dark) re-declare the semantic roles for everything inside them. `.hd-plate` frames pictures that come on a white background. `.hd-table-scroll` marks a table that scrolls sideways.
 - Devanagari: Noto Sans Devanagari (SIL OFL 1.1) ships with the web fonts, scaled to 110% and limited to the Devanagari range, so Hindi draws with it in every brand stack and Latin text is unchanged. Headings in Hindi and Marathi are weight 500. Token values are unchanged.
