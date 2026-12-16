@@ -28,3 +28,5 @@ platforms/email/template.html
 figma/sync-payload.json
 adobe/sync-payload.json
 claude-ds-out
+.codegraph
+graphify-out
