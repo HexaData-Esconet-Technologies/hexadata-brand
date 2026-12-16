@@ -44,7 +44,7 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 
 **Claude Design System (artifact).** After ANY change that touches brand values, logos, fonts, components or the site catalogue: `npm run build && npm run build:logos && node scripts/build-claude-ds.mjs`, publish `claude-ds-out/project` to the artifact in `claude-design-system/STATE.json`, `npm run claude-ds:record`, commit. CI runs `claude-ds:check`. Changed logos also need re-upload (see `claude-design-system/README.md`).
 
-**Replace a logo.** Owner supplies the file -> overwrite the file in `brand/logo/source/` keeping the id -> `npm run logo:measure` -> review `logo.json` diff -> `npm run build:logos` -> build:pdf, Figma re-sync -> checks. Vector masters (v2.1) follow the same path; ids never change.
+**Replace a logo.** Owner supplies the file -> overwrite the file in `brand/logo/source/` keeping the id -> `npm run logo:measure` -> review `logo.json` diff -> `npm run build:logos` -> build:pdf, Figma re-sync -> checks. Vector masters, when the owner supplies them, follow the same path; ids never change.
 
 **Replace a font.** Same with `brand/fonts/ttf/` + `npm run font:measure`; check the licence (SIL OFL) and that PostScript names still match `NATIVE_FONTS`.
 
