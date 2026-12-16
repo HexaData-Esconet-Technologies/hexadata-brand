@@ -27,7 +27,7 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 
 ## Hard rules (never break)
 
-1. **Never invent, infer or "improve" a brand value** (colour, font, tagline, logo, spacing). Source order: `brand/` > `brand/kit/HexaData-Brand-Kit-v1.0.pdf` > nothing. If a value is not there, stop and ask a human. Foundations, component rules and logo rules were approved by the owner on 2026-11-15; anything new that Brand Kit v1.0 and `docs/FOUNDATIONS-PROPOSAL.md` do not cover is NOT approved: propose it, do not ship it as official.
+1. **Never invent, infer or "improve" a brand value** (colour, font, tagline, logo, spacing). Source order: `brand/` > `brand/kit/HexaData-Brand-Kit-v1.0.pdf` > nothing. If a value is not there, stop and ask a human. Foundations, component rules and logo rules were approved by the owner on 2026-11-15, and the 2.2.0 additions (bands, plate, Devanagari font, UI components, graphic elements) on 2026-12-16; anything new that Brand Kit v1.0 and `docs/FOUNDATIONS-PROPOSAL.md` do not cover is NOT approved: propose it, do not ship it as official.
 2. **Never hand-edit a file whose first lines say `GENERATED FILE`.** Edit `brand/` (or the emitter), then `npm run generate`. The guard hook blocks it.
 3. **Never rename or remove a public name** (CSS variable, class, export, element tag, hosted path, manifest key, logo id) without a major version bump. `test/contract/public-api.json` only grows within a major.
 4. **Never touch signing keys** (`*.jwk`, `*.pem`, `*.key`, `~/.hexadata-brand-secrets`): never read, print, paste, commit or regenerate them. `brand/keys.json` holds PUBLIC keys only and changes only with the brand owner. The channel is signed in CI by the owner's `HEXA_SIGNING_JWK` secret.
@@ -44,7 +44,7 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 
 **Claude Design System (artifact).** After ANY change that touches brand values, logos, fonts, components or the site catalogue: `npm run build && npm run build:logos && node scripts/build-claude-ds.mjs`, publish `claude-ds-out/project` to the artifact in `claude-design-system/STATE.json`, `npm run claude-ds:record`, commit. CI runs `claude-ds:check`. Changed logos also need re-upload (see `claude-design-system/README.md`).
 
-**Replace a logo.** Owner supplies the file -> overwrite the file in `brand/logo/source/` keeping the id -> `npm run logo:measure` -> review `logo.json` diff -> `npm run build:logos` -> build:pdf, Figma re-sync -> checks. Vector masters (v2.1) follow the same path; ids never change.
+**Replace a logo.** Owner supplies the file -> overwrite the file in `brand/logo/source/` keeping the id -> `npm run logo:measure` -> review `logo.json` diff -> `npm run build:logos` -> build:pdf, Figma re-sync -> checks. Vector masters, when the owner supplies them, follow the same path; ids never change.
 
 **Replace a font.** Same with `brand/fonts/ttf/` + `npm run font:measure`; check the licence (SIL OFL) and that PostScript names still match `NATIVE_FONTS`.
 

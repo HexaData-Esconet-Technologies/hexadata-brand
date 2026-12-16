@@ -1,6 +1,6 @@
 {
   "name": "@hexadata/brand",
-  "version": "2.1.9",
+  "version": "2.2.0",
   "description": "HexaData brand system (colour, type, logos, taglines, foundations, components) for web, React, React Native and Tailwind, generated from one source of truth. No runtime dependencies and no browser storage; live brand updates from the brand origin are on by default and can be turned off.",
   "license": "Apache-2.0 AND OFL-1.1 AND LicenseRef-HexaData-Brand",
   "author": "HexaData (Esconet Technologies Limited)",
@@ -21,6 +21,7 @@
     "native",
     "elements",
     "tailwind",
+    "graphics",
     "LICENSE",
     "BRAND-LICENSE.md",
     "NOTICE",
@@ -33,6 +34,9 @@
   "main": "./dist/core/index.cjs",
   "module": "./dist/core/index.js",
   "types": "./dist/types/core/index.d.ts",
+  "bin": {
+    "hexadata-brand-check-css": "dist/bin/hexadata-brand-check-css.cjs"
+  },
   "typesVersions": {
     "*": {
       "react": [
@@ -46,6 +50,15 @@
       ],
       "elements": [
         "dist/types/elements/index.d.ts"
+      ],
+      "graphics": [
+        "dist/types/graphics/index.d.ts"
+      ],
+      "tailwind/layers": [
+        "dist/tailwind/layers.d.cts"
+      ],
+      "eslint": [
+        "dist/eslint/index.d.cts"
       ]
     }
   },
@@ -91,11 +104,29 @@
       }
     },
     "./elements/auto": "./dist/elements/auto.js",
+    "./graphics": {
+      "import": {
+        "types": "./dist/types/graphics/index.d.ts",
+        "default": "./dist/graphics/index.js"
+      },
+      "require": {
+        "types": "./dist/types-cjs/graphics/index.d.cts",
+        "default": "./dist/graphics/index.cjs"
+      }
+    },
     "./tailwind": {
       "types": "./dist/tailwind/preset.d.cts",
       "default": "./dist/tailwind/preset.cjs"
     },
+    "./tailwind/layers": {
+      "types": "./dist/tailwind/layers.d.cts",
+      "default": "./dist/tailwind/layers.cjs"
+    },
     "./tailwind/theme.css": "./dist/tailwind/theme.css",
+    "./eslint": {
+      "types": "./dist/eslint/index.d.cts",
+      "default": "./dist/eslint/index.cjs"
+    },
     "./css": "./dist/css/hexadata.css",
     "./base.css": "./dist/css/base.css",
     "./components.css": "./dist/css/components.css",
@@ -130,6 +161,7 @@
     "@eslint/js": "^10.0.1",
     "@fontsource-variable/inter-tight": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/noto-sans-devanagari": "^5.3.2",
     "@fontsource-variable/space-grotesk": "^5.3.1",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
@@ -137,6 +169,7 @@
     "esbuild": "^0.28.0",
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "ffmpeg-static": "^5.3.0",
     "globals": "^17.15.0",
     "pdf-lib": "^1.17.1",
     "playwright": "^1.65.2",
@@ -169,6 +202,7 @@
     "test:e2e": "node test/e2e/run.mjs",
     "manifest": "node scripts/manifest-tool.mjs",
     "build:logos": "node scripts/build-logos.mjs",
+    "build:motion": "tsx scripts/build-motion.mjs",
     "logo:check": "node scripts/logo-tool.mjs check",
     "logo:measure": "node scripts/logo-tool.mjs measure",
     "font:check": "node scripts/font-tool.mjs check",

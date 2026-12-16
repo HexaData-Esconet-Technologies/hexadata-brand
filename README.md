@@ -12,6 +12,7 @@
   <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/downloads/">Brand Kit PDF</a> &nbsp;·&nbsp;
   <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/stacks/">Stacks</a> &nbsp;·&nbsp;
   <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/components/">Components</a> &nbsp;·&nbsp;
+  <a href="ARCHITECTURE.md">How it works</a> &nbsp;·&nbsp;
   <a href="docs/README.md">Docs</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">Changelog</a> &nbsp;·&nbsp;
   <a href="SECURITY.md">Security</a> &nbsp;·&nbsp;
@@ -42,7 +43,7 @@
   <b>One source, generated everywhere, updated everywhere.</b>
 </p>
 
-> **Status:** <!-- hd:begin status -->v2.1.9 is released ([release notes](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/tag/v2.1.9)).<!-- hd:end status --> npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
+> **Status:** <!-- hd:begin status -->v2.2.0 is released ([release notes](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/tag/v2.2.0)).<!-- hd:end status --> npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
 
 ## Contents
 
@@ -69,7 +70,7 @@
 
 - **The software** (generators, CSS, React, React Native, web components, tests) is **Apache-2.0**. Anyone may use it, including to build a design system for **their own** brand: see [docs/USE-FOR-YOUR-OWN-BRAND.md](docs/USE-FOR-YOUR-OWN-BRAND.md).
 - **The HexaData brand assets** (name, logos, taglines, Brand Kit, the HexaData brand pack) are **trademarks and proprietary material of Esconet Technologies Limited**, not open source. Allowed and forbidden uses are in [BRAND-LICENSE.md](BRAND-LICENSE.md).
-- **The fonts** (Space Grotesk, Inter Tight, JetBrains Mono) are under the SIL Open Font License 1.1.
+- **The fonts** (Space Grotesk, Inter Tight, JetBrains Mono, and Noto Sans Devanagari for Devanagari text on the web) are under the SIL Open Font License 1.1.
 
 ## Install
 
@@ -77,7 +78,7 @@
 
 ```bash
 npm install @hexadata/brand        # only after npm publishing is switched on (not published yet)
-npm install https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/download/v2.1.9/hexadata-brand-2.1.9.tgz   # current release
+npm install https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/download/v2.2.0/hexadata-brand-2.2.0.tgz   # current release
 ```
 
 <!-- hd:end install -->
@@ -98,7 +99,10 @@ Peer dependencies are optional: `react` (for `/react`, `/native`), `react-native
 | `@hexadata/brand/native`             | React Native theme and provider                                                         |
 | `@hexadata/brand/elements`           | `<hexa-*>` web components: call `defineHexaElements()` yourself                         |
 | `@hexadata/brand/elements/auto`      | Registers the elements on import and starts the live update unless `data-hd-live="off"` |
+| `@hexadata/brand/graphics`           | "Drawn to scale" rack graphics as SVG strings (brand asset licence)                     |
 | `@hexadata/brand/tailwind`           | Tailwind v3 preset                                                                      |
+| `@hexadata/brand/tailwind/layers`    | Tailwind v3 plugin: the brand CSS inside Tailwind's layers, base styles scoped          |
+| `@hexadata/brand/eslint`             | Brand lint rules: an eslintrc fragment, plus `.flat` for flat config                    |
 | `@hexadata/brand/tailwind/theme.css` | Tailwind v4 theme                                                                       |
 | `@hexadata/brand/css`                | Colour variables and semantic roles                                                     |
 | `@hexadata/brand/base.css`           | Base element styles                                                                     |
@@ -137,6 +141,8 @@ and can be forced with `<html data-theme="light|dark">`. **Style with roles, not
 <div class="hd-alert hd-alert--success" role="status">Saved.</div>
 ```
 
+Surfaces (since 2.2.0; [docs/WEBSITE-SURFACES-PROPOSAL.md](docs/WEBSITE-SURFACES-PROPOSAL.md)): `<section class="hd-surface-alt hd-band">` is a deep-blue band in light mode and the midnight alternate surface in dark, `.hd-band-cta` a closing call to action (deep blue / vivid cerulean), `.hd-plate` frames pictures that come on a white background, `.hd-table-scroll` adds a scroll cue to a wide table. Hindi and Marathi (`<html lang="hi">`): `fonts.css` draws Devanagari with the bundled Noto Sans Devanagari at 110%, headings are set at 500 and the eyebrow and badge drop their tracking and capitals.
+
 Use `base.css` / `components.css` separately if you prefer. Spacing, radius, elevation, motion and the type scale were approved by the brand owner on 2026-11-15 ([docs/FOUNDATIONS-PROPOSAL.md](docs/FOUNDATIONS-PROPOSAL.md)).
 
 ### Logo
@@ -167,6 +173,16 @@ export default function Layout({ children }) {
 
 The `react` entry ships with `"use client"` as its first statement (verified in CI).
 
+UI primitives (thin wrappers over the `.hd-*` classes in `components.css`; no framework imports, so links, labels and translated text are props):
+
+```tsx
+import { SectionHead, LinkCard, CardCta, SeeAllLink, PageHero, CtaBand, Tabs, Dialog, Icon } from '@hexadata/brand/react';
+<LinkCard href="/ai" as={Link}><h3>AI training</h3><CardCta>Explore</CardCta></LinkCard> {/* as: any router link component */}
+<ThemeToggle appearance="icon" label={t('theme')} onThemeChange={(theme) => remember(theme)} /> {/* the package stores nothing */}
+```
+
+Also `Skeleton`, `SkeletonText`, `LoadingStatus`, `TextAreaField`, `SelectField` and the `ICON_NAMES` glyph set. See [docs/API.md](docs/API.md) and the Components page of the website.
+
 ### Tailwind
 
 **v4** (`app.css`):
@@ -182,9 +198,26 @@ The `react` entry ships with `"use client"` as its first statement (verified in 
 ```js
 module.exports = { presets: [require('@hexadata/brand/tailwind')] }; // strict (replaces the palette)
 // or: presets: [require('@hexadata/brand/tailwind').createPreset({ extend: true })] // keeps Tailwind defaults
+// or, beside an existing design: createPreset({ prefix: 'hd' }) // bg-hd-bg, font-hd-display, text-hd-lg, rounded-hd-md, shadow-hd-2 only
 ```
 
+With Preflight (or another unlayered reset), add `plugins: [require('@hexadata/brand/tailwind/layers')]`: it puts the brand components and utilities into Tailwind's own layers so they are not beaten by the reset, and the base styles under `:where(.hd-scope)` (`createLayers({ scope })` for another class). No dependencies; Tailwind v4 does not need it.
+
 Utilities: `bg-hd-bg text-hd-fg border-hd-border-strong bg-hd-cyan/50 font-display font-body font-mono`.
+
+### Lint and check (ESLint, stylesheets)
+
+```js
+// eslint.config.js (flat)
+import brand from '@hexadata/brand/eslint';
+export default [...brand.flat];
+// .eslintrc.js: extends: [require.resolve('@hexadata/brand/eslint')]
+// your own no-restricted-syntax replaces this one: spread brand.selectors into it
+```
+
+The rules catch raw hex, `rgb()` and `hsl()` colours, Tailwind palette classes and Tailwind's default type, radius and shadow scale in strings: they fit a Tailwind set-up with `createPreset({ prefix: 'hd' })`.
+
+Stylesheets: `npx hexadata-brand-check-css src/styles` checks `.css` files (folders are searched, `node_modules` and `dist` skipped) for raw colours (hex, `rgb()`/`hsl()` not built on a `--hd-*-rgb` variable, named `black`/`white`), font sizes below or off the type scale, line heights other than the tokens (and 0 or 1), gradients and opacity tints. Allow one line with `/* hd-allow: reason */` on it or on the line above. Exit code 0 clean, 1 problems, 2 usage error. No dependencies, no network. Do not point it at the token file (`@hexadata/brand/css`), which defines the colours.
 
 ### React Native
 
@@ -225,8 +258,8 @@ Your own manifest instead of the brand channel: `<HexaProvider remote={{ url, ke
 
 ```html
 <script
-  src="https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.9/js/hexadata.js"
-  integrity="sha384-…the value of js/hexadata.js in /2.1.9/integrity.json"
+  src="https://hexadata-esconet-technologies.github.io/hexadata-brand/2.2.0/js/hexadata.js"
+  integrity="sha384-…the value of js/hexadata.js in /2.2.0/integrity.json"
   crossorigin="anonymous"
 ></script>
 ```
@@ -258,7 +291,7 @@ Nothing here needs `unsafe-inline`, `unsafe-eval` or inline scripts. Self-hosted
 default-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'
 ```
 
-To use the hosted channel add `connect-src https://hexadata-esconet-technologies.github.io; img-src 'self' https://hexadata-esconet-technologies.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path <!-- hd:begin csp -->(`https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.9/`)<!-- hd:end csp -->, never to the whole origin.
+To use the hosted channel add `connect-src https://hexadata-esconet-technologies.github.io; img-src 'self' https://hexadata-esconet-technologies.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path <!-- hd:begin csp -->(`https://hexadata-esconet-technologies.github.io/hexadata-brand/2.2.0/`)<!-- hd:end csp -->, never to the whole origin.
 
 ### Operating keys and manifests
 
@@ -276,7 +309,7 @@ The production key is a protected CI secret (environment `signing`) with an offl
 ```bash
 npm run build && npm run build:fonts && npm run build:logos
 npm run build:channel                 # the hosted /v2/ + /<version>/ files (signed when HEXA_SIGNING_JWK is set)
-npm run build:pdf                     # brand/kit/HexaData-Brand-Kit-v2.1.pdf, rendered from the site (commit it)
+npm run build:pdf                     # brand/kit/HexaData-Brand-Kit-v2.2.pdf, rendered from the site (commit it)
 npm run build:site -- --base /        # site-out/ for local preview
 npm run preview                       # http://127.0.0.1:4173/
 npm run test:site                     # axe (light+dark), links, console, phone width
@@ -301,7 +334,7 @@ allowed pairing drops below its WCAG minimum or if generated files drift.
 
 ## Documents
 
-[ACCESSIBILITY.md](ACCESSIBILITY.md) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [docs/COMPLIANCE.md](docs/COMPLIANCE.md) ·
+[ARCHITECTURE.md](ARCHITECTURE.md) (how the repository works) · [ACCESSIBILITY.md](ACCESSIBILITY.md) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [docs/COMPLIANCE.md](docs/COMPLIANCE.md) ·
 [docs/API.md](docs/API.md) (every export and element) · [docs/contrast-matrix.md](docs/contrast-matrix.md) · [docs/AMENDMENT-REQUEST.md](docs/AMENDMENT-REQUEST.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ## How it is verified

@@ -12,6 +12,7 @@
 | `schema.test.ts`, `remote.test.ts`, `live.test.ts`                              | The signed live manifest                                  |
 | `logo.test.ts`, `fonts.test.ts`                                                 | Masters match their recorded fingerprints                 |
 | `platforms.test.ts`, `adobe.test.ts`                                            | Platform and Adobe outputs                                |
+| `graphics.test.ts`, `eslint-config.test.ts`, `check-css.test.ts`                | Graphics, the ESLint config and the CSS check             |
 | `licensing.test.ts`                                                             | The software and brand licence split                      |
 | `docs.test.ts`, `drift.test.ts`, `changelog.test.ts`                            | Documentation stays true                                  |
 | `guard.test.ts`                                                                 | The agent guard hook                                      |

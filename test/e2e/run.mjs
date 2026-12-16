@@ -21,7 +21,7 @@ const sign = async (obj) => {
 };
 const manifest = {
   schemaVersion: 1,
-  revision: 2,
+  revision: 3,
   issuedAt: '2026-11-13T00:00:00Z',
   tokens: { palette: { cyan: '#009AB4' }, taglines: { primary: 'Signed update applied.' } },
 };
@@ -96,6 +96,12 @@ const server = createServer((req, res) => {
       res.statusCode = 404;
       return res.end();
     }
+  }
+  if (path === '/ui') {
+    res.setHeader('content-type', 'text/html');
+    return res.end(
+      '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ui</title><link rel="stylesheet" href="/all.css"></head><body><div id="root"></div><script src="/demo.js"></script></body></html>',
+    );
   }
   if (path === '/gallery') {
     res.setHeader('content-type', 'text/html');
@@ -368,6 +374,103 @@ for (const scheme of ['light', 'dark']) {
       return out;
     });
     assert.deepEqual(bad, []);
+    await ctx.close();
+  });
+}
+
+async function openUi(opts = {}) {
+  const ctx = await browser.newContext({ colorScheme: opts.colorScheme ?? 'light', reducedMotion: opts.reducedMotion ?? 'no-preference' });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('console', (m) => {
+    if (m.type() === 'error' || /Content Security Policy/i.test(m.text())) errors.push(m.text());
+  });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(`${origin}/ui?mode=ui`);
+  await page.waitForFunction(() => window.__rendered === true);
+  return { ctx, page, errors };
+}
+
+await check('react ThemeToggle: hydrates without mismatch, icon follows the theme by CSS, reports the switch, stores nothing', async () => {
+  const { ctx, page, errors } = await openUi({ colorScheme: 'dark' });
+  const toggle = page.locator('#tt');
+  await page.waitForFunction(() => document.getElementById('tt').getAttribute('aria-pressed') === 'true');
+  assert.equal(await page.locator('#tt .hd-theme-toggle__sun').isVisible(), true);
+  assert.equal(await page.locator('#tt .hd-theme-toggle__moon').isVisible(), false);
+  await toggle.click();
+  assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-theme')), 'light');
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+  assert.equal(await page.locator('#tt .hd-theme-toggle__moon').isVisible(), true);
+  assert.deepEqual(await page.evaluate(() => [window.__themes, window.__events]), [['light'], ['light']]);
+  // a data-theme change made elsewhere is mirrored
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+  await page.waitForFunction(() => document.getElementById('tt').getAttribute('aria-pressed') === 'true');
+  assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length), 0);
+  assert.deepEqual(await page.evaluate(() => window.__recoverable), []);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+await check('react Tabs: one tab stop, arrows wrap, Home/End, panels follow selection', async () => {
+  const { ctx, page, errors } = await openUi();
+  const state = () =>
+    page.evaluate(() => ({
+      selected: [...document.querySelectorAll('[role="tab"]')].map((t) => t.getAttribute('aria-selected')),
+      tabindex: [...document.querySelectorAll('[role="tab"]')].map((t) => t.tabIndex),
+      focused: document.activeElement?.textContent,
+      visible: [...document.querySelectorAll('[role="tabpanel"]')].filter((p) => !p.hidden).map((p) => p.textContent),
+    }));
+  await page.locator('[role="tab"]').first().focus();
+  assert.deepEqual(await state(), { selected: ['true', 'false', 'false'], tabindex: [0, -1, -1], focused: 'One', visible: ['Panel one'] });
+  await page.keyboard.press('ArrowRight');
+  assert.deepEqual((await state()).visible, ['Panel two']);
+  assert.equal((await state()).focused, 'Two');
+  await page.keyboard.press('End');
+  assert.equal((await state()).focused, 'Three');
+  await page.keyboard.press('ArrowRight');
+  assert.equal((await state()).focused, 'One');
+  await page.keyboard.press('ArrowLeft');
+  assert.deepEqual((await state()).selected, ['false', 'false', 'true']);
+  await page.keyboard.press('Home');
+  assert.deepEqual((await state()).tabindex, [0, -1, -1]);
+  const panel = await page.evaluate(() => getComputedStyle(document.querySelector('[role="tabpanel"]:not([hidden])')).paddingTop);
+  assert.equal(panel, '24px');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+await check('react Dialog: modal with Esc, backdrop click and button close; focus returns to the opener', async () => {
+  const { ctx, page, errors } = await openUi();
+  await page.click('#open');
+  assert.equal(await page.evaluate(() => document.querySelector('dialog').open), true);
+  assert.equal(await page.evaluate(() => document.querySelector('dialog').matches(':modal')), true);
+  assert.equal(await page.evaluate(() => document.querySelector('dialog').contains(document.activeElement)), true);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(() => document.querySelector('dialog').open), false);
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'open');
+  await page.click('#open');
+  await page.mouse.click(3, 3); // the backdrop
+  assert.equal(await page.evaluate(() => document.querySelector('dialog').open), false);
+  await page.click('#open');
+  await page.click('#close');
+  assert.equal(await page.evaluate(() => document.querySelector('dialog').open), false);
+  assert.ok((await page.evaluate(() => window.__closes)) >= 2);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+for (const reducedMotion of ['no-preference', 'reduce']) {
+  await check(`react LinkCard: pulled out on hover and focus (${reducedMotion})`, async () => {
+    const { ctx, page } = await openUi({ reducedMotion });
+    await page.hover('#lc');
+    await page.waitForTimeout(400); // past the 200 ms transition
+    const s = await page.evaluate(() => {
+      const c = getComputedStyle(document.getElementById('lc'));
+      return [c.transform, c.boxShadow, c.display, c.flexDirection, c.textDecorationLine];
+    });
+    assert.equal(s[0], reducedMotion === 'reduce' ? 'none' : 'matrix(1.015, 0, 0, 1.015, 0, 0)');
+    assert.match(s[1], /rgba\(4, 15, 73, 0\.11\) 0px 4px 5px 0px/);
+    assert.deepEqual(s.slice(2), ['flex', 'column', 'none']);
     await ctx.close();
   });
 }

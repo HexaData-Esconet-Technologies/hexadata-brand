@@ -27,6 +27,8 @@ Until approved, the package follows **rules instead of new colours**: muted text
 Margins are thin (4.51–4.58). If approved, nudge each ≥ 0.1 darker for rounding/rendering safety. These tokens are valid **on white only** (≈2.2:1 on the grey background) and would be added to
 `brand/` (tokens + `contrast.json`) with their pairs, after which the generator, CI matrix and remote guard pick them up automatically.
 
+Related, separate proposal: surfaces, bands and Devanagari stacks are in [WEBSITE-SURFACES-PROPOSAL.md](WEBSITE-SURFACES-PROPOSAL.md).
+
 ## Decision requested
 
 ☐ Approve Grey Ink · ☐ Approve accent on-light variants · ☐ Approve Deep Blue on-dark · ☐ Keep rule-based approach only

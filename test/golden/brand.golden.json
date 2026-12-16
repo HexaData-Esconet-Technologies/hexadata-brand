@@ -22,12 +22,27 @@
   "fonts": {
     "display": {
       "family": "Space Grotesk",
-      "weights": [400, 500, 600, 700],
-      "stack": ["Helvetica Neue", "Arial", "system-ui", "sans-serif"]
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "stack": [
+        "Helvetica Neue",
+        "Arial",
+        "system-ui",
+        "sans-serif"
+      ]
     },
     "body": {
       "family": "Inter Tight",
-      "weights": [400, 500, 600, 700],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
       "stack": [
         "system-ui",
         "-apple-system",
@@ -43,8 +58,22 @@
     },
     "mono": {
       "family": "JetBrains Mono",
-      "weights": [400, 500, 600, 700],
-      "stack": ["ui-monospace", "SF Mono", "Menlo", "Cascadia Mono", "Liberation Mono", "Consolas", "Courier New", "monospace"]
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "stack": [
+        "ui-monospace",
+        "SF Mono",
+        "Menlo",
+        "Cascadia Mono",
+        "Liberation Mono",
+        "Consolas",
+        "Courier New",
+        "monospace"
+      ]
     }
   },
   "semantic": {

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.2.0 (2026-12-16)
+
+Visual release. Adds what the HexaData website had built for itself, so every product uses one copy. No existing colour, font, token value or public name changes. The brand owner signed off the new looks and the licence change on 2026-12-16.
+
+- Surfaces: `.hd-band` (deep blue in light mode, the midnight surface in dark) and `.hd-band-cta` (deep blue in light, cerulean in dark) re-declare the semantic roles for everything inside them. `.hd-plate` frames pictures that come on a white background. `.hd-table-scroll` marks a table that scrolls sideways.
+- Devanagari: Noto Sans Devanagari (SIL OFL 1.1) ships with the web fonts, scaled to 110% and limited to the Devanagari range, so Hindi draws with it in every brand stack and Latin text is unchanged. Headings in Hindi and Marathi are weight 500. Token values are unchanged.
+- React: `SectionHead`, `LinkCard`, `CardCta`, `SeeAllLink`, `Dialog`, `Tabs`, skeleton components, `CtaBand`, `PageHero`, a typed `Icon` set, `TextAreaField` and `SelectField`, each a thin wrapper over new `.hd-*` classes.
+- React: `ThemeToggle` renders the same on the server and the client, takes `onThemeChange` and dispatches `hexa-theme-change`; `Spinner` without a label is decorative.
+- Graphics: new entry point `@hexadata/brand/graphics` with the "drawn to scale" elements (scale edge, rack faceplates, hole field, dimension and leader marks, readout, unit marks, rack wall, block diagram) and three motions.
+- Tooling: `createPreset({ prefix })` in `@hexadata/brand/tailwind`, the `@hexadata/brand/tailwind/layers` plugin, the `@hexadata/brand/eslint` brand rules and the `hexadata-brand-check-css` command.
+- Docs: the graphics and website-surfaces proposals record what is in this release and what stays open (a light alternate surface, the Devanagari token change).
+- Licence: the graphic elements and `src/graphics/**` are HexaData Brand Assets, not open source (brand licence policy 1.2).
+- Brand Kit v2.2 (revision 3).
+
 ## 2.1.9 (2026-12-09)
 
 Chore release: no change to any brand value, colour, shape or component style.

@@ -10,6 +10,7 @@ dist/
 *.key
 channel-out/
 site-out/
+motion-out/
 claude-ds-out/
 __pycache__/
 *.pyc

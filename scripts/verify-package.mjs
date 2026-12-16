@@ -57,7 +57,8 @@ const scan = (dir) => {
       continue;
     }
     if (!/\.(js|cjs|css|d\.ts|d\.cts)$/.test(name)) continue;
-    const text = readFileSync(p, 'utf8').split(brandOrigin).join('<brand-origin>');
+    // The SVG namespace is an XML identifier the graphics write into their markup, never fetched.
+    const text = readFileSync(p, 'utf8').split(brandOrigin).join('<brand-origin>').split('http://www.w3.org/2000/svg').join('<svg-ns>');
     for (const [re, label] of BANNED) if (re.test(text)) fail(`${p.replace(root + '/', '')}: contains ${label} (${re.exec(text)[0]})`);
   }
 };
@@ -74,11 +75,14 @@ if (strict) {
   const woff = existsSync(join(root, 'dist/css/fonts'))
     ? readdirSync(join(root, 'dist/css/fonts')).filter((f) => f.endsWith('.woff2'))
     : [];
-  if (woff.length !== 6) fail(`expected 6 woff2 files, found ${woff.length}`);
-  for (const slug of ['space-grotesk', 'inter-tight', 'jetbrains-mono'])
+  if (woff.length !== 7) fail(`expected 7 woff2 files (3 brand faces x latin/latin-ext + Devanagari), found ${woff.length}`);
+  for (const slug of ['space-grotesk', 'inter-tight', 'jetbrains-mono', 'noto-sans-devanagari'])
     if (!existsSync(join(root, `dist/licenses/${slug}-OFL.txt`))) fail(`missing OFL licence for ${slug}`);
   const css = existsSync(join(root, 'dist/css/fonts.css')) ? readFileSync(join(root, 'dist/css/fonts.css'), 'utf8') : '';
-  if ((css.match(/@font-face/g) ?? []).length !== 6) fail('fonts.css should declare 6 @font-face rules');
+  if ((css.match(/@font-face/g) ?? []).length !== 10)
+    fail(
+      'fonts.css should declare 10 @font-face rules (6 brand, plus Noto Sans Devanagari under its own name and joined to the 3 brand families)',
+    );
   const ttf = existsSync(join(root, 'dist/fonts/ttf')) ? readdirSync(join(root, 'dist/fonts/ttf')).filter((f) => f.endsWith('.ttf')) : [];
   if (ttf.length !== 12) fail(`expected 12 static ttf files, found ${ttf.length}`);
   for (const f of [
@@ -106,7 +110,7 @@ try {
     }),
   );
   const allowed =
-    /^(dist\/|react\/package\.json$|native\/package\.json$|elements\/package\.json$|tailwind\/package\.json$|package\.json$|README\.md$|LICENSE$|BRAND-LICENSE\.md$|NOTICE$|SECURITY\.md$|PRIVACY\.md$|ACCESSIBILITY\.md$|CHANGELOG\.md$)/;
+    /^(dist\/|react\/package\.json$|native\/package\.json$|elements\/package\.json$|graphics\/package\.json$|tailwind\/package\.json$|package\.json$|README\.md$|LICENSE$|BRAND-LICENSE\.md$|NOTICE$|SECURITY\.md$|PRIVACY\.md$|ACCESSIBILITY\.md$|CHANGELOG\.md$)/;
   for (const f of files) if (!allowed.test(f.path)) fail(`unexpected file in tarball: ${f.path}`);
   if (size > 5_000_000) fail(`tarball is ${size} bytes (> 5 MB)`);
   console.log(`  tarball: ${files.length} files, ${(size / 1024).toFixed(1)} KB packed`);

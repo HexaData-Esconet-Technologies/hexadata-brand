@@ -14,6 +14,7 @@ native/package.json
 tailwind/package.json
 .github/workflows
 elements/package.json
+graphics/package.json
 test/contract/public-api.json
 test/golden/brand.golden.json
 src/core/logo.ts
@@ -27,3 +28,5 @@ platforms/email/template.html
 figma/sync-payload.json
 adobe/sync-payload.json
 claude-ds-out
+.codegraph
+graphify-out

@@ -46,10 +46,38 @@ test('native: loads in both formats without importing react-native', async () =>
   assert.ok(!/from ["']react-native/.test(readFileSync(dist('native/index.js'), 'utf8')));
 });
 
+test('graphics: ESM and CJS builds expose the same API and draw the same SVG', async () => {
+  const esm = await import(dist('graphics/index.js'));
+  const cjs = require(distPath('graphics/index.cjs'));
+  assert.deepEqual(Object.keys(esm).sort(), Object.keys(cjs).sort());
+  const draw = (g) => g.rackStack({ width: 540, units: [2, 1], paint: g.paint('dark') });
+  assert.equal(draw(esm), draw(cjs));
+  assert.match(draw(esm), /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+});
+
 test('tailwind preset loads via require and exposes a theme', () => {
   const preset = require(distPath('tailwind/preset.cjs'));
   assert.ok(preset.theme.colors.hd.cyan.includes('<alpha-value>'));
   assert.equal(typeof preset.createPreset, 'function');
+});
+
+test('tooling: layers plugin, ESLint config and the CSS check run from dist', async () => {
+  const layers = require(distPath('tailwind/layers.cjs'));
+  const got = {};
+  layers({ addBase: (x) => (got.base = x), addComponents: (x) => (got.components = x), addUtilities: (x) => (got.utilities = x) });
+  assert.ok(got.base.length && got.components.length && got.utilities.length);
+  const lint = require(distPath('eslint/index.cjs'));
+  assert.deepEqual(Object.keys(lint), ['rules']);
+  assert.equal(lint.flat[0].rules, lint.rules);
+  const { spawnSync } = await import('node:child_process');
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  const bin = fileURLToPath(new URL(`../${pkg.bin['hexadata-brand-check-css']}`, import.meta.url));
+  assert.match(readFileSync(bin, 'utf8'), /^#!\/usr\/bin\/env node\n/);
+  const clean = spawnSync(process.execPath, [bin, distPath('css/base.css')], { encoding: 'utf8' });
+  assert.equal(clean.status, 0, clean.stdout + clean.stderr);
+  const dirty = spawnSync(process.execPath, [bin, distPath('css/hexadata.css')], { encoding: 'utf8' });
+  assert.equal(dirty.status, 1);
+  assert.equal(spawnSync(process.execPath, [bin], { encoding: 'utf8' }).status, 2);
 });
 
 test('CSS artefacts exist and contain no URLs', () => {
@@ -68,7 +96,7 @@ test('CJS declarations never reference .js specifiers', () => {
 });
 
 test('self-reference shims point at real files', () => {
-  for (const d of ['react', 'native', 'tailwind']) {
+  for (const d of ['react', 'native', 'tailwind', 'graphics']) {
     const p = JSON.parse(readFileSync(new URL(`../${d}/package.json`, import.meta.url), 'utf8'));
     assert.ok(existsSync(new URL(`../${d}/${p.main}`, import.meta.url)), `${d}: ${p.main}`);
     assert.ok(existsSync(new URL(`../${d}/${p.types}`, import.meta.url)), `${d}: ${p.types}`);

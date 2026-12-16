@@ -26,6 +26,7 @@ test('BRAND-LICENSE.md names every protected asset location and the reuse guide 
     'dist/logo/**',
     'brand/kit/**',
     'brand/tokens/**',
+    'src/graphics/**',
     'brand/content.json',
     'Supercomputing, On-demand.',
     'Engineered in India. Built for the World.',

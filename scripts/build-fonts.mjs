@@ -6,7 +6,16 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BRAND_FONTS, FALLBACK_BASES, computeOverrides, fallbackFaceCss, fontFaceCss, shapeError } from './lib/fonts.mjs';
+import {
+  BRAND_FONTS,
+  FALLBACK_BASES,
+  SCRIPT_FONTS,
+  computeOverrides,
+  fallbackFaceCss,
+  fontFaceCss,
+  scriptFacesCss,
+  shapeError,
+} from './lib/fonts.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(root, 'package.json'));
@@ -39,6 +48,29 @@ for (const f of BRAND_FONTS) {
   }
   // The OFL text supplied with the official TTFs is authoritative for both the WOFF2 and the TTF builds.
   cpSync(join(root, `brand/fonts/licenses/${f.slug}-OFL.txt`), join(root, `dist/licenses/${f.slug}-OFL.txt`));
+}
+// Script fonts (web only, no TTF): the WOFF2 is pinned by package-lock.json like the brand faces, and the licence kept in
+// brand/fonts/licenses must be the one published with that exact file.
+const lf = (s) => s.split(String.fromCharCode(13, 10)).join(String.fromCharCode(10));
+for (const f of SCRIPT_FONTS) {
+  let pkgDir;
+  try {
+    pkgDir = dirname(require.resolve(`@fontsource-variable/${f.slug}/package.json`));
+  } catch {
+    die(`@fontsource-variable/${f.slug} is not installed. Run npm ci.`);
+  }
+  for (const subset of f.subsets) {
+    const file = `${f.slug}-${subset}-wght-normal.woff2`;
+    const src = join(pkgDir, 'files', file);
+    if (!existsSync(src)) die(`${src} not found (fontsource file layout changed?)`);
+    cpSync(src, join(out, 'fonts', file));
+    copied.push(file);
+    fontsCss += `\n${scriptFacesCss(f, file, subset)}`;
+  }
+  const licence = join(root, `brand/fonts/licenses/${f.slug}-OFL.txt`);
+  if (lf(readFileSync(licence, 'utf8')) !== lf(readFileSync(join(pkgDir, 'LICENSE'), 'utf8')))
+    die(`${licence} differs from the LICENSE published with @fontsource-variable/${f.slug}`);
+  cpSync(licence, join(root, `dist/licenses/${f.slug}-OFL.txt`));
 }
 // Static TTFs (unmodified, hash-checked by font-tool) for React Native, Flutter, iOS/Android, Office and print.
 execFileSync(process.execPath, [join(root, 'scripts/font-tool.mjs'), 'check'], { stdio: 'inherit' });

@@ -116,6 +116,219 @@
     color: var(--hd-fg-on-alt);
   }
 
+  /* ---------- Bands (since 2.2.0, docs/WEBSITE-SURFACES-PROPOSAL.md A and E7) ----------
+     A band re-declares the semantic roles for everything inside it, so every component works unchanged on it.
+     Light (default): the brand deep blue with white text (5.54:1); hairlines, card edges and the focus ring are white
+     (5.54:1); a panel (bg-alt) is midnight with a white border; the primary button is white with deep blue text (5.54:1).
+     Never grey (2.67), midnight (3.10) or cyan (1.76) text on it. Use with the surface class:
+     <section class="hd-surface-alt hd-band">. Dark: .hd-band is the alternate surface (midnight on obsidian) and
+     changes nothing else; .hd-band-cta (the closing call to action) is vivid cerulean with obsidian text (5.83:1),
+     where the alternate surface is the band itself, separated by the obsidian border. */
+  .hd-band,
+  .hd-band-cta {
+    --hd-bg: var(--hd-deep-blue);
+    --hd-bg-rgb: var(--hd-deep-blue-rgb);
+    --hd-bg-alt: var(--hd-midnight);
+    --hd-bg-alt-rgb: var(--hd-midnight-rgb);
+    --hd-fg: var(--hd-white);
+    --hd-fg-rgb: var(--hd-white-rgb);
+    --hd-fg-strong: var(--hd-white);
+    --hd-fg-strong-rgb: var(--hd-white-rgb);
+    --hd-fg-muted: var(--hd-white);
+    --hd-fg-muted-rgb: var(--hd-white-rgb);
+    --hd-fg-on-alt: var(--hd-white);
+    --hd-fg-on-alt-rgb: var(--hd-white-rgb);
+    --hd-accent: var(--hd-white);
+    --hd-accent-rgb: var(--hd-white-rgb);
+    --hd-accent-fill: var(--hd-white);
+    --hd-accent-fill-rgb: var(--hd-white-rgb);
+    --hd-on-accent-fill: var(--hd-deep-blue);
+    --hd-on-accent-fill-rgb: var(--hd-deep-blue-rgb);
+    --hd-accent-fill-hover: var(--hd-midnight);
+    --hd-accent-fill-hover-rgb: var(--hd-midnight-rgb);
+    --hd-indicator: var(--hd-white);
+    --hd-indicator-rgb: var(--hd-white-rgb);
+    --hd-border-subtle: var(--hd-white);
+    --hd-border-subtle-rgb: var(--hd-white-rgb);
+    --hd-border-strong: var(--hd-white);
+    --hd-border-strong-rgb: var(--hd-white-rgb);
+    background-color: var(--hd-bg);
+    color: var(--hd-fg);
+  }
+  /* The primary button's hover would keep its on-fill text (deep blue on midnight, 3.10:1), so on a band it is white on
+     the hover fill (17.16:1 on midnight). The outlined button fills on hover: white with deep blue text in light,
+     obsidian with white text on the dark call to action (15.87:1). */
+  .hd-band
+    .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)),
+  .hd-band-cta
+    .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)) {
+    background-color: var(--hd-accent-fill-hover);
+    border-color: var(--hd-accent-fill-hover);
+    color: var(--hd-white);
+  }
+  .hd-band .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])),
+  .hd-band-cta .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])) {
+    background-color: var(--hd-accent-fill);
+    border-color: var(--hd-accent-fill);
+    color: var(--hd-on-accent-fill);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .hd-band {
+      --hd-bg: inherit;
+      --hd-bg-rgb: inherit;
+      --hd-bg-alt: inherit;
+      --hd-bg-alt-rgb: inherit;
+      --hd-fg: inherit;
+      --hd-fg-rgb: inherit;
+      --hd-fg-strong: inherit;
+      --hd-fg-strong-rgb: inherit;
+      --hd-fg-muted: inherit;
+      --hd-fg-muted-rgb: inherit;
+      --hd-fg-on-alt: inherit;
+      --hd-fg-on-alt-rgb: inherit;
+      --hd-accent: inherit;
+      --hd-accent-rgb: inherit;
+      --hd-accent-fill: inherit;
+      --hd-accent-fill-rgb: inherit;
+      --hd-on-accent-fill: inherit;
+      --hd-on-accent-fill-rgb: inherit;
+      --hd-accent-fill-hover: inherit;
+      --hd-accent-fill-hover-rgb: inherit;
+      --hd-indicator: inherit;
+      --hd-indicator-rgb: inherit;
+      --hd-border-subtle: inherit;
+      --hd-border-subtle-rgb: inherit;
+      --hd-border-strong: inherit;
+      --hd-border-strong-rgb: inherit;
+      background-color: var(--hd-bg-alt);
+      color: var(--hd-fg-on-alt);
+    }
+    :root:not([data-theme='light'])
+      .hd-band
+      .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)) {
+      background-color: var(--hd-accent-fill-hover);
+      border-color: transparent;
+      color: var(--hd-on-accent-fill);
+    }
+    :root:not([data-theme='light']) .hd-band .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])) {
+      background-color: transparent;
+      border-color: var(--hd-accent);
+      color: var(--hd-accent);
+    }
+    :root:not([data-theme='light']) .hd-band-cta {
+      --hd-bg: var(--hd-vivid-cerulean);
+      --hd-bg-rgb: var(--hd-vivid-cerulean-rgb);
+      --hd-bg-alt: var(--hd-vivid-cerulean);
+      --hd-bg-alt-rgb: var(--hd-vivid-cerulean-rgb);
+      --hd-fg: var(--hd-obsidian);
+      --hd-fg-rgb: var(--hd-obsidian-rgb);
+      --hd-fg-strong: var(--hd-obsidian);
+      --hd-fg-strong-rgb: var(--hd-obsidian-rgb);
+      --hd-fg-muted: var(--hd-obsidian);
+      --hd-fg-muted-rgb: var(--hd-obsidian-rgb);
+      --hd-fg-on-alt: var(--hd-obsidian);
+      --hd-fg-on-alt-rgb: var(--hd-obsidian-rgb);
+      --hd-accent: var(--hd-obsidian);
+      --hd-accent-rgb: var(--hd-obsidian-rgb);
+      --hd-accent-fill: var(--hd-obsidian);
+      --hd-accent-fill-rgb: var(--hd-obsidian-rgb);
+      --hd-on-accent-fill: var(--hd-white);
+      --hd-on-accent-fill-rgb: var(--hd-white-rgb);
+      --hd-accent-fill-hover: var(--hd-midnight);
+      --hd-accent-fill-hover-rgb: var(--hd-midnight-rgb);
+      --hd-indicator: var(--hd-obsidian);
+      --hd-indicator-rgb: var(--hd-obsidian-rgb);
+      --hd-border-subtle: var(--hd-obsidian);
+      --hd-border-subtle-rgb: var(--hd-obsidian-rgb);
+      --hd-border-strong: var(--hd-obsidian);
+      --hd-border-strong-rgb: var(--hd-obsidian-rgb);
+    }
+  }
+  :root[data-theme='dark'] .hd-band {
+    --hd-bg: inherit;
+    --hd-bg-rgb: inherit;
+    --hd-bg-alt: inherit;
+    --hd-bg-alt-rgb: inherit;
+    --hd-fg: inherit;
+    --hd-fg-rgb: inherit;
+    --hd-fg-strong: inherit;
+    --hd-fg-strong-rgb: inherit;
+    --hd-fg-muted: inherit;
+    --hd-fg-muted-rgb: inherit;
+    --hd-fg-on-alt: inherit;
+    --hd-fg-on-alt-rgb: inherit;
+    --hd-accent: inherit;
+    --hd-accent-rgb: inherit;
+    --hd-accent-fill: inherit;
+    --hd-accent-fill-rgb: inherit;
+    --hd-on-accent-fill: inherit;
+    --hd-on-accent-fill-rgb: inherit;
+    --hd-accent-fill-hover: inherit;
+    --hd-accent-fill-hover-rgb: inherit;
+    --hd-indicator: inherit;
+    --hd-indicator-rgb: inherit;
+    --hd-border-subtle: inherit;
+    --hd-border-subtle-rgb: inherit;
+    --hd-border-strong: inherit;
+    --hd-border-strong-rgb: inherit;
+    background-color: var(--hd-bg-alt);
+    color: var(--hd-fg-on-alt);
+  }
+  :root[data-theme='dark']
+    .hd-band
+    .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)) {
+    background-color: var(--hd-accent-fill-hover);
+    border-color: transparent;
+    color: var(--hd-on-accent-fill);
+  }
+  :root[data-theme='dark'] .hd-band .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])) {
+    background-color: transparent;
+    border-color: var(--hd-accent);
+    color: var(--hd-accent);
+  }
+  :root[data-theme='dark'] .hd-band-cta {
+    --hd-bg: var(--hd-vivid-cerulean);
+    --hd-bg-rgb: var(--hd-vivid-cerulean-rgb);
+    --hd-bg-alt: var(--hd-vivid-cerulean);
+    --hd-bg-alt-rgb: var(--hd-vivid-cerulean-rgb);
+    --hd-fg: var(--hd-obsidian);
+    --hd-fg-rgb: var(--hd-obsidian-rgb);
+    --hd-fg-strong: var(--hd-obsidian);
+    --hd-fg-strong-rgb: var(--hd-obsidian-rgb);
+    --hd-fg-muted: var(--hd-obsidian);
+    --hd-fg-muted-rgb: var(--hd-obsidian-rgb);
+    --hd-fg-on-alt: var(--hd-obsidian);
+    --hd-fg-on-alt-rgb: var(--hd-obsidian-rgb);
+    --hd-accent: var(--hd-obsidian);
+    --hd-accent-rgb: var(--hd-obsidian-rgb);
+    --hd-accent-fill: var(--hd-obsidian);
+    --hd-accent-fill-rgb: var(--hd-obsidian-rgb);
+    --hd-on-accent-fill: var(--hd-white);
+    --hd-on-accent-fill-rgb: var(--hd-white-rgb);
+    --hd-accent-fill-hover: var(--hd-midnight);
+    --hd-accent-fill-hover-rgb: var(--hd-midnight-rgb);
+    --hd-indicator: var(--hd-obsidian);
+    --hd-indicator-rgb: var(--hd-obsidian-rgb);
+    --hd-border-subtle: var(--hd-obsidian);
+    --hd-border-subtle-rgb: var(--hd-obsidian-rgb);
+    --hd-border-strong: var(--hd-obsidian);
+    --hd-border-strong-rgb: var(--hd-obsidian-rgb);
+  }
+
+  /* ---------- Plate (since 2.2.0, docs/WEBSITE-SURFACES-PROPOSAL.md E1) ----------
+     Photos and logos supplied on a white background sit on the same framed tile in both themes: the brand white with a
+     1 px hairline, a 4 px white inset and the md radius, hard-edged. <div class="hd-plate"><img …></div> */
+  .hd-plate {
+    overflow: hidden;
+    border: 1px solid var(--hd-border-subtle);
+    border-radius: var(--hd-radius-md);
+    background-color: var(--hd-white);
+    box-shadow: inset 0 0 0 4px var(--hd-white);
+  }
+  .hd-plate > img {
+    object-fit: contain;
+  }
+
   /* ---------- Button ---------- */
   .hd-btn {
     display: inline-flex;
@@ -426,6 +639,28 @@
   .hd-table-wrap {
     overflow-x: auto;
   }
+  /* Opt-in scroll cue (since 2.2.0): where the browser supports scroll-driven animation, an accent edge on the
+     inline end says "more this way" and goes once the end is reached; when the table fits, or without support, there is
+     no edge. Colour only: no gradient, no JavaScript. <div class="hd-table-wrap hd-table-scroll"> */
+  .hd-table-scroll {
+    overflow-x: auto;
+  }
+  @keyframes hd-more-inline {
+    0%,
+    96% {
+      border-inline-end-color: var(--hd-accent);
+    }
+    100% {
+      border-inline-end-color: transparent;
+    }
+  }
+  @supports (animation-timeline: scroll(self inline)) {
+    .hd-table-scroll {
+      border-inline-end: 3px solid transparent;
+      animation: hd-more-inline linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
   .hd-table {
     inline-size: 100%;
     border-collapse: collapse;
@@ -634,6 +869,12 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
+  /* Devanagari (Hindi, Marathi): tracking breaks matras and conjuncts, and the script has no case. */
+  .hd-eyebrow:is(:lang(hi), :lang(mr)),
+  .hd-badge:is(:lang(hi), :lang(mr)) {
+    letter-spacing: normal;
+    text-transform: none;
+  }
 
   /* ---------- Header / Nav / Footer ---------- */
   .hd-header {
@@ -736,5 +977,188 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
+  }
+}
+
+/* ==========================================================================================================================
+ * UI primitives (React wrappers in @hexadata/brand/react: SectionHead, LinkCard, CardCta, SeeAllLink, Tabs, SkeletonText,
+ * CtaBand, PageHero, ThemeToggle). Moved from the HexaData website: every value reproduces the website's computed style with
+ * the brand's own tokens (sizes are the Tailwind 3 values the website used). Layout and motion only, no new colours.
+ * ======================================================================================================================== */
+@layer hd-components {
+  /* Lead paragraph: the large intro text under a heading, at a readable measure. */
+  .hd-lead {
+    max-inline-size: 36rem;
+    font-size: var(--hd-font-size-lg);
+    line-height: var(--hd-line-height-snug);
+  }
+
+  /* ---------- Section head: eyebrow + h2 + lead ---------- */
+  .hd-section-head {
+    max-inline-size: 48rem;
+  }
+  .hd-section-head--center {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .hd-section-head--center > .hd-lead {
+    margin-inline: auto;
+  }
+
+  /* ---------- Link card: a whole-card link, pulled out on hover and focus (half the rack unit's pull: scale and shadow) ---------- */
+  .hd-link-card {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    text-decoration-line: none;
+    transition:
+      border-color var(--hd-duration-base) var(--hd-ease-standard),
+      transform var(--hd-duration-base) var(--hd-ease-standard),
+      box-shadow var(--hd-duration-base) var(--hd-ease-standard);
+  }
+  .hd-link-card--horizontal {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--hd-space-3);
+    padding: var(--hd-space-4);
+  }
+  .hd-link-card:is(:hover, :focus-visible) {
+    position: relative;
+    z-index: 2;
+    transform: scale(1.015);
+    box-shadow: 0 4px 5px rgb(var(--hd-midnight-rgb) / 0.11);
+  }
+  /* The hover edge stays cyan in dark mode too (the indicator role is vivid cerulean there). */
+  :root[data-theme='dark'] .hd-link-card:hover {
+    border-color: var(--hd-cyan);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .hd-link-card:hover {
+      border-color: var(--hd-cyan);
+    }
+  }
+  .hd-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hd-space-2);
+    margin-block-start: auto;
+    padding-block-start: var(--hd-space-5);
+    color: var(--hd-accent);
+    font-size: var(--hd-font-size-sm);
+    font-weight: var(--hd-font-weight-semibold);
+    line-height: var(--hd-line-height-normal);
+    text-decoration-line: underline;
+  }
+  /* "See all" link with an arrow: a 44 px target. Use with .hd-link. */
+  .hd-see-all {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hd-space-2);
+    min-block-size: 2.75rem;
+    font-weight: var(--hd-font-weight-semibold);
+  }
+
+  /* ---------- Tab panel (pairs with .hd-tabs) ---------- */
+  .hd-tab-panel {
+    padding-block-start: var(--hd-space-6);
+  }
+
+  /* ---------- Skeleton text: text-height bars, the last one shorter ---------- */
+  .hd-skeleton-text {
+    display: grid;
+    gap: var(--hd-space-2);
+  }
+  .hd-skeleton-text > .hd-skeleton {
+    inline-size: 100%;
+    block-size: 1rem;
+  }
+  .hd-skeleton-text > .hd-skeleton:last-child:not(:first-child) {
+    inline-size: 60%;
+  }
+
+  /* ---------- CTA band: centred closing call to action (with .hd-section .hd-surface-alt .hd-band-cta) ---------- */
+  .hd-cta-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hd-cta-band__title {
+    max-inline-size: 48rem;
+    margin-inline: auto;
+  }
+  .hd-cta-band__lead {
+    max-inline-size: 42rem;
+    margin-inline: auto;
+  }
+  .hd-cta-band__actions {
+    justify-content: center;
+    margin-block-start: var(--hd-space-6);
+  }
+
+  /* ---------- Page hero (with .hd-surface-alt .hd-band .hd-section) ---------- */
+  .hd-page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hd-page-hero__title {
+    max-inline-size: 44rem;
+  }
+  .hd-page-hero__split {
+    display: grid;
+    align-items: center;
+    gap: var(--hd-space-10);
+  }
+  .hd-page-hero__copy > .hd-lead {
+    max-inline-size: none;
+  }
+  .hd-page-hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hd-space-4);
+  }
+  .hd-page-hero__chips {
+    margin: var(--hd-space-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 40rem) {
+    .hd-page-hero__actions {
+      flex-direction: row;
+    }
+  }
+  @media (min-width: 64rem) {
+    .hd-page-hero__split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- Theme toggle icon: the moon in light mode, the sun in dark mode, chosen by CSS so it never flashes ---------- */
+  .hd-theme-toggle__sun {
+    display: none;
+  }
+  :root[data-theme='dark'] .hd-theme-toggle__moon {
+    display: none;
+  }
+  :root[data-theme='dark'] .hd-theme-toggle__sun {
+    display: inline;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .hd-theme-toggle__moon {
+      display: none;
+    }
+    :root:not([data-theme='light']) .hd-theme-toggle__sun {
+      display: inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hd-link-card {
+      transition: none;
+    }
+    .hd-link-card:is(:hover, :focus-visible) {
+      transform: none;
+    }
   }
 }

@@ -17,7 +17,7 @@ async function makeKey(kid: string) {
 
 const manifest = (over: Record<string, unknown> = {}) => ({
   schemaVersion: 1,
-  revision: 2,
+  revision: 3,
   issuedAt: '2026-11-13T00:00:00Z',
   tokens: { palette: { cyan: '#009AB4' }, taglines: { primary: 'Updated tagline.' } },
   ...over,
@@ -53,7 +53,7 @@ test('happy path: signed manifest is verified, parsed and returned', async () =>
   const r = await run({ keys: [key.trusted], fetch: async () => jsonResponse(env) });
   assert.ok(r.ok, JSON.stringify(r));
   if (r.ok) {
-    assert.equal(r.manifest.revision, 2);
+    assert.equal(r.manifest.revision, 3);
     assert.equal(r.manifest.tokens.palette.cyan, '#009AB4');
     assert.equal(r.manifest.tokens.taglines.primary, 'Updated tagline.');
   }

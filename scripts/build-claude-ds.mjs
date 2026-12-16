@@ -12,6 +12,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const out = resolve(root, args.includes('--out') ? args[args.indexOf('--out') + 1] : 'claude-ds-out');
 const core = await import(pathToFileURL(join(root, 'dist/core/index.js')).href);
+const { ICON_NAMES } = await import(pathToFileURL(join(root, 'dist/react/index.js')).href);
 const read = (f) => readFileSync(join(root, f), 'utf8');
 const assets = JSON.parse(read('claude-design-system/assets.json'));
 const logoDoc = JSON.parse(read('brand/logo/logo.json'));
@@ -175,10 +176,10 @@ put(
 
 - **Colour.** Ten brand colours only (\`cyan\`, \`deep-blue\`, \`obsidian\`, \`vivid-cerulean\`, \`midnight\`, \`grey\`, \`white\`, \`crimson\`, \`copper\`, \`green\`). Never use any other shade of black, grey or white; pure #000000 / #FFFFFF only as a technical fallback (print, e-mail, forced colours). Style with the semantic roles (\`bg\`, \`fg\`, \`fg-strong\`, \`fg-muted\`, \`bg-alt\`, \`fg-on-alt\`, \`accent\`, \`border-strong\`, \`border-subtle\`, \`accent-fill\`, \`on-accent-fill\`, \`accent-fill-hover\`, \`indicator\`, \`danger\`, \`warning\`, \`success\`, \`on-status\`): they switch with the theme and are the contrast-checked pairings.
 - **Contrast rules.** Text on cyan, cerulean, crimson, copper and green fills is \`obsidian\` (white fails there); only \`deep-blue\` takes white text. Never grey text on white. \`obsidian\` and \`midnight\` are 1.08:1 apart: separate dark surfaces with a \`grey\` border. Status is a solid fill with \`on-status\` text and a word, never colour alone. Grey is for hairlines and borders, never for large surfaces or hover fills. Hover and current states use the accent colours: \`accent\` text, \`accent-fill-hover\` on primary fills, \`indicator\` for the current-page underline and interactive card edge.
-- **Type.** Space Grotesk for titles, headings and hero text (\`h1\`-\`h5\`); Inter Tight for subtitles, body and descriptions; JetBrains Mono for detailed descriptions, paragraphs of specification text and code (\`detail\`). Weights 400/500/600/700 only. Fonts are SIL OFL, files in \`fonts/\`.
+- **Type.** Space Grotesk for titles, headings and hero text (\`h1\`-\`h5\`); Inter Tight for subtitles, body and descriptions; JetBrains Mono for detailed descriptions, paragraphs of specification text and code (\`detail\`). Hindi and Marathi text uses Noto Sans Devanagari, which ships in the package's \`fonts.css\` (not among the files here). Weights 400/500/600/700 only. Fonts are SIL OFL, files in \`fonts/\`.
 - **Spacing and shape.** 4px base scale (\`space-1\`..\`space-24\`); precision radii: \`radius-sm\` 2px for tags and badges, \`radius-md\` 4px for buttons, inputs and tooltips, \`radius-lg\` 8px for cards, alerts, dialogs and code; \`radius-full\` only for circles (avatar, switch, spinner). Hairline 1px borders; resting cards are flat. Elevation \`shadow-1\`..\`shadow-3\` tinted with \`midnight\`. Targets at least 44px. Motion 120/200/320ms, none under reduced-motion.
 - **Themes.** Light (\`white\` ground) and Dark (\`obsidian\` ground). Always design both.
-- **Layout.** Containers up to 72rem, fluid headings, cards in auto-fit grids, generous section padding (\`space-16\`).
+- **Layout.** Containers up to 72rem, fluid headings, cards in auto-fit grids, generous section padding (\`space-16\`). Set a section apart with \`hd-band\`, close a page with \`hd-band-cta\`, and put product photos on \`hd-plate\`.
 
 ## Logo
 
@@ -190,7 +191,7 @@ ${logoRows}
 
 ## Iconography
 
-The brand defines no icon set. Use plain text labels, native browser controls and simple geometric shapes; do not invent HexaData icons or use emoji. The hexagon of the logo may be echoed as a hexagonal pattern, never redrawn as a logo.
+The brand has one small UI icon set of ${ICON_NAMES.length} glyphs in \`currentColor\`, shipped as a React component: \`<Icon name="arrow-right" />\` from \`@hexadata/brand/react\`. Names: ${ICON_NAMES.map((n) => `\`${n}\``).join(', ')}. Outside React, or for anything not in the set, use plain text labels, native browser controls and simple geometric shapes; do not invent HexaData icons or use emoji. The hexagon of the logo may be echoed as a hexagonal pattern, never redrawn as a logo.
 
 ## Using the brand in code
 
@@ -221,6 +222,9 @@ const GROUP = {
   button: 'Actions',
   fields: 'Forms',
   card: 'Surfaces',
+  'section-head': 'Layout',
+  'page-hero': 'Layout',
+  band: 'Surfaces',
   alert: 'Feedback',
   badge: 'Feedback',
   table: 'Data',
@@ -230,9 +234,11 @@ const GROUP = {
   feedback: 'Feedback',
   identity: 'Identity',
   layout: 'Layout',
+  graphics: 'Graphics',
 };
-const pascal = (id) => id.charAt(0).toUpperCase() + id.slice(1);
+const pascal = (id) => id.replace(/(^|-)([a-z])/g, (_m, _d, c) => c.toUpperCase());
 for (const c of CATALOGUE) {
+  if (!GROUP[c.id]) throw new Error(`no Design System group for catalogue entry "${c.id}": add it to GROUP`);
   const name = pascal(c.id);
   const h = Math.max(120, Math.min(420, 80 + Math.round(strip(c.html).length / 6)));
   put(
