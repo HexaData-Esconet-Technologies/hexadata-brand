@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- CI: a published release tells the HexaData website to open its brand update pull request.
+
 ## 2.2.0 (2026-12-16)
 
 Visual release. Adds what the HexaData website had built for itself, so every product uses one copy. No existing colour, font, token value or public name changes. The brand owner signed off the new looks and the licence change on 2026-12-16.
