@@ -118,7 +118,7 @@
       },
       "accentFillHover": {
         "$type": "color",
-        "$value": "{color.cyan}"
+        "$value": "{color.white}"
       },
       "indicator": {
         "$type": "color",

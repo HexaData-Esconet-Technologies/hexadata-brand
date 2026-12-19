@@ -158,19 +158,21 @@
   /* The primary button's hover would keep its on-fill text (deep blue on midnight, 3.10:1), so on a band it is white on
      the hover fill (17.16:1 on midnight). The outlined button fills on hover: white with deep blue text in light,
      obsidian with white text on the dark call to action (15.87:1). */
-  .hd-band
-    .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)),
-  .hd-band-cta
-    .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)) {
-    background-color: var(--hd-accent-fill-hover);
-    border-color: var(--hd-accent-fill-hover);
-    color: var(--hd-white);
-  }
-  .hd-band .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])),
-  .hd-band-cta .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])) {
-    background-color: var(--hd-accent-fill);
-    border-color: var(--hd-accent-fill);
-    color: var(--hd-on-accent-fill);
+  @media (hover: hover) {
+    .hd-band
+      .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)),
+    .hd-band-cta
+      .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)) {
+      background-color: var(--hd-accent-fill-hover);
+      border-color: var(--hd-accent-fill-hover);
+      color: var(--hd-white);
+    }
+    .hd-band .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])),
+    .hd-band-cta .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])) {
+      background-color: var(--hd-accent-fill);
+      border-color: var(--hd-accent-fill);
+      color: var(--hd-on-accent-fill);
+    }
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) .hd-band {
@@ -203,17 +205,24 @@
       background-color: var(--hd-bg-alt);
       color: var(--hd-fg-on-alt);
     }
-    :root:not([data-theme='light'])
-      .hd-band
-      .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)) {
-      background-color: var(--hd-accent-fill-hover);
-      border-color: transparent;
-      color: var(--hd-on-accent-fill);
-    }
-    :root:not([data-theme='light']) .hd-band .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])) {
-      background-color: transparent;
-      border-color: var(--hd-accent);
-      color: var(--hd-accent);
+    @media (hover: hover) {
+      :root:not([data-theme='light'])
+        .hd-band
+        .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)) {
+        background-color: var(--hd-accent-fill-hover);
+        border-color: transparent;
+        color: var(--hd-on-accent-fill);
+      }
+      :root:not([data-theme='light']) .hd-band .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])) {
+        background-color: transparent;
+        border-color: var(--hd-accent);
+        color: var(--hd-accent);
+      }
+      :root:not([data-theme='light'])
+        .hd-band-cta
+        .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)) {
+        color: var(--hd-obsidian);
+      }
     }
     :root:not([data-theme='light']) .hd-band-cta {
       --hd-bg: var(--hd-vivid-cerulean);
@@ -234,8 +243,8 @@
       --hd-accent-fill-rgb: var(--hd-obsidian-rgb);
       --hd-on-accent-fill: var(--hd-white);
       --hd-on-accent-fill-rgb: var(--hd-white-rgb);
-      --hd-accent-fill-hover: var(--hd-midnight);
-      --hd-accent-fill-hover-rgb: var(--hd-midnight-rgb);
+      --hd-accent-fill-hover: var(--hd-white);
+      --hd-accent-fill-hover-rgb: var(--hd-white-rgb);
       --hd-indicator: var(--hd-obsidian);
       --hd-indicator-rgb: var(--hd-obsidian-rgb);
       --hd-border-subtle: var(--hd-obsidian);
@@ -274,17 +283,24 @@
     background-color: var(--hd-bg-alt);
     color: var(--hd-fg-on-alt);
   }
-  :root[data-theme='dark']
-    .hd-band
-    .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)) {
-    background-color: var(--hd-accent-fill-hover);
-    border-color: transparent;
-    color: var(--hd-on-accent-fill);
-  }
-  :root[data-theme='dark'] .hd-band .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])) {
-    background-color: transparent;
-    border-color: var(--hd-accent);
-    color: var(--hd-accent);
+  @media (hover: hover) {
+    :root[data-theme='dark']
+      .hd-band
+      .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)) {
+      background-color: var(--hd-accent-fill-hover);
+      border-color: transparent;
+      color: var(--hd-on-accent-fill);
+    }
+    :root[data-theme='dark'] .hd-band .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])) {
+      background-color: transparent;
+      border-color: var(--hd-accent);
+      color: var(--hd-accent);
+    }
+    :root[data-theme='dark']
+      .hd-band-cta
+      .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger)) {
+      color: var(--hd-obsidian);
+    }
   }
   :root[data-theme='dark'] .hd-band-cta {
     --hd-bg: var(--hd-vivid-cerulean);
@@ -305,8 +321,8 @@
     --hd-accent-fill-rgb: var(--hd-obsidian-rgb);
     --hd-on-accent-fill: var(--hd-white);
     --hd-on-accent-fill-rgb: var(--hd-white-rgb);
-    --hd-accent-fill-hover: var(--hd-midnight);
-    --hd-accent-fill-hover-rgb: var(--hd-midnight-rgb);
+    --hd-accent-fill-hover: var(--hd-white);
+    --hd-accent-fill-hover-rgb: var(--hd-white-rgb);
     --hd-indicator: var(--hd-obsidian);
     --hd-indicator-rgb: var(--hd-obsidian-rgb);
     --hd-border-subtle: var(--hd-obsidian);
@@ -331,6 +347,7 @@
 
   /* ---------- Button ---------- */
   .hd-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -353,17 +370,54 @@
       color var(--hd-duration-fast) var(--hd-ease-standard),
       transform var(--hd-duration-fast) var(--hd-ease-standard);
   }
-  /* Hover moves to the accent family (never to grey). The :where() keeps specificity equal to the variants below. */
-  .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true'])) {
-    background: var(--hd-accent-fill-hover);
-    color: var(--hd-on-accent-fill);
+  /* States (docs/BUTTON-STATES-PROPOSAL.md). Hover goes to the far pole of the theme, from the palette only: midnight in
+     light (white text 17.16:1), white in dark (obsidian text 15.87:1), so the move is always at least 3.1:1 and never to
+     grey. Hover applies on pointer devices only, so a tap never leaves a button stuck in its hover state. The :where()
+     keeps specificity equal to the variants below. */
+  @media (hover: hover) {
+    .hd-btn:hover:where(:not(:disabled):not([aria-disabled='true'])) {
+      background: var(--hd-accent-fill-hover);
+      color: var(--hd-on-accent-fill);
+    }
   }
   .hd-btn:active {
     transform: translateY(1px);
   }
+  /* The lamp: the one signature of the primary button. A 3 x 12 px bar (the same size as a rack-slot status light) comes
+     on at the leading edge on hover and keyboard focus, in the label colour, so it reads on every fill. It is off at rest
+     and takes no space. Outlined, ghost, danger and icon buttons do not have one. */
+  .hd-btn:where(:not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger):not(.hd-btn--icon))::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0.375rem;
+    inset-block-start: 50%;
+    inline-size: 3px;
+    block-size: 0.75rem;
+    margin-block-start: -0.375rem;
+    border-radius: 2px;
+    background: currentColor;
+    transform: scaleY(0);
+    transition: transform var(--hd-duration-fast) var(--hd-ease-standard);
+    pointer-events: none;
+  }
+  .hd-btn:focus-visible:where(
+      :not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger):not(.hd-btn--icon)
+    )::before {
+    transform: scaleY(1);
+  }
+  @media (hover: hover) {
+    .hd-btn:hover:where(
+        :not(:disabled):not([aria-disabled='true']):not(.hd-btn--secondary):not(.hd-btn--ghost):not(.hd-btn--danger):not(.hd-btn--icon)
+      )::before {
+      transform: scaleY(1);
+    }
+  }
+  /* Disabled is an outline with a grey hairline, never a dimmed fill: opacity turns the deep blue fill into a pale tint. */
   .hd-btn:disabled,
   .hd-btn[aria-disabled='true'] {
-    opacity: 0.5;
+    background: transparent;
+    border-color: var(--hd-border-subtle);
+    color: var(--hd-fg-muted);
     cursor: not-allowed;
     transform: none;
   }
@@ -372,19 +426,28 @@
     border-color: var(--hd-border-strong);
     color: var(--hd-fg);
   }
-  .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])) {
-    background: transparent;
-    border-color: var(--hd-accent);
-    color: var(--hd-accent);
+  /* Outlined and ghost buttons take a faint wash of the accent on hover (8%, so the accent text keeps 4.5:1 on it). */
+  @media (hover: hover) {
+    .hd-btn--secondary:hover:where(:not(:disabled):not([aria-disabled='true'])) {
+      background: rgb(var(--hd-accent-rgb) / 0.08);
+      border-color: var(--hd-accent);
+      color: var(--hd-accent);
+    }
   }
   .hd-btn--ghost {
     background: transparent;
     color: var(--hd-accent);
   }
-  .hd-btn--ghost:hover:where(:not(:disabled):not([aria-disabled='true'])) {
-    background: transparent;
-    color: var(--hd-accent);
-    text-decoration: underline;
+  .hd-btn--ghost:disabled,
+  .hd-btn--ghost[aria-disabled='true'] {
+    border-color: transparent;
+  }
+  @media (hover: hover) {
+    .hd-btn--ghost:hover:where(:not(:disabled):not([aria-disabled='true'])) {
+      background: rgb(var(--hd-accent-rgb) / 0.08);
+      color: var(--hd-accent);
+      text-decoration: underline;
+    }
   }
   .hd-btn--danger {
     background: var(--hd-danger);
@@ -794,6 +857,9 @@
     .hd-card--interactive {
       transition: none;
       transform: none;
+    }
+    .hd-btn::before {
+      transition: none;
     }
   }
 

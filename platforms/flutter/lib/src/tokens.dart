@@ -92,7 +92,7 @@ const HexaRoles hexaDarkRoles = HexaRoles(
   borderSubtle: HexaPalette.grey,
   accentFill: HexaPalette.vividCerulean,
   onAccentFill: HexaPalette.obsidian,
-  accentFillHover: HexaPalette.cyan,
+  accentFillHover: HexaPalette.white,
   indicator: HexaPalette.vividCerulean,
   danger: HexaPalette.crimson,
   warning: HexaPalette.copper,

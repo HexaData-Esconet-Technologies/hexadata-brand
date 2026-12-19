@@ -52,7 +52,7 @@ SEMANTIC = {
         "border_subtle": "#A3B1C6",
         "accent_fill": "#01A3E5",
         "on_accent_fill": "#121E36",
-        "accent_fill_hover": "#009BB6",
+        "accent_fill_hover": "#F8FAFC",
         "indicator": "#01A3E5",
         "danger": "#FF3B30",
         "warning": "#F59E0B",

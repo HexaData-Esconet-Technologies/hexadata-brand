@@ -28,8 +28,8 @@ Nothing here changes any Kit-defined value (palette, fonts, taglines, black/grey
 - Text on cyan, cerulean, crimson, copper and green fills is **Obsidian**; only Deep Blue takes White (light mode primary buttons). In dark mode the primary fill is Vivid Cerulean with Obsidian text.
 - Status alerts and badges are **solid fills** because status colours fail 3:1 on white as text or thin outlines.
 - Links on the grey (alt) surface use Obsidian + underline, since Deep Blue on Grey is 2.67:1. The real-browser test caught this exact case.
-- Grey is for hairlines, never for large surfaces or hover fills. Hover and current states use the accent colours from the palette: `accent` text, the `accentFillHover` role (Midnight in light, Cyan in dark) and the `indicator` role (Cyan in light, Vivid Cerulean in dark). No new shades are introduced.
-- Disabled controls use reduced opacity (WCAG-exempt); this is the only place a blended shade can appear.
+- Grey is for hairlines, never for large surfaces or hover fills. Hover and current states use the accent colours from the palette: `accent` text, the `accentFillHover` role (Midnight in light, Cyan in dark; a proposed change to White in dark is in `docs/BUTTON-STATES-PROPOSAL.md`) and the `indicator` role (Cyan in light, Vivid Cerulean in dark). No new shades are introduced.
+- Disabled controls use reduced opacity (WCAG-exempt); this is the only place a blended shade can appear. (A proposed change to an outline is in `docs/BUTTON-STATES-PROPOSAL.md`.)
 
 ## Not done / deliberately open
 

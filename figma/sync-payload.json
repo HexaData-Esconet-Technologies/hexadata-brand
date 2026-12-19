@@ -102,7 +102,7 @@
     },
     "accent-fill-hover": {
       "light": "midnight",
-      "dark": "cyan",
+      "dark": "white",
       "css": "--hd-accent-fill-hover"
     },
     "indicator": {

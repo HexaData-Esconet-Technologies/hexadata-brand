@@ -108,7 +108,7 @@
       "borderSubtle": "grey",
       "accentFill": "vividCerulean",
       "onAccentFill": "obsidian",
-      "accentFillHover": "cyan",
+      "accentFillHover": "white",
       "indicator": "vividCerulean",
       "danger": "crimson",
       "warning": "copper",

@@ -36,7 +36,7 @@ public enum HexaRole {
     public static let borderSubtle = Color.hexaDynamic(light: HexaPalette.grey, dark: HexaPalette.grey)
     public static let accentFill = Color.hexaDynamic(light: HexaPalette.deepBlue, dark: HexaPalette.vividCerulean)
     public static let onAccentFill = Color.hexaDynamic(light: HexaPalette.white, dark: HexaPalette.obsidian)
-    public static let accentFillHover = Color.hexaDynamic(light: HexaPalette.midnight, dark: HexaPalette.cyan)
+    public static let accentFillHover = Color.hexaDynamic(light: HexaPalette.midnight, dark: HexaPalette.white)
     public static let indicator = Color.hexaDynamic(light: HexaPalette.cyan, dark: HexaPalette.vividCerulean)
     public static let danger = Color.hexaDynamic(light: HexaPalette.crimson, dark: HexaPalette.crimson)
     public static let warning = Color.hexaDynamic(light: HexaPalette.copper, dark: HexaPalette.copper)
