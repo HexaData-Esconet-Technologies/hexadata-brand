@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Proposal, not approved: a `user` glyph in the UI icon set (`<Icon name="user" />`, 24-unit grid, 2-unit round strokes, `currentColor`: a head circle over a shoulders arc, drawn to match the existing glyphs). Additive public name; the website needs it for its account button and profile link. No colour, token or other glyph changes.
 - Proposal, not approved (`docs/BUTTON-STATES-PROPOSAL.md`): the dark primary hover and the dark call to action's primary hover go to White with Obsidian text (was Cyan, and Midnight on Obsidian: steps of 1.16:1 and 1.08:1); the primary button gets a lamp that lights on hover and keyboard focus; outlined and ghost buttons take an 8% accent wash on hover; every hover rule applies only on devices that hover; a disabled button is an outline instead of a dimmed fill. No new colour.
 - CI: a published release tells the HexaData website to open its brand update pull request.
 

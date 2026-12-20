@@ -206,7 +206,7 @@ test('UI primitives emit their .hd-* classes and ARIA wiring (SSR)', async () =>
 
 test('Icon: every glyph renders, decorative by default, named when titled, website sizes kept', async () => {
   const { Icon, ICON_NAMES } = await import('../src/react/index.ts');
-  assert.equal(ICON_NAMES.length, 16);
+  assert.equal(ICON_NAMES.length, 17);
   assert.deepEqual([...ICON_NAMES], [...ICON_NAMES].sort());
   for (const name of ICON_NAMES) {
     const svg = renderToString(<Icon name={name} />);

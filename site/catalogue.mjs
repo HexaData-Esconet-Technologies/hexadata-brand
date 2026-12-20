@@ -84,7 +84,7 @@ export const CATALOGUE = [
     react: `<SectionHead kicker="Workloads" title="Built for your workload" lead="…" id="workloads-h" />
 <LinkCard href="/ai" as={Link}><h3>AI training</h3><CardCta>Explore</CardCta></LinkCard>
 <SeeAllLink href="/systems" as={Link}>See all systems</SeeAllLink>
-<Icon name="arrow-right" />  {/* ICON_NAMES lists the 16 UI glyphs */}`,
+<Icon name="arrow-right" />  {/* ICON_NAMES lists the 17 UI glyphs */}`,
   },
   {
     id: 'page-hero',
