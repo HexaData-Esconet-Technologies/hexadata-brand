@@ -2,8 +2,8 @@
 import SwiftUI
 
 public enum HexaBrand {
-    public static let version = "2.2.0"
-    public static let revision = 3
+    public static let version = "2.3.0"
+    public static let revision = 4
     public static let descriptor = "servers and workstations"
     public static let primaryTagline = "Supercomputing, On-demand."
     public static let secondaryTagline = "Engineered in India. Built for the World."
@@ -36,7 +36,7 @@ public enum HexaRole {
     public static let borderSubtle = Color.hexaDynamic(light: HexaPalette.grey, dark: HexaPalette.grey)
     public static let accentFill = Color.hexaDynamic(light: HexaPalette.deepBlue, dark: HexaPalette.vividCerulean)
     public static let onAccentFill = Color.hexaDynamic(light: HexaPalette.white, dark: HexaPalette.obsidian)
-    public static let accentFillHover = Color.hexaDynamic(light: HexaPalette.midnight, dark: HexaPalette.cyan)
+    public static let accentFillHover = Color.hexaDynamic(light: HexaPalette.midnight, dark: HexaPalette.white)
     public static let indicator = Color.hexaDynamic(light: HexaPalette.cyan, dark: HexaPalette.vividCerulean)
     public static let danger = Color.hexaDynamic(light: HexaPalette.crimson, dark: HexaPalette.crimson)
     public static let warning = Color.hexaDynamic(light: HexaPalette.copper, dark: HexaPalette.copper)

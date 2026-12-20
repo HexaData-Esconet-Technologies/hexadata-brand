@@ -144,8 +144,8 @@
     --hd-accent-fill-rgb: var(--hd-vivid-cerulean-rgb);
     --hd-on-accent-fill: var(--hd-obsidian);
     --hd-on-accent-fill-rgb: var(--hd-obsidian-rgb);
-    --hd-accent-fill-hover: var(--hd-cyan);
-    --hd-accent-fill-hover-rgb: var(--hd-cyan-rgb);
+    --hd-accent-fill-hover: var(--hd-white);
+    --hd-accent-fill-hover-rgb: var(--hd-white-rgb);
     --hd-indicator: var(--hd-vivid-cerulean);
     --hd-indicator-rgb: var(--hd-vivid-cerulean-rgb);
     --hd-danger: var(--hd-crimson);
@@ -183,8 +183,8 @@
   --hd-accent-fill-rgb: var(--hd-vivid-cerulean-rgb);
   --hd-on-accent-fill: var(--hd-obsidian);
   --hd-on-accent-fill-rgb: var(--hd-obsidian-rgb);
-  --hd-accent-fill-hover: var(--hd-cyan);
-  --hd-accent-fill-hover-rgb: var(--hd-cyan-rgb);
+  --hd-accent-fill-hover: var(--hd-white);
+  --hd-accent-fill-hover-rgb: var(--hd-white-rgb);
   --hd-indicator: var(--hd-vivid-cerulean);
   --hd-indicator-rgb: var(--hd-vivid-cerulean-rgb);
   --hd-danger: var(--hd-crimson);

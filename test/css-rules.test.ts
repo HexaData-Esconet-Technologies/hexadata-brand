@@ -104,7 +104,9 @@ test('bands: every role pair holds on the deep-blue band (light) and the cerulea
       ['--hd-bg', '--hd-fg'],
     ] as const)
       assert.ok(r(fg, bg) >= 4.5, `${name}: ${fg} on ${bg} is ${r(fg, bg).toFixed(2)}:1`);
-    assert.ok(ratio('white', set.get('--hd-accent-fill-hover')!) >= 4.5, `${name}: white on the hover fill`);
+    // The primary button's hover text: white on the light band's midnight, obsidian on the dark call to action's white.
+    const hoverText: PaletteKey = name === 'dark call to action' ? 'obsidian' : 'white';
+    assert.ok(ratio(hoverText, set.get('--hd-accent-fill-hover')!) >= 4.5, `${name}: ${hoverText} on the hover fill`);
     // Non-text (3:1): hairlines, card edges, the focus ring and the selected-tab indicator, on the band and on a panel.
     for (const [fg, bg] of [
       ['--hd-border-subtle', '--hd-bg'],

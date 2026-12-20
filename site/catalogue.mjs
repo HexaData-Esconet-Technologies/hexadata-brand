@@ -12,7 +12,7 @@ export const CATALOGUE = [
     id: 'button',
     name: 'Button',
     description: 'Primary, secondary, ghost and danger, in three sizes. Targets are at least 44 px (32 px for small).',
-    a11y: 'Use a real <button> for actions and <a> for navigation. Hover moves to the accent colours, never to grey. Focus ring is always visible.',
+    a11y: 'Use a real <button> for actions and <a> for navigation. Hover moves to the accent colours, never to grey, and only on devices that hover. A primary button lights a small lamp on hover and keyboard focus. A disabled button is an outline, not a dimmed fill. Focus ring is always visible.',
     html: `<div class="hd-cluster">
   <button class="hd-btn">Get started</button>
   <button class="hd-btn hd-btn--secondary">Secondary</button>
@@ -84,7 +84,7 @@ export const CATALOGUE = [
     react: `<SectionHead kicker="Workloads" title="Built for your workload" lead="…" id="workloads-h" />
 <LinkCard href="/ai" as={Link}><h3>AI training</h3><CardCta>Explore</CardCta></LinkCard>
 <SeeAllLink href="/systems" as={Link}>See all systems</SeeAllLink>
-<Icon name="arrow-right" />  {/* ICON_NAMES lists the 16 UI glyphs */}`,
+<Icon name="arrow-right" />  {/* ICON_NAMES lists the 17 UI glyphs */}`,
   },
   {
     id: 'page-hero',

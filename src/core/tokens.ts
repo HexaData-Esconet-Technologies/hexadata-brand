@@ -1,7 +1,7 @@
 /* GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`). */
 
 export const BRAND_SOURCE = "HexaData Brand Kit v1.0";
-export const BRAND_REVISION = 3;
+export const BRAND_REVISION = 4;
 export const BRAND_ISSUED_AT = "2026-11-16T00:00:00Z";
 
 export const PALETTE_KEYS = ['cyan', 'deepBlue', 'obsidian', 'vividCerulean', 'midnight', 'grey', 'white', 'crimson', 'copper', 'green'] as const;
@@ -89,7 +89,7 @@ export const SEMANTIC: Readonly<Record<ThemeMode, Readonly<Record<SemanticRole, 
     borderSubtle: 'grey',
     accentFill: 'vividCerulean',
     onAccentFill: 'obsidian',
-    accentFillHover: 'cyan',
+    accentFillHover: 'white',
     indicator: 'vividCerulean',
     danger: 'crimson',
     warning: 'copper',

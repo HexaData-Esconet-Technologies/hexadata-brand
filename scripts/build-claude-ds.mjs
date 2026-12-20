@@ -50,7 +50,7 @@ const ROLE_USE = {
   'border-subtle': 'Decorative dividers only.',
   'accent-fill': 'Primary button and selected-state fill. Text on it: `on-accent-fill`.',
   'on-accent-fill': 'Text and icons on `accent-fill` and `accent-fill-hover`.',
-  'accent-fill-hover': 'Primary button fill on hover (Midnight in light, Cyan in dark). Text on it: `on-accent-fill`.',
+  'accent-fill-hover': 'Primary button fill on hover (Midnight in light, White in dark). Text on it: `on-accent-fill`.',
   indicator: 'Light-blue accent line: current-page and selected-tab underline, interactive card edge. Non-text only (3:1 on `bg`).',
   danger: 'Error and destructive fill. Text on it: `on-status`.',
   warning: 'Warning fill. Text on it: `on-status`.',

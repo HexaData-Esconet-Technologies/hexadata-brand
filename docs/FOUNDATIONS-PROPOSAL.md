@@ -1,4 +1,4 @@
-# Foundations and components (v2.0, revised in 2.1; approved 2026-11-15)
+# Foundations and components (v2.0, revised in 2.1 and 2.3; approved 2026-11-15)
 
 **Status: APPROVED by the HexaData Marketing owner on 2026-11-15** (stated in the maintenance session), including the logo rules and the hosted-channel logo default. The foundation token files in `brand/tokens/` are tagged `"status": "approved"`. Brand Kit v1.0 itself did not define them; the next Brand Kit revision should be sourced from here.
 
@@ -28,14 +28,14 @@ Nothing here changes any Kit-defined value (palette, fonts, taglines, black/grey
 - Text on cyan, cerulean, crimson, copper and green fills is **Obsidian**; only Deep Blue takes White (light mode primary buttons). In dark mode the primary fill is Vivid Cerulean with Obsidian text.
 - Status alerts and badges are **solid fills** because status colours fail 3:1 on white as text or thin outlines.
 - Links on the grey (alt) surface use Obsidian + underline, since Deep Blue on Grey is 2.67:1. The real-browser test caught this exact case.
-- Grey is for hairlines, never for large surfaces or hover fills. Hover and current states use the accent colours from the palette: `accent` text, the `accentFillHover` role (Midnight in light, Cyan in dark) and the `indicator` role (Cyan in light, Vivid Cerulean in dark). No new shades are introduced.
-- Disabled controls use reduced opacity (WCAG-exempt); this is the only place a blended shade can appear.
+- Grey is for hairlines, never for large surfaces or hover fills. Hover and current states use the accent colours from the palette: `accent` text, the `accentFillHover` role (Midnight in light, White in dark since 2.3.0; see `docs/BUTTON-STATES-PROPOSAL.md`) and the `indicator` role (Cyan in light, Vivid Cerulean in dark). No new shades are introduced.
+- Disabled controls are an outline since 2.3.0: transparent fill, a grey hairline, muted text and no opacity (`docs/BUTTON-STATES-PROPOSAL.md`). Before 2.3.0 they used reduced opacity.
+- Primary button hover uses the existing palette colours (Midnight in light, White in dark since 2.3.0; text stays on the allowed pairs). A small lamp lights on hover and keyboard focus. Outlined and ghost buttons take an 8% accent wash on hover. Every hover rule applies only on devices that hover. Pressed uses a 1px offset.
 
 ## Not done / deliberately open
 
 - **On-light text variants of accent colours and a light-mode muted grey** (`docs/AMENDMENT-REQUEST.md`) are **not implemented**; they are new brand colours. Components use the rule-based approach above.
-- **Tooltip** is not included: an accessible tooltip needs script behaviour; it will ship with the web components.
-- Primary button hover uses the existing palette colours (Midnight in light, Cyan in dark; text stays on the allowed pairs). Pressed uses a 1px offset.
+- **Tooltip** is a web component, `<hexa-tooltip>` (not a CSS-only class): an accessible tooltip needs script behaviour (Esc to dismiss, hoverable, persistent while focused).
 
 ## How it is verified
 

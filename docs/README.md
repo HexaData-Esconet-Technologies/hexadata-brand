@@ -7,6 +7,7 @@
 | [FOUNDATIONS-PROPOSAL.md](FOUNDATIONS-PROPOSAL.md)                                                                             | Approved foundations, component rules and logo rules                        |
 | [GRAPHICS-PROPOSAL.md](GRAPHICS-PROPOSAL.md)                                                                                   | Graphic elements: `@hexadata/brand/graphics`, approved for 2.2.0            |
 | [WEBSITE-SURFACES-PROPOSAL.md](WEBSITE-SURFACES-PROPOSAL.md)                                                                   | Bands, plate and Devanagari fonts: approved for 2.2.0; light surfaces: open |
+| [BUTTON-STATES-PROPOSAL.md](BUTTON-STATES-PROPOSAL.md)                                                                         | Button hover, lamp, washes and disabled: approved and shipped in 2.3.0      |
 | [API.md](API.md)                                                                                                               | Every public export and element (generated)                                 |
 | [USE-FOR-YOUR-OWN-BRAND.md](USE-FOR-YOUR-OWN-BRAND.md)                                                                         | Reuse this software for another brand                                       |
 | [COMPLIANCE.md](COMPLIANCE.md)                                                                                                 | Controls, regimes and the owner checklist                                   |

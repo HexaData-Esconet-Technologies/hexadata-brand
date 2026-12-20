@@ -54,6 +54,15 @@ const GLYPHS = {
       </>
     ),
   },
+  user: {
+    size: 20,
+    body: (
+      <>
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 20c0-3.9 3.6-6 8-6s8 2.1 8 6" />
+      </>
+    ),
+  },
 } as const satisfies Record<string, { size: number; body: ReactElement }>;
 
 /** Name of a glyph in the HexaData UI icon set. */
