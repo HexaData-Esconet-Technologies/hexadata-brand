@@ -1,7 +1,7 @@
 {
   "$generated": "GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`).",
-  "version": "2.2.0",
-  "revision": 3,
+  "version": "2.3.0",
+  "revision": 4,
   "colors": {
     "cyan": "#009BB6",
     "deep-blue": "#046AA7",

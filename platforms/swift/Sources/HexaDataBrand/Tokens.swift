@@ -2,8 +2,8 @@
 import SwiftUI
 
 public enum HexaBrand {
-    public static let version = "2.2.0"
-    public static let revision = 3
+    public static let version = "2.3.0"
+    public static let revision = 4
     public static let descriptor = "servers and workstations"
     public static let primaryTagline = "Supercomputing, On-demand."
     public static let secondaryTagline = "Engineered in India. Built for the World."

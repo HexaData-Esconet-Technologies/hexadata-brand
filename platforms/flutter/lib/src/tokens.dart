@@ -1,8 +1,8 @@
 // GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`).
 import 'dart:ui' show Color;
 
-const String hexaBrandVersion = "2.2.0";
-const int hexaBrandRevision = 3;
+const String hexaBrandVersion = "2.3.0";
+const int hexaBrandRevision = 4;
 const String hexaDescriptor = "servers and workstations";
 const String hexaPrimaryTagline = "Supercomputing, On-demand.";
 const String hexaSecondaryTagline = "Engineered in India. Built for the World.";

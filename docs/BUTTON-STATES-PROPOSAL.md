@@ -1,6 +1,6 @@
-# Button states: proposal
+# Button states
 
-**Status:** proposal. It is implemented in the working tree for review and is **not approved**: it changes two lines of the approved foundations (`docs/FOUNDATIONS-PROPOSAL.md`: the dark primary hover and the disabled button). No new colour is introduced. Until the owner approves it, it must not ship as official.
+**Status: APPROVED by the brand owner on 2026-12-20 and shipped in 2.3.0.** It changes two lines of the approved foundations (`docs/FOUNDATIONS-PROPOSAL.md`: the dark primary hover and the disabled button), which are updated to match. No new colour is introduced. Option B (a softer one-tone hover) was **not** chosen and is not approved; it stays here only as the record of the alternative.
 
 ## What an audit of the website found (2026-12-20)
 
@@ -40,10 +40,10 @@ Pressed is unchanged (1 px down).
 | Outlined / ghost hover, light | Deep Blue on its 8% wash      | 4.8     |
 | Outlined / ghost hover, dark  | Vivid Cerulean on its 8% wash | above 5 |
 
-## Option B, if the owner prefers a softer move (needs a Brand Kit amendment)
+## Option B: not chosen (would need a Brand Kit amendment)
 
 Same hue, one tone, instead of the pole: light hover `#00528E` (white text 7.73:1, step 1.40) and pressed `#00417B` (9.83:1); dark hover `#39BDFF` (Obsidian text 7.83:1, step 1.34) and pressed `#0090D1` (4.67:1). Derived in OKLCH at constant hue. These are new brand colours, so they follow `docs/AMENDMENT-REQUEST.md`; nothing here uses them.
 
-## Release steps (owner)
+## Release record
 
-`brand/` changed, so the recipe for a visual change applies: bump `revision` in `brand/content.json` and the version (visual release), `UPDATE_GOLDEN=1 npm test` (the golden already reflects the dark role), `npm run build:pdf`, `npm run figma:check` then re-sync and `figma:record`, `npm run adobe:check` then `adobe:record`, rebuild and publish the Claude design system (`claude-ds:record`), CHANGELOG. The website then updates its vendored tarball and then drops its own copies of these rules (the ResQ band button colours and the disabled form button outline).
+Shipped as a visual release, 2.3.0 (Brand Kit v2.3, revision 4), together with the `user` glyph. The website then updates its vendored tarball and drops its own copies of these rules (the ResQ band button colours and the disabled form button outline); the HexQ chat widget follows the same two rules (section E6 of `docs/WEBSITE-SURFACES-PROPOSAL.md`: outlined disabled controls, no opacity tints).

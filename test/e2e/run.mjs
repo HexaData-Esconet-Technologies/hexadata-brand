@@ -21,7 +21,7 @@ const sign = async (obj) => {
 };
 const manifest = {
   schemaVersion: 1,
-  revision: 3,
+  revision: 4,
   issuedAt: '2026-11-13T00:00:00Z',
   tokens: { palette: { cyan: '#009AB4' }, taglines: { primary: 'Signed update applied.' } },
 };

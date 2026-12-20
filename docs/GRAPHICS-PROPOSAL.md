@@ -79,4 +79,4 @@ Applied in the package: lights are off unless `lit`; `unitSpans` and `unitRange`
 1. A hardware engineer checks the faceplates.
 2. Licence: settled on 2026-12-11. The elements and the code that draws them are HexaData Brand Assets (`BRAND-LICENSE.md`, `REUSE.toml`), not open source.
 3. The four-week trial on live posts confirms or changes the set.
-4. Done in 2.2.0: package export and catalogue. Still open: hosted channel, Brand Kit page and a visual version.
+4. Done in 2.2.0: package export, catalogue and the visual release. Still open: hosted channel and a Brand Kit page.

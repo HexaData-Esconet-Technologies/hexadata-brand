@@ -4,8 +4,8 @@ package com.hexadata.brand
 import androidx.compose.ui.graphics.Color
 
 object HexaBrand {
-    const val VERSION = "2.2.0"
-    const val REVISION = 3
+    const val VERSION = "2.3.0"
+    const val REVISION = 4
     const val DESCRIPTOR = "servers and workstations"
     const val PRIMARY_TAGLINE = "Supercomputing, On-demand."
     const val SECONDARY_TAGLINE = "Engineered in India. Built for the World."
