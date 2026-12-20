@@ -18,7 +18,7 @@
 
 **Hover goes to the far pole of the theme, using the palette only.** Light: Midnight fill, white text (17.16:1), as before. Dark: **White** fill, Obsidian text (15.87:1), instead of Cyan. The dark call to action's primary does the same (Obsidian to White). The step is at least 3.1:1 in every case and never goes to grey.
 
-**One signature: the lamp.** The primary button gets a 3 x 12 px bar (the size of the rack-slot status light in the hero) at its leading edge. It is off at rest, takes no space, and comes on on hover and on keyboard focus, in the label colour, so it reads on every fill (white on Deep Blue and on Midnight, Obsidian on Cerulean and on White). Outlined, ghost, danger and icon buttons do not have one. No motion under `prefers-reduced-motion`.
+**One signature: the lamp.** The primary button gets a 3 x 12 px bar (the size of the rack-slot status light in the hero) at its leading edge. It is drawn as a background layer of the button itself (no pseudo-element and no positioning, so stacking and layout are untouched), is off at rest, and comes on on hover and on keyboard focus, in the label colour, so it reads on every fill (white on Deep Blue and on Midnight, Obsidian on Cerulean and on White). Outlined, ghost, danger and icon buttons do not have one. No motion under `prefers-reduced-motion`.
 
 **Washes for the quiet buttons.** Outlined and ghost buttons take an 8% wash of the accent on hover (`rgb(var(--hd-accent-rgb) / 0.08)`). The accent text keeps 4.5:1 on it (Deep Blue on its wash: 4.8:1). The ghost underline stays, because a state must not rely on colour alone.
 
